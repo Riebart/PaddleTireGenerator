@@ -690,12 +690,79 @@
             <input id="p_rim_barrel_relief" type="range" min="0.0" max="1.5" step="0.1" value="0.7" />
           </div>
 
-          <button type="button" id="btnDownloadRimStlSidebar" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-500/50 transition flex items-center justify-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-            </svg>
-            <span>Download Procedural Rim (.STL)</span>
-          </button>
+          <!-- Group R4: 2-Piece PETG Press-Fit Lobed Hub -->
+          <div class="pt-2.5 border-t border-slate-800/90 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">PETG Press-Fit Lobed Hub</span>
+              <span id="v_hub_split_badge" class="text-[10px] font-mono text-amber-300">2-Piece</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-hubsplit="monolithic" class="hubsplit-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200 transition">Monolithic</button>
+              <button type="button" data-hubsplit="2piece" class="hubsplit-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-amber-500/50 bg-amber-500/15 text-amber-300 transition">2-Piece PETG</button>
+            </div>
+
+            <div id="petgHubControls" class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <span>Rim Carrier Press-Fit Mode</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-carriermat="compliant" class="carriermat-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">Compliant (TPU/PP)</button>
+                  <button type="button" data-carriermat="rigid" class="carriermat-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200 transition">Rigid (PETG/PLA)</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <label for="p_hub_lobe_count" class="text-slate-300">Lobe Count</label>
+                    <span id="v_hub_lobe_count" class="font-mono text-orange-300">6</span>
+                  </div>
+                  <input id="p_hub_lobe_count" type="range" min="4" max="8" step="1" value="6" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <label for="p_hub_lobe_amp" class="text-slate-300">Lobe Depth</label>
+                    <span id="v_hub_lobe_amp" class="font-mono text-orange-300">2.4 mm</span>
+                  </div>
+                  <input id="p_hub_lobe_amp" type="range" min="1.2" max="3.8" step="0.1" value="2.4" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <label for="p_hub_lobe_fit" class="text-slate-300">Press-Fit Offset</label>
+                    <span id="v_hub_lobe_fit" class="font-mono text-orange-300">-0.15 mm</span>
+                  </div>
+                  <input id="p_hub_lobe_fit" type="range" min="-0.30" max="0.30" step="0.01" value="-0.15" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <label for="p_hub_retention_flange" class="text-slate-300">Retention Flange</label>
+                    <span id="v_hub_retention_flange" class="font-mono text-orange-300">1.8 mm</span>
+                  </div>
+                  <input id="p_hub_retention_flange" type="range" min="0.0" max="3.0" step="0.1" value="1.8" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <button type="button" id="btnDownloadRimStlSidebar" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-500/50 transition flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              <span>Download Procedural Rim (.STL)</span>
+            </button>
+            <button type="button" id="btnDownloadHubStlSidebar" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/50 transition flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              <span>Download PETG Lobed Hub (.STL)</span>
+            </button>
+          </div>
         </div>
       </div>
     </aside>
@@ -1142,7 +1209,14 @@
         }
       };
 
-      const state = Object.assign({}, PRESETS.stl003, RIM_PRESETS.stampede12);
+      const state = Object.assign({}, PRESETS.stl003, RIM_PRESETS.stampede12, {
+        hub_split_mode: "2piece",
+        hub_carrier_mat: "compliant",
+        hub_lobe_count: 6,
+        hub_lobe_amp: 2.4,
+        hub_lobe_fit: -0.15,
+        hub_retention_flange: 1.8
+      });
       let activePreset = "stl003";
       let activeRimPreset = "stampede12";
       let currentTireColor = "#ea5e24";
@@ -1152,6 +1226,7 @@
       let autoSpin = false;
       let latestMeshData = null;
       let latestRimMeshData = null;
+      let latestHubMeshData = null;
 
       /* ------------------------------------------------------------------- */
       /* 2. UTILITIES (TOAST, CLIPBOARD, DOWNLOAD)                           */
@@ -1584,41 +1659,72 @@
         }
         addRevolvedShell(barrelLoop, 72);
 
-        // 2) Central Hub Boss (5mm Axle Bore + 12mm Drive Hex Pocket + Chamfered Outer Edges)
+        // 2) Central Hub Boss (Monolithic) OR 2-Piece Lobed Receiver Carrier Ring
         function hexRadiusAt(th) {
           const sector = Math.PI / 3;
           const phi = (((th % sector) + sector) % sector) - Math.PI / 6;
           return R_hex_in / Math.cos(phi);
         }
-        const hexLeadIn = Math.min(0.45, (R_hub - R_hex_corner) * 0.35);
-        const nutChamf = Math.min(0.8, Math.max(0.35, jChamf * 0.35), (R_hub - R_axle) * 0.2, (H_hub - hexDepth) * 0.35);
-        const rearHubChamf = Math.min(0.6, jChamf * 0.28, (R_hub - R_hex_corner) * 0.25, hexDepth * 0.2);
+        const isTwoPiece = p.hub_split_mode === "2piece";
+        const nLobes = Math.max(4, Math.min(8, Math.round(p.hub_lobe_count || 6)));
+        const lobeAmp = Math.max(1.0, Math.min(3.8, p.hub_lobe_amp ?? 2.4));
+        const lobeFit = Math.max(-0.35, Math.min(0.35, p.hub_lobe_fit ?? -0.15));
+        const lobeBase = Math.max(R_hex_corner + 2.2 + lobeAmp, R_hub - 2.6 - lobeAmp);
+        const R_carrier_od = isTwoPiece
+          ? Math.min(R_in - 3.5, Math.max(R_hub, lobeBase + lobeAmp + 2.6))
+          : R_hub;
+        const R_hub_eff = R_carrier_od;
+        const nutChamf = Math.min(0.8, Math.max(0.35, jChamf * 0.35), (R_hub_eff - R_axle) * 0.2, (H_hub - hexDepth) * 0.35);
+        const rearHubChamf = Math.min(0.6, jChamf * 0.28, (R_hub_eff - R_hex_corner) * 0.25, hexDepth * 0.2);
 
-        const hubLoop = [];
-        if (rearHubChamf > 0.02) {
-          hubLoop.push({ r: R_hub - rearHubChamf, z: z0 });
-          hubLoop.push({ r: R_hub, z: z0 + rearHubChamf });
+        if (isTwoPiece) {
+          const recLead = 0.65;
+          const recLobeR = (th) => lobeBase + lobeFit + lobeAmp * Math.cos(nLobes * th);
+          const carrierLoop = [];
+          if (rearHubChamf > 0.02) {
+            carrierLoop.push({ r: R_carrier_od - rearHubChamf, z: z0 });
+            carrierLoop.push({ r: R_carrier_od, z: z0 + rearHubChamf });
+          } else {
+            carrierLoop.push({ r: R_carrier_od, z: z0 });
+          }
+          carrierLoop.push(
+            { r: R_carrier_od, z: z1 - nutChamf },
+            { r: R_carrier_od - nutChamf, z: z1 },
+            { r: (th) => recLobeR(th) + recLead, z: z1 },
+            { r: recLobeR, z: z1 - recLead },
+            { r: recLobeR, z: z0 + recLead },
+            { r: (th) => recLobeR(th) + recLead, z: z0 }
+          );
+          addRevolvedShell(carrierLoop, 96);
         } else {
-          hubLoop.push({ r: R_hub, z: z0 });
+          const hexLeadIn = Math.min(0.45, (R_hub - R_hex_corner) * 0.35);
+          const hubLoop = [];
+          if (rearHubChamf > 0.02) {
+            hubLoop.push({ r: R_hub - rearHubChamf, z: z0 });
+            hubLoop.push({ r: R_hub, z: z0 + rearHubChamf });
+          } else {
+            hubLoop.push({ r: R_hub, z: z0 });
+          }
+          hubLoop.push(
+            { r: R_hub, z: z1 - nutChamf },
+            { r: R_hub - nutChamf, z: z1 },
+            { r: R_axle, z: z1 },
+            { r: R_axle, z: z0 + hexDepth },
+            { r: hexRadiusAt, z: z0 + hexDepth },
+            { r: hexRadiusAt, z: z0 + hexLeadIn },
+            { r: (th) => hexRadiusAt(th) + hexLeadIn, z: z0 }
+          );
+          addRevolvedShell(hubLoop, 48);
         }
-        hubLoop.push(
-          { r: R_hub, z: z1 - nutChamf },
-          { r: R_hub - nutChamf, z: z1 },
-          { r: R_axle, z: z1 },
-          { r: R_axle, z: z0 + hexDepth },
-          { r: hexRadiusAt, z: z0 + hexDepth },
-          { r: hexRadiusAt, z: z0 + hexLeadIn },
-          { r: (th) => hexRadiusAt(th) + hexLeadIn, z: z0 }
-        );
-        addRevolvedShell(hubLoop, 48);
 
         // 3) Shear-Free Variable-Chord Skeleton Spoke Struts with 45-deg Junction Chamfers & Safe Embeds
         const N_st = Math.round(p.rim_spoke_count);
         const sweepRad = (p.rim_spoke_sweep * Math.PI) / 180;
         const spokeW = p.rim_spoke_width;
-        const hubEmbed = Math.min(1.2, Math.max(0.35, (R_hub - R_hex_corner) * 0.35));
+        const innerSafeR = isTwoPiece ? (lobeBase + lobeAmp + lobeFit + 0.9) : (R_hex_corner + 1.4);
+        const hubEmbed = Math.min(1.2, Math.max(0.35, (R_hub_eff - innerSafeR) * 0.45));
         const barrelEmbed = Math.min(1.1, Math.max(0.35, wall * 0.35));
-        const rStart = Math.max(R_hex_corner + 1.4, R_hub - hubEmbed);
+        const rStart = Math.max(innerSafeR, R_hub_eff - hubEmbed);
         const rEnd = Math.min(R_od - 0.8, R_in + barrelEmbed);
 
         const spanR = Math.max(1.0, rEnd - rStart);
@@ -1796,6 +1902,118 @@
             axleDia: R_axle * 2,
             hexFlat: p.hub_hex_flat,
             weightGrams: (topo.volumeMm3 / 1000) * 1.27 * 0.78
+          }
+        };
+      }
+
+      function buildPetgLobedHubMesh(p) {
+        if (p.hub_split_mode !== "2piece") return null;
+        const W = p.tire_width;
+        const R_od = Math.max(20, (p.rim_bore_id + p.rim_fit_offset) * 0.5);
+        const wall = Math.min(p.rim_barrel_wall, R_od * 0.25);
+        const R_in = R_od - wall;
+
+        const hexFlatEff = p.hub_hex_flat + p.hub_hex_tol;
+        const R_hex_in = hexFlatEff * 0.5;
+        const R_hex_corner = R_hex_in / Math.cos(Math.PI / 6);
+        const R_axle = Math.min(p.hub_axle_dia * 0.5, R_hex_in - 0.7);
+        const minSafeHubR = R_hex_corner + 2.4;
+        const maxHubR = R_in - 4.0;
+        let R_hub = Math.min(p.hub_od * 0.5, maxHubR);
+        if (R_hub < minSafeHubR) R_hub = Math.min(minSafeHubR, maxHubR);
+
+        const H_hub = Math.min(W, Math.max(p.hub_hex_depth + 3.2, p.hub_thickness));
+        const hexDepth = Math.min(p.hub_hex_depth, H_hub - 2.6);
+        const zHubCenter = Math.max(H_hub * 0.5, Math.min(W - H_hub * 0.5, W * 0.5 + p.rim_offset));
+        const z0 = zHubCenter - H_hub * 0.5;
+        const z1 = zHubCenter + H_hub * 0.5;
+
+        const nLobes = Math.max(4, Math.min(8, Math.round(p.hub_lobe_count || 6)));
+        const lobeAmp = Math.max(1.0, Math.min(3.8, p.hub_lobe_amp ?? 2.4));
+        const lobeBase = Math.max(R_hex_corner + 2.2 + lobeAmp, R_hub - 2.6 - lobeAmp);
+        const flangeH = Math.max(0, Math.min(3.0, p.hub_retention_flange ?? 1.8));
+        const flangeT = 2.2;
+        const leadIn = 0.75;
+        const hexLeadIn = Math.min(0.45, (lobeBase - lobeAmp - R_hex_corner) * 0.35);
+
+        const lobeR = (th) => lobeBase + lobeAmp * Math.cos(nLobes * th);
+        function hexRadiusAt(th) {
+          const sector = Math.PI / 3;
+          const phi = (((th % sector) + sector) % sector) - Math.PI / 6;
+          return R_hex_in / Math.cos(phi);
+        }
+
+        const positions = [];
+        const indices = [];
+        const segs = 96;
+        const loop = [];
+
+        if (flangeH > 0.05) {
+          const R_flange = Math.min(R_in - 2.5, lobeBase + lobeAmp + flangeH);
+          const zF0 = Math.max(0.1, z0 - flangeT);
+          const fCh = 0.45;
+          loop.push(
+            { r: R_flange - fCh, z: zF0 },
+            { r: R_flange, z: zF0 + fCh },
+            { r: R_flange, z: z0 },
+            { r: lobeR, z: z0 }
+          );
+        } else {
+          loop.push({ r: lobeR, z: z0 });
+        }
+
+        loop.push(
+          { r: lobeR, z: z1 - leadIn },
+          { r: (th) => lobeR(th) - leadIn, z: z1 },
+          { r: R_axle, z: z1 },
+          { r: R_axle, z: z0 + hexDepth },
+          { r: hexRadiusAt, z: z0 + hexDepth },
+          { r: hexRadiusAt, z: z0 + hexLeadIn }
+        );
+        const zHexEntry = flangeH > 0.05 ? Math.max(0.1, z0 - flangeT) : z0;
+        if (flangeH > 0.05) {
+          loop.push(
+            { r: hexRadiusAt, z: zHexEntry + hexLeadIn },
+            { r: (th) => hexRadiusAt(th) + hexLeadIn, z: zHexEntry }
+          );
+        } else {
+          loop.push({ r: (th) => hexRadiusAt(th) + hexLeadIn, z: z0 });
+        }
+
+        const R_cnt = loop.length;
+        for (let ri = 0; ri < R_cnt; ri++) {
+          const spec = loop[ri];
+          for (let j = 0; j < segs; j++) {
+            const th = (j * Math.PI * 2) / segs;
+            const r = typeof spec.r === "function" ? spec.r(th) : spec.r;
+            positions.push(r * Math.cos(th), r * Math.sin(th), spec.z);
+          }
+        }
+        for (let ri = 0; ri < R_cnt; ri++) {
+          const rNext = (ri + 1) % R_cnt;
+          for (let j = 0; j < segs; j++) {
+            const jNext = (j + 1) % segs;
+            const a = ri * segs + j;
+            const b = ri * segs + jNext;
+            const c = rNext * segs + jNext;
+            const d = rNext * segs + j;
+            indices.push(a, b, c, a, c, d);
+          }
+        }
+
+        const posArray = new Float32Array(positions);
+        const idxArray = new Uint32Array(indices);
+        const topo = verifyManifoldAndVolume(posArray, idxArray, 0);
+        return {
+          positions: posArray,
+          indices: idxArray,
+          triangleCount: idxArray.length / 3,
+          vertexCount: posArray.length / 3,
+          isManifold: topo.isManifold,
+          volumeMm3: topo.volumeMm3,
+          metrics: {
+            lobeOd: (lobeBase + lobeAmp) * 2,
+            weightGrams: (topo.volumeMm3 / 1000) * 1.27 * 0.85
           }
         };
       }
@@ -2440,8 +2658,8 @@ def run(context):
       /* ------------------------------------------------------------------- */
       /* 7. THREE.JS 3D VIEWPORT & SMOOTH MOUSE/TOUCH ORBIT CONTROLS         */
       /* ------------------------------------------------------------------- */
-      let scene, camera, renderer, rootGroup, tireMesh, rimMesh, refStlMesh;
-      let tireMaterial, rimMaterial, wireMaterial, rimWireMaterial;
+      let scene, camera, renderer, rootGroup, tireMesh, rimMesh, hubMesh, refStlMesh;
+      let tireMaterial, rimMaterial, hubMaterial, wireMaterial, rimWireMaterial, hubWireMaterial;
 
       const camCtrl = {
         spherical: new THREE.Spherical(195, Math.PI * 0.42, Math.PI * 0.24),
@@ -2522,6 +2740,18 @@ def run(context):
           wireframe: true,
           transparent: true,
           opacity: 0.58
+        });
+        hubMaterial = new THREE.MeshStandardMaterial({
+          color: new THREE.Color("#64748b"),
+          roughness: 0.36,
+          metalness: 0.18,
+          flatShading: false
+        });
+        hubWireMaterial = new THREE.MeshBasicMaterial({
+          color: 0xfbbf24,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.65
         });
 
         bindViewportInputs(renderer.domElement);
@@ -2675,13 +2905,16 @@ def run(context):
         const showR = viewMode === "both" || viewMode === "rim" || viewMode === "exploded";
         tireMesh.visible = showT;
         rimMesh.visible = showR;
+        if (hubMesh) hubMesh.visible = showR;
         if (viewMode === "exploded") {
           const sep = state.tire_width * 0.68;
           tireMesh.position.z = -sep;
-          rimMesh.position.z = sep;
+          rimMesh.position.z = sep * 0.45;
+          if (hubMesh) hubMesh.position.z = sep * 1.45;
         } else {
           tireMesh.position.z = 0;
           rimMesh.position.z = 0;
+          if (hubMesh) hubMesh.position.z = 0;
         }
       }
 
@@ -2703,6 +2936,7 @@ def run(context):
         try {
           latestMeshData = buildPaddleTireMesh(state);
           latestRimMeshData = buildSkeletonRimMesh(state);
+          latestHubMeshData = buildPetgLobedHubMesh(state);
 
           // Update Three.js Tire Mesh
           if (tireMesh) {
@@ -2733,6 +2967,23 @@ def run(context):
           rimMesh.castShadow = true;
           rimMesh.receiveShadow = true;
           rootGroup.add(rimMesh);
+
+          if (hubMesh) {
+            rootGroup.remove(hubMesh);
+            hubMesh.geometry.dispose();
+            hubMesh = null;
+          }
+          if (latestHubMeshData) {
+            const hubGeom = new THREE.BufferGeometry();
+            hubGeom.setAttribute("position", new THREE.BufferAttribute(latestHubMeshData.positions, 3));
+            hubGeom.setIndex(new THREE.BufferAttribute(latestHubMeshData.indices, 1));
+            hubGeom.translate(0, 0, -state.tire_width * 0.5);
+            hubGeom.computeVertexNormals();
+            hubMesh = new THREE.Mesh(hubGeom, wireframeMode ? hubWireMaterial : hubMaterial);
+            hubMesh.castShadow = true;
+            hubMesh.receiveShadow = true;
+            rootGroup.add(hubMesh);
+          }
 
           applyViewModeTransforms();
 
@@ -2815,14 +3066,19 @@ def run(context):
         rim_fit_offset: (v) => `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(1)} mm`,
         rim_barrel_wall: (v) => `${Number(v).toFixed(1)} mm`,
         rim_bead_lip: (v) => `${Number(v).toFixed(1)} mm`,
-        rim_barrel_relief: (v) => `${Number(v).toFixed(1)} mm`
+        rim_barrel_relief: (v) => `${Number(v).toFixed(1)} mm`,
+        hub_lobe_count: (v) => `${Math.round(v)}`,
+        hub_lobe_amp: (v) => `${Number(v).toFixed(1)} mm`,
+        hub_lobe_fit: (v) => `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(2)} mm`,
+        hub_retention_flange: (v) => `${Number(v).toFixed(1)} mm`
       };
 
       const rimSliderKeys = new Set([
         "hub_axle_dia", "hub_hex_flat", "hub_hex_depth", "hub_hex_tol", "hub_od", "hub_thickness",
         "rim_spoke_count", "rim_spoke_sweep", "rim_spoke_width", "rim_hub_chord_pct",
         "rim_outer_chord_pct", "rim_junction_chamfer", "rim_offset",
-        "rim_fit_offset", "rim_barrel_wall", "rim_bead_lip", "rim_barrel_relief"
+        "rim_fit_offset", "rim_barrel_wall", "rim_bead_lip", "rim_barrel_relief",
+        "hub_lobe_count", "hub_lobe_amp", "hub_lobe_fit", "hub_retention_flange"
       ]);
 
       function syncControlsFromState() {
@@ -2839,6 +3095,26 @@ def run(context):
             active ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300" : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
           );
         });
+
+        document.querySelectorAll(".hubsplit-btn").forEach((btn) => {
+          const active = btn.dataset.hubsplit === state.hub_split_mode;
+          btn.className = "hubsplit-btn py-1.5 px-2 rounded-lg text-xs font-medium border transition " + (
+            active ? "border-amber-500/50 bg-amber-500/15 text-amber-300" : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
+          );
+        });
+        document.querySelectorAll(".carriermat-btn").forEach((btn) => {
+          const active = btn.dataset.carriermat === state.hub_carrier_mat;
+          btn.className = "carriermat-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border transition " + (
+            active ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300" : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
+          );
+        });
+        const petgBox = document.getElementById("petgHubControls");
+        const hubDlBtn = document.getElementById("btnDownloadHubStlSidebar");
+        const splitBadge = document.getElementById("v_hub_split_badge");
+        const is2p = state.hub_split_mode === "2piece";
+        if (petgBox) petgBox.style.display = is2p ? "" : "none";
+        if (hubDlBtn) hubDlBtn.style.display = is2p ? "" : "none";
+        if (splitBadge) splitBadge.textContent = is2p ? "2-Piece" : "Monolithic";
 
         document.querySelectorAll(".spokemode-btn").forEach((btn) => {
           const active = btn.dataset.spokemode === state.rim_spoke_mode;
@@ -3026,6 +3302,7 @@ def run(context):
           wireframeMode = !wireframeMode;
           if (tireMesh) tireMesh.material = wireframeMode ? wireMaterial : tireMaterial;
           if (rimMesh) rimMesh.material = wireframeMode ? rimWireMaterial : rimMaterial;
+          if (hubMesh) hubMesh.material = wireframeMode ? hubWireMaterial : hubMaterial;
           btnWire.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
             wireframeMode ? "bg-orange-500/20 text-orange-300 border-orange-500/40" : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
           );
@@ -3102,6 +3379,27 @@ def run(context):
         };
         document.getElementById("btnDownloadRimStlTop").addEventListener("click", triggerRimStlDownload);
         document.getElementById("btnDownloadRimStlSidebar").addEventListener("click", triggerRimStlDownload);
+        document.getElementById("btnDownloadHubStlSidebar").addEventListener("click", () => {
+          if (!latestHubMeshData) return;
+          const fname = `rc_petg_lobed_hub_${state.hub_lobe_count}L_${state.hub_hex_flat.toFixed(0)}hex_${state.hub_axle_dia.toFixed(1)}axle.stl`;
+          exportBinarySTL(latestHubMeshData, "1/10 RC Paddle Tire Studio - PETG Press-Fit Lobed Hub", fname);
+        });
+
+        document.querySelectorAll(".hubsplit-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.hub_split_mode = btn.dataset.hubsplit;
+            syncControlsFromState();
+            rebuildAll();
+          });
+        });
+        document.querySelectorAll(".carriermat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.hub_carrier_mat = btn.dataset.carriermat;
+            state.hub_lobe_fit = btn.dataset.carriermat === "compliant" ? -0.15 : 0.08;
+            syncControlsFromState();
+            rebuildAll();
+          });
+        });
 
         document.getElementById("btnCopyFusionParams").addEventListener("click", () => {
           const rows = getFusionParamsList(state);
