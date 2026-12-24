@@ -617,10 +617,27 @@
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <label for="p_rim_spoke_depth" class="text-slate-300">Strut Depth</label>
-                <span id="v_rim_spoke_depth" class="font-mono text-orange-300">5.6 mm</span>
+                <label for="p_rim_junction_chamfer" class="text-slate-300">45° Junction Chamfer</label>
+                <span id="v_rim_junction_chamfer" class="font-mono text-orange-300">1.8 mm</span>
               </div>
-              <input id="p_rim_spoke_depth" type="range" min="3.0" max="12.0" step="0.2" value="5.6" />
+              <input id="p_rim_junction_chamfer" type="range" min="0.0" max="5.0" step="0.2" value="1.8" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="p_rim_hub_chord_pct" class="text-slate-300">Hub-End Chord</label>
+                <span id="v_rim_hub_chord_pct" class="font-mono text-orange-300">85%</span>
+              </div>
+              <input id="p_rim_hub_chord_pct" type="range" min="35" max="100" step="5" value="85" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="p_rim_outer_chord_pct" class="text-slate-300">Rim-End Chord</label>
+                <span id="v_rim_outer_chord_pct" class="font-mono text-orange-300">65%</span>
+              </div>
+              <input id="p_rim_outer_chord_pct" type="range" min="20" max="100" step="5" value="65" />
             </div>
           </div>
 
@@ -1098,25 +1115,29 @@
         stampede12: {
           hub_axle_dia: 5.0, hub_hex_flat: 12.0, hub_hex_depth: 5.5, hub_hex_tol: 0.25,
           hub_od: 22.0, hub_thickness: 12.5, rim_spoke_mode: "tangent", rim_spoke_count: 6,
-          rim_spoke_sweep: 24, rim_spoke_width: 3.0, rim_spoke_depth: 5.6, rim_offset: -4.5,
+          rim_spoke_sweep: 24, rim_spoke_width: 3.0, rim_hub_chord_pct: 85, rim_outer_chord_pct: 65,
+          rim_junction_chamfer: 1.8, rim_offset: -4.5,
           rim_fit_offset: 0.4, rim_barrel_wall: 3.0, rim_bead_lip: 1.2, rim_barrel_relief: 0.7
         },
         ultralight12: {
           hub_axle_dia: 5.0, hub_hex_flat: 12.0, hub_hex_depth: 5.2, hub_hex_tol: 0.25,
           hub_od: 20.5, hub_thickness: 11.0, rim_spoke_mode: "tangent", rim_spoke_count: 5,
-          rim_spoke_sweep: 28, rim_spoke_width: 2.4, rim_spoke_depth: 4.8, rim_offset: -3.0,
+          rim_spoke_sweep: 28, rim_spoke_width: 2.4, rim_hub_chord_pct: 70, rim_outer_chord_pct: 45,
+          rim_junction_chamfer: 1.4, rim_offset: -3.0,
           rim_fit_offset: 0.4, rim_barrel_wall: 2.4, rim_bead_lip: 1.0, rim_barrel_relief: 0.9
         },
         arrma14: {
           hub_axle_dia: 5.2, hub_hex_flat: 14.0, hub_hex_depth: 6.2, hub_hex_tol: 0.25,
           hub_od: 25.0, hub_thickness: 13.5, rim_spoke_mode: "turbine", rim_spoke_count: 8,
-          rim_spoke_sweep: 26, rim_spoke_width: 3.4, rim_spoke_depth: 6.4, rim_offset: -3.5,
+          rim_spoke_sweep: 26, rim_spoke_width: 3.4, rim_hub_chord_pct: 90, rim_outer_chord_pct: 75,
+          rim_junction_chamfer: 2.2, rim_offset: -3.5,
           rim_fit_offset: 0.4, rim_barrel_wall: 3.2, rim_bead_lip: 1.4, rim_barrel_relief: 0.6
         },
         heavy17: {
           hub_axle_dia: 6.2, hub_hex_flat: 17.0, hub_hex_depth: 7.5, hub_hex_tol: 0.30,
           hub_od: 30.0, hub_thickness: 16.0, rim_spoke_mode: "tangent", rim_spoke_count: 8,
-          rim_spoke_sweep: 22, rim_spoke_width: 3.6, rim_spoke_depth: 7.4, rim_offset: -5.0,
+          rim_spoke_sweep: 22, rim_spoke_width: 3.6, rim_hub_chord_pct: 100, rim_outer_chord_pct: 85,
+          rim_junction_chamfer: 2.6, rim_offset: -5.0,
           rim_fit_offset: 0.5, rim_barrel_wall: 3.8, rim_bead_lip: 1.8, rim_barrel_relief: 0.8
         }
       };
@@ -1520,38 +1541,54 @@
           barrelLoop.push({ r: R_od, z: W });
         }
 
-        const spokeZBarrel = Math.max(4.5, Math.min(W - 4.5, W * 0.5 + p.rim_offset * 0.25));
-        const bandHalf = Math.min(p.rim_spoke_depth * 0.6 + 1.2, W * 0.26);
-        const edgeBand = Math.min(3.0, W * 0.12);
+        const hubChord = Math.max(2.4, Math.min(H_hub, H_hub * ((p.rim_hub_chord_pct || 85) / 100)));
+        const rimChord = Math.max(2.4, Math.min(W, W * ((p.rim_outer_chord_pct || 65) / 100)));
+        const jChamf = Math.max(0, Math.min(5.0, p.rim_junction_chamfer ?? 1.8));
 
-        if (relief > 0.08 && spokeZBarrel - bandHalf > edgeBand + relief + 1.0 && W - (spokeZBarrel + bandHalf) > edgeBand + relief + 1.0) {
-          barrelLoop.push({ r: R_in, z: W });
+        const zHubLo = Math.max(z0, zHubCenter - hubChord * 0.5);
+        const zHubHi = Math.min(z1, zHubCenter + hubChord * 0.5);
+        const spokeZBarrel = Math.max(rimChord * 0.5, Math.min(W - rimChord * 0.5, W * 0.5 + p.rim_offset * 0.25));
+        const zRimLo = Math.max(0, spokeZBarrel - rimChord * 0.5);
+        const zRimHi = Math.min(W, spokeZBarrel + rimChord * 0.5);
+
+        const edgeBand = Math.min(3.0, W * 0.12);
+        const landLo = Math.max(0, zRimLo - jChamf);
+        const landHi = Math.min(W, zRimHi + jChamf);
+        const canFrontRelief = relief > 0.08 && (W - landHi) > edgeBand + relief + 1.0;
+        const canRearRelief = relief > 0.08 && landLo > edgeBand + relief + 1.0;
+        const barrelEdgeChamf = Math.min(0.6, jChamf * 0.3, wall * 0.22);
+
+        barrelLoop.push({ r: R_in + barrelEdgeChamf, z: W });
+        barrelLoop.push({ r: R_in, z: W - barrelEdgeChamf });
+        if (canFrontRelief) {
           barrelLoop.push({ r: R_in, z: W - edgeBand });
           barrelLoop.push({ r: R_in + relief, z: W - edgeBand - relief });
-          barrelLoop.push({ r: R_in + relief, z: spokeZBarrel + bandHalf + relief });
-          barrelLoop.push({ r: R_in, z: spokeZBarrel + bandHalf });
-          barrelLoop.push({ r: R_in, z: spokeZBarrel - bandHalf });
-          barrelLoop.push({ r: R_in + relief, z: spokeZBarrel - bandHalf - relief });
+          barrelLoop.push({ r: R_in + relief, z: landHi + relief });
+          barrelLoop.push({ r: R_in, z: landHi });
+        }
+        if (canRearRelief) {
+          barrelLoop.push({ r: R_in, z: landLo });
+          barrelLoop.push({ r: R_in + relief, z: landLo - relief });
           barrelLoop.push({ r: R_in + relief, z: edgeBand + relief });
           barrelLoop.push({ r: R_in, z: edgeBand });
-          barrelLoop.push({ r: R_in, z: 0 });
-        } else {
-          barrelLoop.push({ r: R_in, z: W });
-          barrelLoop.push({ r: R_in, z: 0 });
         }
+        barrelLoop.push({ r: R_in, z: barrelEdgeChamf });
+        barrelLoop.push({ r: R_in + barrelEdgeChamf, z: 0 });
         addRevolvedShell(barrelLoop, 72);
 
-        // 2) Central Hub Boss (5mm Axle Bore + 12mm Drive Hex Pocket)
+        // 2) Central Hub Boss (5mm Axle Bore + 12mm Drive Hex Pocket + Chamfered Outer Edges)
         function hexRadiusAt(th) {
           const sector = Math.PI / 3;
           const phi = (((th % sector) + sector) % sector) - Math.PI / 6;
           return R_hex_in / Math.cos(phi);
         }
         const hexLeadIn = Math.min(0.45, (R_hub - R_hex_corner) * 0.35);
-        const nutChamf = Math.min(0.7, (R_hub - R_axle) * 0.2, (H_hub - hexDepth) * 0.35);
+        const nutChamf = Math.min(0.8, Math.max(0.35, jChamf * 0.35), (R_hub - R_axle) * 0.2, (H_hub - hexDepth) * 0.35);
+        const rearHubChamf = Math.min(0.6, jChamf * 0.28, (R_hub - R_hex_corner) * 0.25, hexDepth * 0.2);
 
         const hubLoop = [
-          { r: R_hub, z: z0 },
+          { r: R_hub - rearHubChamf, z: z0 },
+          { r: R_hub, z: z0 + rearHubChamf },
           { r: R_hub, z: z1 - nutChamf },
           { r: R_hub - nutChamf, z: z1 },
           { r: R_axle, z: z1 },
@@ -1562,54 +1599,82 @@
         ];
         addRevolvedShell(hubLoop, 48);
 
-        // 3) Sparse Skeleton Spoke Struts
+        // 3) Shear-Free Variable-Chord Skeleton Spoke Struts with 45-deg Junction Chamfers & Safe Embeds
         const N_st = Math.round(p.rim_spoke_count);
         const sweepRad = (p.rim_spoke_sweep * Math.PI) / 180;
         const spokeW = p.rim_spoke_width;
-        const spokeD = Math.min(p.rim_spoke_depth, W - 2.0, H_hub + 2.0);
-        const rStart = Math.max(R_hex_corner + 1.1, R_hub - 1.4);
-        const rEnd = R_in + 1.1;
+        const hubEmbed = Math.min(1.2, Math.max(0.35, (R_hub - R_hex_corner) * 0.35));
+        const barrelEmbed = Math.min(1.1, Math.max(0.35, wall * 0.35));
+        const rStart = Math.max(R_hex_corner + 1.4, R_hub - hubEmbed);
+        const rEnd = Math.min(R_od - 0.8, R_in + barrelEmbed);
 
-        const strutSteps = 10;
+        const spanR = Math.max(1.0, rEnd - rStart);
+        const cFrac = Math.min(0.28, jChamf / spanR);
+        const sStations = [0];
+        if (cFrac > 0.015) {
+          sStations.push(cFrac * 0.38, cFrac);
+        }
+        const midLo = cFrac > 0.015 ? cFrac : 0;
+        const midHi = cFrac > 0.015 ? 1 - cFrac : 1;
+        const midSteps = 8;
+        for (let m = 1; m < midSteps; m++) {
+          sStations.push(midLo + (midHi - midLo) * (m / midSteps));
+        }
+        if (cFrac > 0.015) {
+          sStations.push(1 - cFrac, 1 - cFrac * 0.38);
+        }
+        sStations.push(1);
+
+        const strutSteps = sStations.length - 1;
         let strutCount = 0;
         const ch = 0.72;
         const profPts = [[1, ch], [ch, 1], [-ch, 1], [-1, ch], [-1, -ch], [-ch, -1], [ch, -1], [1, -ch]];
 
         function addLoftedStrut(evalCenterline) {
           strutCount++;
-          const pts = [];
-          for (let i = 0; i <= strutSteps; i++) pts.push(evalCenterline(i / strutSteps));
+          const pts = sStations.map((s) => evalCenterline(s));
           const ringStart = positions.length / 3;
           const P_CNT = profPts.length;
+          let zMidFirst = zHubCenter;
+          let zMidLast = spokeZBarrel;
 
           for (let i = 0; i <= strutSteps; i++) {
-            const s = i / strutSteps;
+            const s = sStations[i];
             const cur = pts[i];
             const prev = pts[Math.max(0, i - 1)];
             const next = pts[Math.min(strutSteps, i + 1)];
 
-            let tx = next[0] - prev[0], ty = next[1] - prev[1], tz = next[2] - prev[2];
-            const tLen = Math.hypot(tx, ty, tz) || 1;
-            tx /= tLen; ty /= tLen; tz /= tLen;
+            // Pure horizontal XY tangent & circumferential normal (zero axial shearing under rim_offset)
+            let tx = next[0] - prev[0], ty = next[1] - prev[1];
+            const tLen = Math.hypot(tx, ty) || 1;
+            tx /= tLen; ty /= tLen;
+            const lx = -ty;
+            const ly = tx;
 
-            let bx = -tz * tx, by = -tz * ty, bz = 1 - tz * tz;
-            const bLen = Math.hypot(bx, by, bz) || 1;
-            bx /= bLen; by /= bLen; bz /= bLen;
+            // 45-deg junction chamfer gusset at hub (s -> 0) and barrel (s -> 1)
+            const gHub = (cFrac > 0.005 && s < cFrac) ? jChamf * (1 - s / cFrac) : 0;
+            const gRim = (cFrac > 0.005 && s > 1 - cFrac) ? jChamf * ((s - (1 - cFrac)) / cFrac) : 0;
+            const g = Math.max(gHub, gRim);
 
-            const lx = by * tz - bz * ty;
-            const ly = bz * tx - bx * tz;
-            const lz = bx * ty - by * tx;
+            const zLoBase = zHubLo + (zRimLo - zHubLo) * s;
+            const zHiBase = zHubHi + (zRimHi - zHubHi) * s;
+            const zLoBound = s < 0.05 ? Math.max(0.15, z0) : 0.15;
+            const zHiBound = s < 0.05 ? Math.min(W - 0.15, z1) : W - 0.15;
+            const zLo = Math.max(zLoBound, zLoBase - g);
+            const zHi = Math.min(zHiBound, zHiBase + g);
+            const zMid = 0.5 * (zLo + zHi);
+            const hd = Math.max(0.6, 0.5 * (zHi - zLo));
+            const hw = 0.5 * spokeW * (1.04 - 0.14 * s) + g * 0.85;
 
-            const rootFlare = 1.0 + 0.28 * Math.pow(1 - s, 4) + 0.20 * Math.pow(s, 4);
-            const hw = 0.5 * spokeW * (1.08 - 0.22 * s) * rootFlare;
-            const hd = 0.5 * spokeD * (1.04 - 0.14 * s);
+            if (i === 0) zMidFirst = zMid;
+            if (i === strutSteps) zMidLast = zMid;
 
             for (let k = 0; k < P_CNT; k++) {
               const uL = profPts[k][0] * hw;
-              const uB = profPts[k][1] * hd;
-              const vx = cur[0] + lx * uL + bx * uB;
-              const vy = cur[1] + ly * uL + by * uB;
-              const vz = Math.max(0.2, Math.min(W - 0.2, cur[2] + lz * uL + bz * uB));
+              const uZ = profPts[k][1] * hd;
+              const vx = cur[0] + lx * uL;
+              const vy = cur[1] + ly * uL;
+              const vz = Math.max(0.15, Math.min(W - 0.15, zMid + uZ));
               pushVert(vx, vy, vz);
             }
           }
@@ -1625,12 +1690,12 @@
             }
           }
 
-          const c0 = pushVert(pts[0][0], pts[0][1], pts[0][2]);
+          const c0 = pushVert(pts[0][0], pts[0][1], zMidFirst);
           for (let k = 0; k < P_CNT; k++) {
             indices.push(c0, ringStart + k, ringStart + ((k + 1) % P_CNT));
           }
           const lastRing = ringStart + strutSteps * P_CNT;
-          const c1 = pushVert(pts[strutSteps][0], pts[strutSteps][1], pts[strutSteps][2]);
+          const c1 = pushVert(pts[strutSteps][0], pts[strutSteps][1], zMidLast);
           for (let k = 0; k < P_CNT; k++) {
             indices.push(c1, lastRing + ((k + 1) % P_CNT), lastRing + k);
           }
@@ -1831,8 +1896,10 @@ hub_thickness     = ${p.hub_thickness.toFixed(1)};   // [8:0.5:20] Central hub a
 rim_spoke_mode    = "${p.rim_spoke_mode}"; // ["tangent", "turbine", "radial"]
 rim_spoke_count   = ${Math.round(p.rim_spoke_count)};      // [4:1:12] Spoke pairs (tangent) or count
 rim_spoke_sweep   = ${Math.round(p.rim_spoke_sweep)};     // [0:1:42] Tangential / turbine angle (deg)
-rim_spoke_width   = ${p.rim_spoke_width.toFixed(1)};    // [1.8:0.2:6] Skeleton strut width (mm)
-rim_spoke_depth   = ${p.rim_spoke_depth.toFixed(1)};    // [3:0.2:12] Skeleton strut axial depth (mm)
+rim_spoke_width      = ${p.rim_spoke_width.toFixed(1)};    // [1.8:0.2:6] Skeleton strut width (mm)
+rim_hub_chord_pct    = ${Math.round(p.rim_hub_chord_pct)};     // [35:5:100] Hub-end axial chord (% of hub_thickness)
+rim_outer_chord_pct  = ${Math.round(p.rim_outer_chord_pct)};     // [20:5:100] Rim-end axial chord (% of tire_width)
+rim_junction_chamfer = ${p.rim_junction_chamfer.toFixed(1)};    // [0:0.2:5] 45-deg hub & rim junction chamfer gusset (mm)
 rim_offset        = ${p.rim_offset.toFixed(1)};   // [-14:0.5:14] Wheel dish axial offset (mm)
 rim_fit_offset    = ${p.rim_fit_offset.toFixed(1)};    // [-0.5:0.1:1.2] Press-fit interference vs tire bore
 rim_barrel_wall   = ${p.rim_barrel_wall.toFixed(1)};    // [2:0.1:6] Rim barrel wall thickness (mm)
@@ -1977,16 +2044,29 @@ module rc_skeleton_rim() {
     H_hub = min(W, max(hub_hex_depth + 3.2, hub_thickness));
     z_hc  = max(H_hub * 0.5, min(W - H_hub * 0.5, W * 0.5 + rim_offset));
     z0    = z_hc - H_hub * 0.5;
-    z_sb  = max(4.5, min(W - 4.5, W * 0.5 + rim_offset * 0.25));
+    hub_ch = max(2.4, min(H_hub, H_hub * rim_hub_chord_pct / 100));
+    rim_ch = max(2.4, min(W, W * rim_outer_chord_pct / 100));
+    j_ch   = max(0, min(5.0, rim_junction_chamfer));
+    z_sb   = max(rim_ch * 0.5, min(W - rim_ch * 0.5, W * 0.5 + rim_offset * 0.25));
+    z_h_lo = max(z0, z_hc - hub_ch * 0.5);
+    z_h_hi = min(z0 + H_hub, z_hc + hub_ch * 0.5);
+    z_r_lo = max(0, z_sb - rim_ch * 0.5);
+    z_r_hi = min(W, z_sb + rim_ch * 0.5);
 
-    r_s0 = max(R_hex_corner + 1.2, R_hub - 1.4);
-    r_s1 = R_in + 1.0;
-    s_d  = min(rim_spoke_depth, W - 2.0, H_hub + 2.0);
+    hub_emb = min(1.2, max(0.35, (R_hub - R_hex_corner) * 0.35));
+    bar_emb = min(1.1, max(0.35, wall * 0.35));
+    r_s0    = max(R_hex_corner + 1.4, R_hub - hub_emb);
+    r_s1    = min(R_od - 0.8, R_in + bar_emb);
 
-    module strut_beam(p0, p1, w, d) {
+    module strut_slice(xy, w, z_lo, z_hi) {
+        translate([xy[0], xy[1], z_lo])
+            cylinder(d = w, h = max(0.6, z_hi - z_lo), $fn = 12);
+    }
+
+    module strut_span(p0, p1, w0, w1, z0_lo, z0_hi, z1_lo, z1_hi) {
         hull() {
-            translate(p0) scale([1, 1, d / w]) sphere(d = w, $fn = 12);
-            translate(p1) scale([1, 1, d / w]) sphere(d = w, $fn = 12);
+            strut_slice(p0, w0, z0_lo, z0_hi);
+            strut_slice(p1, w1, z1_lo, z1_hi);
         }
     }
 
@@ -1997,38 +2077,59 @@ module rc_skeleton_rim() {
                     ? [[R_od + lipH, 0], [R_od + lipH, lipW], [R_od, lipW + lipR],
                        [R_od, W - lipW - lipR], [R_od + lipH, W - lipW], [R_od + lipH, W]]
                     : [[R_od, 0], [R_od, W]];
-                b_half = min(s_d * 0.6 + 1.2, W * 0.26);
-                e_band = min(3.0, W * 0.12);
-                inner_prof = (rel > 0.08 && z_sb - b_half > e_band + rel + 1 && W - (z_sb + b_half) > e_band + rel + 1)
+                e_band  = min(3.0, W * 0.12);
+                land_lo = max(0, z_r_lo - j_ch);
+                land_hi = min(W, z_r_hi + j_ch);
+                can_f   = rel > 0.08 && (W - land_hi) > e_band + rel + 1;
+                can_r   = rel > 0.08 && land_lo > e_band + rel + 1;
+                f_pts   = can_f
                     ? [[R_in, W], [R_in, W - e_band], [R_in + rel, W - e_band - rel],
-                       [R_in + rel, z_sb + b_half + rel], [R_in, z_sb + b_half],
-                       [R_in, z_sb - b_half], [R_in + rel, z_sb - b_half - rel],
+                       [R_in + rel, land_hi + rel], [R_in, land_hi]]
+                    : [[R_in, W]];
+                r_pts   = can_r
+                    ? [[R_in, land_lo], [R_in + rel, land_lo - rel],
                        [R_in + rel, e_band + rel], [R_in, e_band], [R_in, 0]]
-                    : [[R_in, W], [R_in, 0]];
-                polygon(concat(outer_prof, inner_prof));
+                    : [[R_in, 0]];
+                polygon(concat(outer_prof, f_pts, r_pts));
             }
             translate([0, 0, z0]) cylinder(r = R_hub, h = H_hub, $fn = 48);
 
             dA = 360 / rim_spoke_count;
+            c_f = min(0.28, j_ch / max(1.0, r_s1 - r_s0));
             for (k = [0 : rim_spoke_count - 1]) {
                 rotate([0, 0, k * dA]) {
                     if (rim_spoke_mode == "tangent") {
                         spread = min(12.5, dA * 0.28);
                         for (dir = [-1, 1]) {
                             a0 = dir * spread; a1 = dir * (spread + rim_spoke_sweep);
-                            strut_beam([r_s0 * cos(a0), r_s0 * sin(a0), z_hc], [r_s1 * cos(a1), r_s1 * sin(a1), z_sb], rim_spoke_width, s_d);
+                            p_s0 = [r_s0 * cos(a0), r_s0 * sin(a0)];
+                            p_s1 = [r_s1 * cos(a1), r_s1 * sin(a1)];
+                            p_c0 = p_s0 + (p_s1 - p_s0) * c_f;
+                            p_c1 = p_s0 + (p_s1 - p_s0) * (1 - c_f);
+                            strut_span(p_s0, p_c0, rim_spoke_width + j_ch * 1.6, rim_spoke_width, max(z0, z_h_lo - j_ch), min(z0 + H_hub, z_h_hi + j_ch), z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f);
+                            strut_span(p_c0, p_c1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f));
+                            strut_span(p_c1, p_s1, rim_spoke_width * 0.9, rim_spoke_width * 0.9 + j_ch * 1.6, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f), max(0.15, z_r_lo - j_ch), min(W - 0.15, z_r_hi + j_ch));
                         }
                     } else if (rim_spoke_mode == "turbine") {
-                        for (j = [0 : 5]) {
-                            sA = j / 6; sB = (j + 1) / 6;
+                        for (j = [0 : 7]) {
+                            sA = j / 8; sB = (j + 1) / 8;
                             rA = r_s0 + (r_s1 - r_s0) * sA; rB = r_s0 + (r_s1 - r_s0) * sB;
                             aA = rim_spoke_sweep * (0.35 * sA + 0.65 * sA * sA);
                             aB = rim_spoke_sweep * (0.35 * sB + 0.65 * sB * sB);
-                            zA = z_hc + (z_sb - z_hc) * sA; zB = z_hc + (z_sb - z_hc) * sB;
-                            strut_beam([rA * cos(aA), rA * sin(aA), zA], [rB * cos(aB), rB * sin(aB), zB], rim_spoke_width, s_d);
+                            gA = max((c_f > 0.01 && sA < c_f) ? j_ch * (1 - sA / c_f) : 0, (c_f > 0.01 && sA > 1 - c_f) ? j_ch * ((sA - (1 - c_f)) / c_f) : 0);
+                            gB = max((c_f > 0.01 && sB < c_f) ? j_ch * (1 - sB / c_f) : 0, (c_f > 0.01 && sB > 1 - c_f) ? j_ch * ((sB - (1 - c_f)) / c_f) : 0);
+                            strut_span([rA * cos(aA), rA * sin(aA)], [rB * cos(aB), rB * sin(aB)],
+                                rim_spoke_width + gA * 1.6, rim_spoke_width + gB * 1.6,
+                                max(0.15, z_h_lo + (z_r_lo - z_h_lo) * sA - gA), min(W - 0.15, z_h_hi + (z_r_hi - z_h_hi) * sA + gA),
+                                max(0.15, z_h_lo + (z_r_lo - z_h_lo) * sB - gB), min(W - 0.15, z_h_hi + (z_r_hi - z_h_hi) * sB + gB));
                         }
                     } else {
-                        strut_beam([r_s0, 0, z_hc], [r_s1, 0, z_sb], rim_spoke_width, s_d);
+                        p_s0 = [r_s0, 0]; p_s1 = [r_s1, 0];
+                        p_c0 = [r_s0 + (r_s1 - r_s0) * c_f, 0];
+                        p_c1 = [r_s0 + (r_s1 - r_s0) * (1 - c_f), 0];
+                        strut_span(p_s0, p_c0, rim_spoke_width + j_ch * 1.6, rim_spoke_width, max(z0, z_h_lo - j_ch), min(z0 + H_hub, z_h_hi + j_ch), z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f);
+                        strut_span(p_c0, p_c1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f));
+                        strut_span(p_c1, p_s1, rim_spoke_width * 0.9, rim_spoke_width * 0.9 + j_ch * 1.6, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f), max(0.15, z_r_lo - j_ch), min(W - 0.15, z_r_hi + j_ch));
                     }
                 }
             }
@@ -2086,7 +2187,9 @@ if (render_part == "tire") {
           { name: "RimSpokeCount", unit: "", expr: `${Math.round(p.rim_spoke_count)}`, role: p.rim_spoke_mode === "tangent" ? "Tangential truss spoke pairs" : "Skeleton spoke count" },
           { name: "RimSpokeSweep", unit: "deg", expr: `${Math.round(p.rim_spoke_sweep)} deg`, role: "Tangential truss / turbine sweep angle" },
           { name: "RimSpokeWidth", unit: "mm", expr: `${p.rim_spoke_width.toFixed(1)} mm`, role: "Skeleton spoke strut width" },
-          { name: "RimSpokeDepth", unit: "mm", expr: `${p.rim_spoke_depth.toFixed(1)} mm`, role: "Skeleton spoke axial depth" }
+          { name: "RimHubChordPct", unit: "", expr: `${Math.round(p.rim_hub_chord_pct)}`, role: "Hub-end axial chord (% of HubThickness)" },
+          { name: "RimOuterChordPct", unit: "", expr: `${Math.round(p.rim_outer_chord_pct)}`, role: "Rim-end axial chord (% of TireWidth)" },
+          { name: "RimJunctionChamfer", unit: "mm", expr: `${p.rim_junction_chamfer.toFixed(1)} mm`, role: "45-deg hub & barrel junction chamfer gusset" }
         ];
       }
 
@@ -2141,8 +2244,10 @@ def run(context):
         rim_spoke_mode  = '${p.rim_spoke_mode}'
         rim_spoke_count = ${Math.round(p.rim_spoke_count)}
         rim_spoke_sweep = math.radians(${p.rim_spoke_sweep.toFixed(1)})
-        rim_spoke_width = ${p.rim_spoke_width.toFixed(2)} * MM
-        rim_spoke_depth = ${p.rim_spoke_depth.toFixed(2)} * MM
+        rim_spoke_width      = ${p.rim_spoke_width.toFixed(2)} * MM
+        rim_hub_chord_pct    = ${Math.round(p.rim_hub_chord_pct)} / 100.0
+        rim_outer_chord_pct  = ${Math.round(p.rim_outer_chord_pct)} / 100.0
+        rim_junction_chamfer = ${p.rim_junction_chamfer.toFixed(2)} * MM
 
         origin = adsk.core.Point3D.create(0, 0, 0)
 
@@ -2247,7 +2352,13 @@ def run(context):
         sp_in.setByOffset(rim_comp.xYConstructionPlane, adsk.core.ValueInput.createByReal(z_hc))
         sk_sp = rim_comp.sketches.add(r_planes.add(sp_in))
         sl = sk_sp.sketchCurves.sketchLines
-        r_s0, r_s1 = max(r_hex_corner + 1.2 * MM, r_hub - 1.2 * MM), r_rim_in + 1.0 * MM
+        hub_emb = min(1.2 * MM, max(0.35 * MM, (r_hub - r_hex_corner) * 0.35))
+        bar_emb = min(1.1 * MM, max(0.35 * MM, rim_barrel_wall * 0.35))
+        r_s0 = max(r_hex_corner + 1.4 * MM, r_hub - hub_emb)
+        r_s1 = min(r_rim_od - 0.8 * MM, r_rim_in + bar_emb)
+        hub_chord = max(2.4 * MM, min(h_hub, h_hub * rim_hub_chord_pct))
+        rim_chord = max(2.4 * MM, min(tire_width, tire_width * rim_outer_chord_pct))
+        eff_chord = max(hub_chord, rim_chord)
         dirs = [-1, 1] if rim_spoke_mode == 'tangent' else [1]
         spread = min(math.radians(12.5), (2 * math.pi / rim_spoke_count) * 0.28) if rim_spoke_mode == 'tangent' else 0.0
         for d in dirs:
@@ -2255,15 +2366,18 @@ def run(context):
             x0, y0, x1, y1 = r_s0 * math.cos(a0), r_s0 * math.sin(a0), r_s1 * math.cos(a1), r_s1 * math.sin(a1)
             dx, dy = x1 - x0, y1 - y0
             ln = math.hypot(dx, dy) or 1.0
-            nx, ny = -dy / ln * (rim_spoke_width * 0.5), dx / ln * (rim_spoke_width * 0.5)
-            q = [adsk.core.Point3D.create(x0 + nx, y0 + ny, 0), adsk.core.Point3D.create(x1 + nx, y1 + ny, 0),
-                 adsk.core.Point3D.create(x1 - nx, y1 - ny, 0), adsk.core.Point3D.create(x0 - nx, y0 - ny, 0)]
+            hw0 = rim_spoke_width * 0.5 + rim_junction_chamfer * 0.5
+            hw1 = rim_spoke_width * 0.45 + rim_junction_chamfer * 0.5
+            nx0, ny0 = -dy / ln * hw0, dx / ln * hw0
+            nx1, ny1 = -dy / ln * hw1, dx / ln * hw1
+            q = [adsk.core.Point3D.create(x0 + nx0, y0 + ny0, 0), adsk.core.Point3D.create(x1 + nx1, y1 + ny1, 0),
+                 adsk.core.Point3D.create(x1 - nx1, y1 - ny1, 0), adsk.core.Point3D.create(x0 - nx0, y0 - ny0, 0)]
             for i in range(4): sl.addByTwoPoints(q[i], q[(i + 1) % 4])
 
         sp_profs = adsk.core.ObjectCollection.create()
         for pr in sk_sp.profiles: sp_profs.add(pr)
         spe_in = r_ext.createInput(sp_profs, adsk.fusion.FeatureOperations.JoinFeatureOperation)
-        spe_in.setSymmetricExtent(adsk.core.ValueInput.createByReal(rim_spoke_depth * 0.5), False)
+        spe_in.setSymmetricExtent(adsk.core.ValueInput.createByReal(eff_chord * 0.5), False)
         sp_col = adsk.core.ObjectCollection.create()
         sp_col.add(r_ext.add(spe_in))
         rp_in = rim_comp.features.circularPatternFeatures.createInput(sp_col, rim_comp.zConstructionAxis)
@@ -2648,7 +2762,9 @@ def run(context):
         rim_spoke_count: (v) => state.rim_spoke_mode === "tangent" ? `${Math.round(v)} pairs` : `${Math.round(v)}`,
         rim_spoke_sweep: (v) => `${Math.round(v)}°`,
         rim_spoke_width: (v) => `${Number(v).toFixed(1)} mm`,
-        rim_spoke_depth: (v) => `${Number(v).toFixed(1)} mm`,
+        rim_hub_chord_pct: (v) => `${Math.round(v)}%`,
+        rim_outer_chord_pct: (v) => `${Math.round(v)}%`,
+        rim_junction_chamfer: (v) => `${Number(v).toFixed(1)} mm`,
         rim_offset: (v) => `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(1)} mm`,
         rim_fit_offset: (v) => `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(1)} mm`,
         rim_barrel_wall: (v) => `${Number(v).toFixed(1)} mm`,
@@ -2658,7 +2774,8 @@ def run(context):
 
       const rimSliderKeys = new Set([
         "hub_axle_dia", "hub_hex_flat", "hub_hex_depth", "hub_hex_tol", "hub_od", "hub_thickness",
-        "rim_spoke_count", "rim_spoke_sweep", "rim_spoke_width", "rim_spoke_depth", "rim_offset",
+        "rim_spoke_count", "rim_spoke_sweep", "rim_spoke_width", "rim_hub_chord_pct",
+        "rim_outer_chord_pct", "rim_junction_chamfer", "rim_offset",
         "rim_fit_offset", "rim_barrel_wall", "rim_bead_lip", "rim_barrel_relief"
       ]);
 
