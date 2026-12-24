@@ -1558,8 +1558,12 @@
         const canRearRelief = relief > 0.08 && landLo > edgeBand + relief + 1.0;
         const barrelEdgeChamf = Math.min(0.6, jChamf * 0.3, wall * 0.22);
 
-        barrelLoop.push({ r: R_in + barrelEdgeChamf, z: W });
-        barrelLoop.push({ r: R_in, z: W - barrelEdgeChamf });
+        if (barrelEdgeChamf > 0.02) {
+          barrelLoop.push({ r: R_in + barrelEdgeChamf, z: W });
+          barrelLoop.push({ r: R_in, z: W - barrelEdgeChamf });
+        } else {
+          barrelLoop.push({ r: R_in, z: W });
+        }
         if (canFrontRelief) {
           barrelLoop.push({ r: R_in, z: W - edgeBand });
           barrelLoop.push({ r: R_in + relief, z: W - edgeBand - relief });
@@ -1572,8 +1576,12 @@
           barrelLoop.push({ r: R_in + relief, z: edgeBand + relief });
           barrelLoop.push({ r: R_in, z: edgeBand });
         }
-        barrelLoop.push({ r: R_in, z: barrelEdgeChamf });
-        barrelLoop.push({ r: R_in + barrelEdgeChamf, z: 0 });
+        if (barrelEdgeChamf > 0.02) {
+          barrelLoop.push({ r: R_in, z: barrelEdgeChamf });
+          barrelLoop.push({ r: R_in + barrelEdgeChamf, z: 0 });
+        } else {
+          barrelLoop.push({ r: R_in, z: 0 });
+        }
         addRevolvedShell(barrelLoop, 72);
 
         // 2) Central Hub Boss (5mm Axle Bore + 12mm Drive Hex Pocket + Chamfered Outer Edges)
@@ -1586,9 +1594,14 @@
         const nutChamf = Math.min(0.8, Math.max(0.35, jChamf * 0.35), (R_hub - R_axle) * 0.2, (H_hub - hexDepth) * 0.35);
         const rearHubChamf = Math.min(0.6, jChamf * 0.28, (R_hub - R_hex_corner) * 0.25, hexDepth * 0.2);
 
-        const hubLoop = [
-          { r: R_hub - rearHubChamf, z: z0 },
-          { r: R_hub, z: z0 + rearHubChamf },
+        const hubLoop = [];
+        if (rearHubChamf > 0.02) {
+          hubLoop.push({ r: R_hub - rearHubChamf, z: z0 });
+          hubLoop.push({ r: R_hub, z: z0 + rearHubChamf });
+        } else {
+          hubLoop.push({ r: R_hub, z: z0 });
+        }
+        hubLoop.push(
           { r: R_hub, z: z1 - nutChamf },
           { r: R_hub - nutChamf, z: z1 },
           { r: R_axle, z: z1 },
@@ -1596,7 +1609,7 @@
           { r: hexRadiusAt, z: z0 + hexDepth },
           { r: hexRadiusAt, z: z0 + hexLeadIn },
           { r: (th) => hexRadiusAt(th) + hexLeadIn, z: z0 }
-        ];
+        );
         addRevolvedShell(hubLoop, 48);
 
         // 3) Shear-Free Variable-Chord Skeleton Spoke Struts with 45-deg Junction Chamfers & Safe Embeds
@@ -1658,8 +1671,9 @@
 
             const zLoBase = zHubLo + (zRimLo - zHubLo) * s;
             const zHiBase = zHubHi + (zRimHi - zHubHi) * s;
-            const zLoBound = s < 0.05 ? Math.max(0.15, z0) : 0.15;
-            const zHiBound = s < 0.05 ? Math.min(W - 0.15, z1) : W - 0.15;
+            const hubClampW = Math.max(0, 1 - s / Math.max(0.08, cFrac || 0.08));
+            const zLoBound = 0.15 + (Math.max(0.15, z0) - 0.15) * hubClampW;
+            const zHiBound = (W - 0.15) - ((W - 0.15) - Math.min(W - 0.15, z1)) * hubClampW;
             const zLo = Math.max(zLoBound, zLoBase - g);
             const zHi = Math.min(zHiBound, zHiBase + g);
             const zMid = 0.5 * (zLo + zHi);
@@ -1679,6 +1693,7 @@
             }
           }
 
+          // Outward-facing CCW winding (positive signed volume)
           for (let i = 0; i < strutSteps; i++) {
             for (let k = 0; k < P_CNT; k++) {
               const kN = (k + 1) % P_CNT;
@@ -1686,18 +1701,18 @@
               const b = ringStart + i * P_CNT + kN;
               const c = ringStart + (i + 1) * P_CNT + kN;
               const d = ringStart + (i + 1) * P_CNT + k;
-              indices.push(a, c, b, a, d, c);
+              indices.push(a, b, c, a, c, d);
             }
           }
 
           const c0 = pushVert(pts[0][0], pts[0][1], zMidFirst);
           for (let k = 0; k < P_CNT; k++) {
-            indices.push(c0, ringStart + k, ringStart + ((k + 1) % P_CNT));
+            indices.push(c0, ringStart + ((k + 1) % P_CNT), ringStart + k);
           }
           const lastRing = ringStart + strutSteps * P_CNT;
           const c1 = pushVert(pts[strutSteps][0], pts[strutSteps][1], zMidLast);
           for (let k = 0; k < P_CNT; k++) {
-            indices.push(c1, lastRing + ((k + 1) % P_CNT), lastRing + k);
+            indices.push(c1, lastRing + k, lastRing + ((k + 1) % P_CNT));
           }
         }
 
@@ -2104,11 +2119,15 @@ module rc_skeleton_rim() {
                             a0 = dir * spread; a1 = dir * (spread + rim_spoke_sweep);
                             p_s0 = [r_s0 * cos(a0), r_s0 * sin(a0)];
                             p_s1 = [r_s1 * cos(a1), r_s1 * sin(a1)];
-                            p_c0 = p_s0 + (p_s1 - p_s0) * c_f;
-                            p_c1 = p_s0 + (p_s1 - p_s0) * (1 - c_f);
-                            strut_span(p_s0, p_c0, rim_spoke_width + j_ch * 1.6, rim_spoke_width, max(z0, z_h_lo - j_ch), min(z0 + H_hub, z_h_hi + j_ch), z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f);
-                            strut_span(p_c0, p_c1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f));
-                            strut_span(p_c1, p_s1, rim_spoke_width * 0.9, rim_spoke_width * 0.9 + j_ch * 1.6, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f), max(0.15, z_r_lo - j_ch), min(W - 0.15, z_r_hi + j_ch));
+                            if (c_f > 0.01) {
+                                p_c0 = p_s0 + (p_s1 - p_s0) * c_f;
+                                p_c1 = p_s0 + (p_s1 - p_s0) * (1 - c_f);
+                                strut_span(p_s0, p_c0, rim_spoke_width + j_ch * 1.6, rim_spoke_width, max(z0, z_h_lo - j_ch), min(z0 + H_hub, z_h_hi + j_ch), z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f);
+                                strut_span(p_c0, p_c1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f));
+                                strut_span(p_c1, p_s1, rim_spoke_width * 0.9, rim_spoke_width * 0.9 + j_ch * 1.6, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f), max(0.15, z_r_lo - j_ch), min(W - 0.15, z_r_hi + j_ch));
+                            } else {
+                                strut_span(p_s0, p_s1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo, z_h_hi, z_r_lo, z_r_hi);
+                            }
                         }
                     } else if (rim_spoke_mode == "turbine") {
                         for (j = [0 : 7]) {
@@ -2125,11 +2144,15 @@ module rc_skeleton_rim() {
                         }
                     } else {
                         p_s0 = [r_s0, 0]; p_s1 = [r_s1, 0];
-                        p_c0 = [r_s0 + (r_s1 - r_s0) * c_f, 0];
-                        p_c1 = [r_s0 + (r_s1 - r_s0) * (1 - c_f), 0];
-                        strut_span(p_s0, p_c0, rim_spoke_width + j_ch * 1.6, rim_spoke_width, max(z0, z_h_lo - j_ch), min(z0 + H_hub, z_h_hi + j_ch), z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f);
-                        strut_span(p_c0, p_c1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f));
-                        strut_span(p_c1, p_s1, rim_spoke_width * 0.9, rim_spoke_width * 0.9 + j_ch * 1.6, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f), max(0.15, z_r_lo - j_ch), min(W - 0.15, z_r_hi + j_ch));
+                        if (c_f > 0.01) {
+                            p_c0 = [r_s0 + (r_s1 - r_s0) * c_f, 0];
+                            p_c1 = [r_s0 + (r_s1 - r_s0) * (1 - c_f), 0];
+                            strut_span(p_s0, p_c0, rim_spoke_width + j_ch * 1.6, rim_spoke_width, max(z0, z_h_lo - j_ch), min(z0 + H_hub, z_h_hi + j_ch), z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f);
+                            strut_span(p_c0, p_c1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo + (z_r_lo - z_h_lo) * c_f, z_h_hi + (z_r_hi - z_h_hi) * c_f, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f));
+                            strut_span(p_c1, p_s1, rim_spoke_width * 0.9, rim_spoke_width * 0.9 + j_ch * 1.6, z_h_lo + (z_r_lo - z_h_lo) * (1 - c_f), z_h_hi + (z_r_hi - z_h_hi) * (1 - c_f), max(0.15, z_r_lo - j_ch), min(W - 0.15, z_r_hi + j_ch));
+                        } else {
+                            strut_span(p_s0, p_s1, rim_spoke_width, rim_spoke_width * 0.9, z_h_lo, z_h_hi, z_r_lo, z_r_hi);
+                        }
                     }
                 }
             }
