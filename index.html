@@ -764,12 +764,12 @@
               </svg>
               <span>Download Procedural Rim (.STL)</span>
             </button>
-            <div id="petgHubDownloadRow" class="grid grid-cols-2 gap-1.5">
-              <button type="button" id="btnDownloadHubStlSidebar" class="w-full py-2 rounded-xl text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/50 transition flex items-center justify-center gap-1">
-                <span>Inner Hub (.STL)</span>
-              </button>
-              <button type="button" id="btnDownloadCapStlSidebar" class="w-full py-2 rounded-xl text-[11px] font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-500/50 transition flex items-center justify-center gap-1">
-                <span>Outer Cap (.STL)</span>
+            <div id="petgHubDownloadRow">
+              <button type="button" id="btnDownloadHubStlSidebar" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/50 transition flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                </svg>
+                <span>Download PETG Lobed Hub (.STL)</span>
               </button>
             </div>
           </div>
@@ -1238,7 +1238,6 @@
       let latestMeshData = null;
       let latestRimMeshData = null;
       let latestHubMeshData = null;
-      let latestCapMeshData = null;
 
       /* ------------------------------------------------------------------- */
       /* 2. UTILITIES (TOAST, CLIPBOARD, DOWNLOAD)                           */
@@ -1691,7 +1690,9 @@
 
         if (isTwoPiece) {
           const fChamf = Math.max(0.4, Math.min(3.0, p.hub_flange_chamfer ?? 1.5));
-          const recLead = Math.min(H_hub * 0.32, Math.max(0.65, fChamf + 0.15));
+          const outerWallT = Math.min(2.8, Math.max(2.0, H_hub * 0.24));
+          const zPocketEnd = z1 - outerWallT;
+          const recLead = Math.min((zPocketEnd - z0) * 0.35, Math.max(0.65, fChamf + 0.15));
           const recLobeR = (th) => lobeBase + lobeFit + lobeAmp * Math.cos(nLobes * th);
           const carrierLoop = [];
           if (rearHubChamf > 0.02) {
@@ -1703,10 +1704,11 @@
           carrierLoop.push(
             { r: R_carrier_od, z: z1 - nutChamf },
             { r: R_carrier_od - nutChamf, z: z1 },
-            { r: (th) => recLobeR(th) + recLead, z: z1 },
-            { r: recLobeR, z: z1 - recLead },
+            { r: R_axle, z: z1 },
+            { r: R_axle, z: zPocketEnd },
+            { r: recLobeR, z: zPocketEnd },
             { r: recLobeR, z: z0 + recLead },
-            { r: (th) => recLobeR(th) + recLead, z: z0 }
+            { r: (th) => Math.min(R_carrier_od - rearHubChamf - 0.15, recLobeR(th) + recLead), z: z0 }
           );
           addRevolvedShell(carrierLoop, 96);
         } else {
@@ -1936,7 +1938,8 @@
         if (R_hub < minSafeHubR) R_hub = Math.min(minSafeHubR, maxHubR);
 
         const H_hub = Math.min(W, Math.max(p.hub_hex_depth + 3.2, p.hub_thickness));
-        const hexDepth = Math.min(p.hub_hex_depth, H_hub - 2.6);
+        const outerWallT_chk = Math.min(2.8, Math.max(2.0, H_hub * 0.24));
+        const hexDepth = Math.min(p.hub_hex_depth, H_hub - outerWallT_chk - 1.6);
         const zHubCenter = Math.max(H_hub * 0.5, Math.min(W - H_hub * 0.5, W * 0.5 + p.rim_offset));
         const z0 = zHubCenter - H_hub * 0.5;
         const z1 = zHubCenter + H_hub * 0.5;
@@ -1947,7 +1950,8 @@
         const flangeH = Math.max(0.5, Math.min(3.5, p.hub_retention_flange ?? 2.0));
         const fChamf = Math.min(H_hub * 0.28, Math.max(0.4, Math.min(3.0, p.hub_flange_chamfer ?? 1.5)));
         const flangeT = 2.4;
-        const zMate = z1 - 0.15; // 0.15mm axial crush clearance so wheel nut clamps rim firmly
+        const outerWallT = Math.min(2.8, Math.max(2.0, H_hub * 0.24));
+        const zMate = z1 - outerWallT - 0.15; // 0.15mm axial crush clearance against integral rim outer wall
         const leadIn = 0.65;
         const hexLeadIn = Math.min(0.45, (lobeBase - lobeAmp - R_hex_corner) * 0.35);
 
@@ -2013,89 +2017,6 @@
           volumeMm3: topo.volumeMm3,
           metrics: {
             lobeOd: (lobeBase + lobeAmp) * 2,
-            weightGrams: (topo.volumeMm3 / 1000) * 1.27 * 0.85
-          }
-        };
-      }
-
-      function buildPetgOuterCapMesh(p) {
-        if (p.hub_split_mode !== "2piece") return null;
-        const W = p.tire_width;
-        const R_od = Math.max(20, (p.rim_bore_id + p.rim_fit_offset) * 0.5);
-        const wall = Math.min(p.rim_barrel_wall, R_od * 0.25);
-        const R_in = R_od - wall;
-
-        const hexFlatEff = p.hub_hex_flat + p.hub_hex_tol;
-        const R_hex_in = hexFlatEff * 0.5;
-        const R_hex_corner = R_hex_in / Math.cos(Math.PI / 6);
-        const R_axle = Math.min(p.hub_axle_dia * 0.5, R_hex_in - 0.7);
-        const minSafeHubR = R_hex_corner + 2.4;
-        const maxHubR = R_in - 4.0;
-        let R_hub = Math.min(p.hub_od * 0.5, maxHubR);
-        if (R_hub < minSafeHubR) R_hub = Math.min(minSafeHubR, maxHubR);
-
-        const H_hub = Math.min(W, Math.max(p.hub_hex_depth + 3.2, p.hub_thickness));
-        const zHubCenter = Math.max(H_hub * 0.5, Math.min(W - H_hub * 0.5, W * 0.5 + p.rim_offset));
-        const z1 = zHubCenter + H_hub * 0.5;
-
-        const nLobes = Math.max(4, Math.min(8, Math.round(p.hub_lobe_count || 6)));
-        const lobeAmp = Math.max(1.0, Math.min(3.8, p.hub_lobe_amp ?? 2.4));
-        const lobeBase = Math.max(R_hex_corner + 2.2 + lobeAmp, R_hub - 2.6 - lobeAmp);
-        const flangeH = Math.max(0.5, Math.min(3.5, p.hub_retention_flange ?? 2.0));
-        const fChamf = Math.min(H_hub * 0.28, Math.max(0.4, Math.min(3.0, p.hub_flange_chamfer ?? 1.5)));
-        const capT = 2.4;
-        const zOuter = Math.min(W - 0.1, z1 + capT);
-        const R_flange = Math.min(R_in - 2.5, lobeBase + lobeAmp + flangeH);
-        const fOuterCh = 0.45;
-        const lobeR = (th) => lobeBase + lobeAmp * Math.cos(nLobes * th);
-
-        const positions = [];
-        const indices = [];
-        const segs = 96;
-        // Outer nut-clamped retention cap with generous 45-deg gusset nesting into carrier mouth
-        const loop = [
-          { r: (th) => Math.max(R_axle + 1.2, lobeR(th) - 0.2), z: z1 - fChamf },
-          { r: (th) => Math.min(R_flange - 0.05, lobeR(th) + fChamf), z: z1 },
-          { r: R_flange, z: z1 },
-          { r: R_flange, z: zOuter - fOuterCh },
-          { r: R_flange - fOuterCh, z: zOuter },
-          { r: R_axle, z: zOuter },
-          { r: R_axle, z: z1 - fChamf }
-        ];
-
-        const R_cnt = loop.length;
-        for (let ri = 0; ri < R_cnt; ri++) {
-          const spec = loop[ri];
-          for (let j = 0; j < segs; j++) {
-            const th = (j * Math.PI * 2) / segs;
-            const r = typeof spec.r === "function" ? spec.r(th) : spec.r;
-            positions.push(r * Math.cos(th), r * Math.sin(th), spec.z);
-          }
-        }
-        for (let ri = 0; ri < R_cnt; ri++) {
-          const rNext = (ri + 1) % R_cnt;
-          for (let j = 0; j < segs; j++) {
-            const jNext = (j + 1) % segs;
-            const a = ri * segs + j;
-            const b = ri * segs + jNext;
-            const c = rNext * segs + jNext;
-            const d = rNext * segs + j;
-            indices.push(a, b, c, a, c, d);
-          }
-        }
-
-        const posArray = new Float32Array(positions);
-        const idxArray = new Uint32Array(indices);
-        const topo = verifyManifoldAndVolume(posArray, idxArray, 0);
-        return {
-          positions: posArray,
-          indices: idxArray,
-          triangleCount: idxArray.length / 3,
-          vertexCount: posArray.length / 3,
-          isManifold: topo.isManifold,
-          volumeMm3: topo.volumeMm3,
-          metrics: {
-            capOd: R_flange * 2,
             weightGrams: (topo.volumeMm3 / 1000) * 1.27 * 0.85
           }
         };
@@ -2741,8 +2662,8 @@ def run(context):
       /* ------------------------------------------------------------------- */
       /* 7. THREE.JS 3D VIEWPORT & SMOOTH MOUSE/TOUCH ORBIT CONTROLS         */
       /* ------------------------------------------------------------------- */
-      let scene, camera, renderer, rootGroup, tireMesh, rimMesh, hubMesh, capMesh, refStlMesh;
-      let tireMaterial, rimMaterial, hubMaterial, capMaterial, wireMaterial, rimWireMaterial, hubWireMaterial;
+      let scene, camera, renderer, rootGroup, tireMesh, rimMesh, hubMesh, refStlMesh;
+      let tireMaterial, rimMaterial, hubMaterial, wireMaterial, rimWireMaterial, hubWireMaterial;
 
       const camCtrl = {
         spherical: new THREE.Spherical(195, Math.PI * 0.42, Math.PI * 0.24),
@@ -2828,12 +2749,6 @@ def run(context):
           color: new THREE.Color("#64748b"),
           roughness: 0.36,
           metalness: 0.18,
-          flatShading: false
-        });
-        capMaterial = new THREE.MeshStandardMaterial({
-          color: new THREE.Color("#94a3b8"),
-          roughness: 0.32,
-          metalness: 0.24,
           flatShading: false
         });
         hubWireMaterial = new THREE.MeshBasicMaterial({
@@ -2995,18 +2910,15 @@ def run(context):
         tireMesh.visible = showT;
         rimMesh.visible = showR;
         if (hubMesh) hubMesh.visible = showR;
-        if (capMesh) capMesh.visible = showR;
         if (viewMode === "exploded") {
           const sep = state.tire_width * 0.68;
           tireMesh.position.z = -sep;
-          if (hubMesh) hubMesh.position.z = -sep * 0.15;
-          rimMesh.position.z = sep * 0.55;
-          if (capMesh) capMesh.position.z = sep * 1.45;
+          if (hubMesh) hubMesh.position.z = -sep * 0.10;
+          rimMesh.position.z = sep * 0.75;
         } else {
           tireMesh.position.z = 0;
           rimMesh.position.z = 0;
           if (hubMesh) hubMesh.position.z = 0;
-          if (capMesh) capMesh.position.z = 0;
         }
       }
 
@@ -3029,7 +2941,6 @@ def run(context):
           latestMeshData = buildPaddleTireMesh(state);
           latestRimMeshData = buildSkeletonRimMesh(state);
           latestHubMeshData = buildPetgLobedHubMesh(state);
-          latestCapMeshData = buildPetgOuterCapMesh(state);
 
           // Update Three.js Tire Mesh
           if (tireMesh) {
@@ -3076,22 +2987,6 @@ def run(context):
             hubMesh.castShadow = true;
             hubMesh.receiveShadow = true;
             rootGroup.add(hubMesh);
-          }
-          if (capMesh) {
-            rootGroup.remove(capMesh);
-            capMesh.geometry.dispose();
-            capMesh = null;
-          }
-          if (latestCapMeshData) {
-            const capGeom = new THREE.BufferGeometry();
-            capGeom.setAttribute("position", new THREE.BufferAttribute(latestCapMeshData.positions, 3));
-            capGeom.setIndex(new THREE.BufferAttribute(latestCapMeshData.indices, 1));
-            capGeom.translate(0, 0, -state.tire_width * 0.5);
-            capGeom.computeVertexNormals();
-            capMesh = new THREE.Mesh(capGeom, wireframeMode ? hubWireMaterial : capMaterial);
-            capMesh.castShadow = true;
-            capMesh.receiveShadow = true;
-            rootGroup.add(capMesh);
           }
 
           applyViewModeTransforms();
@@ -3413,7 +3308,6 @@ def run(context):
           if (tireMesh) tireMesh.material = wireframeMode ? wireMaterial : tireMaterial;
           if (rimMesh) rimMesh.material = wireframeMode ? rimWireMaterial : rimMaterial;
           if (hubMesh) hubMesh.material = wireframeMode ? hubWireMaterial : hubMaterial;
-          if (capMesh) capMesh.material = wireframeMode ? hubWireMaterial : capMaterial;
           btnWire.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
             wireframeMode ? "bg-orange-500/20 text-orange-300 border-orange-500/40" : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
           );
@@ -3494,11 +3388,6 @@ def run(context):
           if (!latestHubMeshData) return;
           const fname = `rc_petg_inner_lobed_hub_${state.hub_lobe_count}L_${state.hub_hex_flat.toFixed(0)}hex_${state.hub_axle_dia.toFixed(1)}axle.stl`;
           exportBinarySTL(latestHubMeshData, "1/10 RC Paddle Tire Studio - PETG Inner Clamping Lobed Hub", fname);
-        });
-        document.getElementById("btnDownloadCapStlSidebar").addEventListener("click", () => {
-          if (!latestCapMeshData) return;
-          const fname = `rc_petg_outer_retention_cap_${state.hub_lobe_count}L_${state.hub_axle_dia.toFixed(1)}axle.stl`;
-          exportBinarySTL(latestCapMeshData, "1/10 RC Paddle Tire Studio - PETG Outer Nut-Clamped Retention Cap", fname);
         });
 
         document.querySelectorAll(".hubsplit-btn").forEach((btn) => {
