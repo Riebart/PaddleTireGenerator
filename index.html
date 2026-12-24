@@ -6,16 +6,22 @@
   <title>1/10 RC Paddle Tire Procedural CAD Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* Custom CAD Workstation Scrollbars & Range Inputs */
+    /* Custom CAD Workstation Scrollbars, Typography & Touch-Friendly Range Inputs */
     :root {
       color-scheme: dark;
     }
     body {
       background-color: #0b0f17;
       color: #e2e8f0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
+    }
+    code, pre, .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     ::-webkit-scrollbar {
       width: 7px;
@@ -35,72 +41,88 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 6px;
       background: #1e293b;
       border-radius: 999px;
       outline: none;
+      cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #f97316;
       cursor: pointer;
       border: 2px solid #fff7ed;
-      box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
-      transition: transform 0.1s ease;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.15);
+      background: #fb923c;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f97316;
+      cursor: pointer;
+      border: 2px solid #fff7ed;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
     }
     .cad-grid-bg {
       background-image:
-        radial-gradient(circle at 50% 45%, rgba(249, 115, 22, 0.08), transparent 60%),
+        radial-gradient(circle at 50% 45%, rgba(249, 115, 22, 0.10), transparent 62%),
         linear-gradient(to right, rgba(51, 65, 85, 0.18) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(51, 65, 85, 0.18) 1px, transparent 1px);
       background-size: 100% 100%, 28px 28px, 28px 28px;
     }
-    pre code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    #viewportContainer canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-200 selection:bg-orange-500/30 selection:text-orange-200">
 
-  <!-- Top Navigation & Global Export Bar -->
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION & GLOBAL EXPORT BAR                                    -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-30 border-b border-slate-800 bg-[#0f1623]/95 backdrop-blur-md">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <!-- Brand / Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
           <!-- Paddle Wheel Icon -->
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5" />
             <path d="M12 2c2 2 2 4 0 5M19.07 4.93c0 2.8-1.4 4.2-3.54 3.54M22 12c-2 2-4 2-5 0M19.07 19.07c-2.8 0-4.2-1.4-3.54-3.54M12 22c-2-2-2-4 0-5M4.93 19.07c0-2.8 1.4-4.2 3.54-3.54M2 12c2-2 4-2 5 0M4.93 4.93c2.8 0 4.2 1.4 3.54 3.54" stroke-linecap="round"/>
           </svg>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">1/10 RC Paddle Tire Procedural CAD</h1>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">1/10 RC Paddle Tire Procedural CAD</h1>
+            <span class="text-[10px] sm:text-[11px] font-mono px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
               Matched: TPU Paddle Sleeve 003
             </span>
           </div>
-          <p class="text-xs text-slate-400 hidden sm:block">Non-planar crowned &amp; cupped snow paddle sleeve • Watertight 2-Manifold STL + OpenSCAD + Fusion 360</p>
+          <p class="text-xs text-slate-400 hidden md:block">Non-planar crowned &amp; cupped snow paddle sleeve • Watertight 2-Manifold STL + OpenSCAD + Fusion 360</p>
         </div>
       </div>
 
       <!-- Global Export Buttons -->
-      <div class="flex items-center gap-2">
-        <button id="btnDownloadScadTop" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnDownloadScadTop" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
           <span>Export .SCAD</span>
         </button>
-        <button id="btnDownloadStlTop" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-slate-950 shadow-lg shadow-orange-500/20 transition flex items-center gap-1.5">
+        <button id="btnDownloadStlTop" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-500 hover:bg-orange-400 active:scale-[0.98] text-slate-950 shadow-lg shadow-orange-500/20 transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
           </svg>
@@ -110,26 +132,26 @@
     </div>
 
     <!-- Workspace Tab Bar -->
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 flex items-center gap-1 overflow-x-auto border-t border-slate-800/70 bg-[#0b101b]">
-      <button data-tab="studio" class="tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-orange-500 text-orange-400 whitespace-nowrap transition">
+    <nav aria-label="Workspace Tabs" class="max-w-[1600px] mx-auto px-2 sm:px-5 flex items-center gap-1 overflow-x-auto border-t border-slate-800/70 bg-[#0b101b]">
+      <button type="button" data-tab="studio" class="tab-btn px-3 sm:px-3.5 py-2.5 text-xs font-semibold border-b-2 border-orange-500 text-orange-400 whitespace-nowrap transition">
         1. 3D Parametric Studio &amp; STL
       </button>
-      <button data-tab="openscad" class="tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
+      <button type="button" data-tab="openscad" class="tab-btn px-3 sm:px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
         2. Modular OpenSCAD (.scad)
       </button>
-      <button data-tab="fusion360" class="tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
+      <button type="button" data-tab="fusion360" class="tab-btn px-3 sm:px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
         3. Fusion 360 Modeling Guide
       </button>
-      <button data-tab="architecture" class="tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
+      <button type="button" data-tab="architecture" class="tab-btn px-3 sm:px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
         4. Math &amp; 1/10 Basher TPU Guide
       </button>
-    </div>
+    </nav>
   </header>
 
-  <!-- Toast Notification Banner (Non-blocking feedback) -->
-  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+  <!-- Non-Blocking Toast Notification Banner -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
     <div class="px-4 py-2.5 rounded-xl bg-slate-900/95 border border-orange-500/40 text-xs font-medium text-slate-100 shadow-2xl flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
       <span id="toastText">Export complete</span>
     </div>
   </div>
@@ -140,21 +162,33 @@
   <main id="tab-studio" class="tab-panel flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
 
     <!-- 3D WebGL Viewport (Top on mobile, Right on desktop for immediate visibility) -->
-    <section class="order-1 lg:order-2 flex-1 relative min-h-[390px] sm:min-h-[480px] lg:min-h-[calc(100vh-108px)] cad-grid-bg flex flex-col justify-between overflow-hidden border-b lg:border-b-0 border-slate-800">
+    <section class="order-1 lg:order-2 flex-1 relative h-[380px] sm:h-[470px] lg:h-[calc(100vh-106px)] cad-grid-bg flex flex-col justify-between overflow-hidden border-b lg:border-b-0 border-slate-800">
       <!-- Three.js Canvas Mount -->
       <div id="viewportContainer" class="absolute inset-0 cursor-grab active:cursor-grabbing touch-none"></div>
 
-      <!-- Top HUD Overlay: Telemetry & View Controls -->
-      <div class="relative z-10 p-3 sm:p-4 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+      <!-- Top HUD Overlay: Compact on Mobile so 3D Model is Never Obscured -->
+      <div class="relative z-10 p-2.5 sm:p-4 flex items-start justify-between gap-2 pointer-events-none">
         <!-- Engineering Readout Card -->
-        <div class="pointer-events-auto bg-slate-950/85 backdrop-blur-md border border-slate-800/90 rounded-xl p-3 shadow-xl max-w-xs">
-          <div class="flex items-center justify-between gap-3 mb-1.5">
+        <div class="pointer-events-auto bg-slate-950/85 backdrop-blur-md border border-slate-800/90 rounded-xl p-2.5 sm:p-3 shadow-xl max-w-[235px] sm:max-w-xs">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Live CAD Telemetry</span>
-            <span id="hudManifoldBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              2-Manifold OK
-            </span>
+            <div class="flex items-center gap-1.5">
+              <span id="hudManifoldBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                2-Manifold OK
+              </span>
+              <button id="btnToggleMobileTelemetry" type="button" class="sm:hidden px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 border border-slate-700" aria-label="Toggle telemetry details">
+                ▾
+              </button>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs font-mono">
+
+          <!-- Compact Mobile Summary Line -->
+          <div id="hudCompactMobile" class="sm:hidden mt-1 text-[11px] font-mono text-slate-300 flex items-center gap-2">
+            <span id="hudMobileSummary" class="text-orange-300">118.0 OD • 76.2 ID</span>
+          </div>
+
+          <!-- Full Telemetry Grid (Always visible on sm+, toggleable on mobile) -->
+          <div id="hudFullGrid" class="hidden sm:grid grid-cols-2 gap-x-4 gap-y-1 text-xs font-mono mt-1.5">
             <div class="text-slate-400">Tip OD (Mid):</div>
             <div id="hudTipOdMid" class="text-orange-300 font-semibold text-right">118.0 mm</div>
             <div class="text-slate-400">Tip OD (Side):</div>
@@ -168,78 +202,83 @@
             <div class="text-slate-400">Triangles:</div>
             <div id="hudTris" class="text-slate-400 text-right">15,360</div>
           </div>
-          <div id="hudClampNotice" class="hidden mt-2 text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded px-2 py-1">
+
+          <div id="hudClampNotice" class="hidden mt-2 text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2 py-1">
             Root flare auto-clamped to prevent adjacent paddle overlap.
           </div>
         </div>
 
         <!-- Viewport Display Toggles -->
-        <div class="pointer-events-auto flex flex-col items-end gap-2">
+        <div class="pointer-events-auto flex flex-col items-end gap-1.5 sm:gap-2">
           <!-- Material Swatches -->
-          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-2 flex items-center gap-1.5 shadow-xl">
-            <span class="text-[10px] uppercase tracking-wider text-slate-400 px-1">TPU:</span>
-            <button data-color="#ea5e24" title="Printables Render Orange" class="swatch-btn w-5 h-5 rounded-full bg-[#ea5e24] ring-2 ring-white scale-110 transition"></button>
-            <button data-color="#f1f5f9" title="Arctic White TPU (Photo Match)" class="swatch-btn w-5 h-5 rounded-full bg-[#f1f5f9] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
-            <button data-color="#27272a" title="Carbon Black 95A TPU" class="swatch-btn w-5 h-5 rounded-full bg-[#27272a] ring-1 ring-slate-500 opacity-80 hover:opacity-100 transition"></button>
-            <button data-color="#06b6d4" title="Basher Cyan TPU" class="swatch-btn w-5 h-5 rounded-full bg-[#06b6d4] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
+          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl px-2 py-1.5 flex items-center gap-1.5 shadow-xl">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 px-0.5 hidden sm:inline">TPU:</span>
+            <button type="button" data-color="#ea5e24" title="Printables Render Orange" class="swatch-btn w-5 h-5 rounded-full bg-[#ea5e24] ring-2 ring-white scale-110 transition"></button>
+            <button type="button" data-color="#f1f5f9" title="Arctic White TPU (Photo Match)" class="swatch-btn w-5 h-5 rounded-full bg-[#f1f5f9] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
+            <button type="button" data-color="#27272a" title="Carbon Black 95A TPU" class="swatch-btn w-5 h-5 rounded-full bg-[#27272a] ring-1 ring-slate-500 opacity-80 hover:opacity-100 transition"></button>
+            <button type="button" data-color="#06b6d4" title="Basher Cyan TPU" class="swatch-btn w-5 h-5 rounded-full bg-[#06b6d4] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
           </div>
 
-          <!-- Toggles & Camera Snap -->
-          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-1.5 flex flex-wrap items-center justify-end gap-1 shadow-xl">
-            <button id="btnToggleRim" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-red-500/20 text-red-300 border border-red-500/40 transition">
+          <!-- Toggles & Optional Reference STL Loader -->
+          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-1 sm:p-1.5 flex flex-wrap items-center justify-end gap-1 shadow-xl">
+            <button type="button" id="btnToggleRim" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium bg-red-500/20 text-red-300 border border-red-500/40 transition">
               Red Rim: ON
             </button>
-            <button id="btnToggleWire" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
-              Wireframe
+            <button type="button" id="btnToggleWire" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+              Wire
             </button>
-            <button id="btnToggleSpin" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+            <button type="button" id="btnToggleSpin" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
               Spin
             </button>
-          </div>
-
-          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-1 flex items-center gap-1 shadow-xl">
-            <button data-cam="iso" class="cam-btn px-2 py-0.5 rounded text-[11px] text-slate-300 hover:bg-slate-800 transition">Iso</button>
-            <button data-cam="side" class="cam-btn px-2 py-0.5 rounded text-[11px] text-slate-300 hover:bg-slate-800 transition">Side Profile</button>
-            <button data-cam="tread" class="cam-btn px-2 py-0.5 rounded text-[11px] text-slate-300 hover:bg-slate-800 transition">Tread Crown</button>
+            <label for="inputRefStl" title="Overlay an external .STL (e.g. reference tire or custom rim) to verify fitment" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-cyan-300 border border-slate-700 hover:bg-slate-700 transition">
+              Ref .STL
+            </label>
+            <input id="inputRefStl" type="file" accept=".stl" class="hidden" />
+            <button type="button" id="btnClearRefStl" class="hidden px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">
+              Clear Ref
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Viewport Hint -->
-      <div class="relative z-10 p-3 flex items-center justify-between text-[11px] text-slate-400 pointer-events-none">
-        <span class="bg-slate-950/75 px-2.5 py-1 rounded-lg border border-slate-800/80">
-          Drag to orbit • Scroll / Pinch to zoom • Right-drag to pan
+      <!-- Bottom Viewport Bar: Orbit Hint & Camera Snap Presets -->
+      <div class="relative z-10 p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pointer-events-none">
+        <span class="bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800/80 text-[10px] sm:text-[11px]">
+          Drag / 1-finger orbit • Pinch / scroll zoom • 2-finger / right-drag pan
         </span>
-        <span class="hidden sm:inline bg-slate-950/75 px-2.5 py-1 rounded-lg border border-slate-800/80 font-mono text-slate-300">
-           Rim reference excluded from STL export
-        </span>
+
+        <div class="pointer-events-auto bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-1 flex items-center gap-1 shadow-xl">
+          <button type="button" data-cam="iso" class="cam-btn px-2 py-0.5 rounded-lg text-[11px] font-medium bg-orange-500/20 text-orange-300 border border-orange-500/40 transition">Iso</button>
+          <button type="button" data-cam="side" class="cam-btn px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-300 hover:bg-slate-800 border border-transparent transition">Side Profile</button>
+          <button type="button" data-cam="tread" class="cam-btn px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-300 hover:bg-slate-800 border border-transparent transition">Tread Crown</button>
+        </div>
       </div>
     </section>
 
     <!-- Parameter Controls Sidebar -->
-    <aside class="order-2 lg:order-1 w-full lg:w-[410px] xl:w-[440px] shrink-0 bg-[#0f1623] border-r border-slate-800 lg:h-[calc(100vh-108px)] lg:overflow-y-auto p-4 space-y-5">
+    <aside class="order-2 lg:order-1 w-full lg:w-[410px] xl:w-[440px] shrink-0 bg-[#0f1623] border-r border-slate-800 lg:h-[calc(100vh-106px)] lg:overflow-y-auto p-4 space-y-5">
 
       <!-- Presets Selector -->
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">1/10 Basher Presets</span>
-          <button id="btnResetDefault" class="text-[11px] text-orange-400 hover:text-orange-300 underline">Reset to STL 003</button>
+          <button type="button" id="btnResetDefault" class="text-[11px] text-orange-400 hover:text-orange-300 underline">Reset to STL 003</button>
         </div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button data-preset="stl003" class="preset-btn px-2.5 py-2 rounded-lg text-left border border-orange-500/60 bg-orange-500/10 transition">
-            <div class="text-xs font-semibold text-orange-300">STL 003 Exact Match</div>
+          <button type="button" data-preset="stl003" class="preset-btn px-2.5 py-2 rounded-xl text-left border border-orange-500/60 bg-orange-500/10 transition">
+            <div class="preset-title text-xs font-semibold text-orange-300">STL 003 Exact Match</div>
             <div class="text-[10px] text-slate-400">12P • 76.2 ID • 118 OD • U-Cup</div>
           </button>
-          <button data-preset="powder10" class="preset-btn px-2.5 py-2 rounded-lg text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
-            <div class="text-xs font-semibold text-slate-200">Deep Powder 10P</div>
+          <button type="button" data-preset="powder10" class="preset-btn px-2.5 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
+            <div class="preset-title text-xs font-semibold text-slate-200">Deep Powder 10P</div>
             <div class="text-[10px] text-slate-400">10P • 19.5mm Tall • Deep Scoop</div>
           </button>
-          <button data-preset="chevron14" class="preset-btn px-2.5 py-2 rounded-lg text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
-            <div class="text-xs font-semibold text-slate-200">Slush V-Chevron 14P</div>
+          <button type="button" data-preset="chevron14" class="preset-btn px-2.5 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
+            <div class="preset-title text-xs font-semibold text-slate-200">Slush V-Chevron 14P</div>
             <div class="text-[10px] text-slate-400">14P • V-Ridge • Self-Cleaning</div>
           </button>
-          <button data-preset="monster12" class="preset-btn px-2.5 py-2 rounded-lg text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
-            <div class="text-xs font-semibold text-slate-200">Monster Wide 2.8"</div>
+          <button type="button" data-preset="monster12" class="preset-btn px-2.5 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
+            <div class="preset-title text-xs font-semibold text-slate-200">Monster Wide 2.8"</div>
             <div class="text-[10px] text-slate-400">12P • 60mm Wide • Beveled</div>
           </button>
         </div>
@@ -353,10 +392,10 @@
             <span class="text-slate-300">Axial Sweep Profile Across Width</span>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
-            <button data-cupmode="parabolic" class="cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">
+            <button type="button" data-cupmode="parabolic" class="cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">
               Parabolic U-Cup
             </button>
-            <button data-cupmode="chevron" class="cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200 transition">
+            <button type="button" data-cupmode="chevron" class="cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200 transition">
               V-Chevron Ridge
             </button>
           </div>
@@ -404,7 +443,7 @@
           </div>
         </div>
         <p class="text-[11px] text-slate-400 leading-relaxed">
-          Tip: Keep <code class="text-slate-300">Side Draft = 0.0mm</code> for a 100% flat bottom sidewall so the entire TPU sleeve prints support-free on the build plate.
+          Tip: Keep <code class="text-slate-300">Side Draft = 0.0mm</code> for a 100% flat bottom sidewall so the entire TPU sleeve prints support-free flat on the build plate.
         </p>
       </div>
 
@@ -437,32 +476,141 @@
   <!-- ===================================================================== -->
   <section id="tab-openscad" class="tab-panel hidden flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-5">
     <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h2 class="text-lg font-bold text-white">Modular Parametric OpenSCAD Script (Live-Synced)</h2>
-        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl">
-          Because standard OpenSCAD <code class="text-orange-300">linear_extrude()</code> only produces prismatic or uniformly twisted shapes, this script implements a pure-native cylindrical surface loft (<code class="text-cyan-300">polyhedron()</code>) with zero external library dependencies. Every slider adjustment in Tab 1 automatically updates the default Customizer variables below.
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-lg font-bold text-white">Modular Parametric OpenSCAD Script (Live-Synced)</h2>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+            Zero External Libraries Required
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
+          Standard OpenSCAD <code class="text-orange-300">linear_extrude()</code> only produces prismatic or uniformly twisted shapes and cannot create a doubly-curved toroidal crown + hooked U-cup paddle. This modular script constructs a unified, watertight 2-manifold <code class="text-cyan-300">polyhedron()</code> in cylindrical coordinates. Every slider adjustment in Tab 1 automatically updates the Customizer defaults below.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btnCopyScad" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+        <button type="button" id="btnCopyScad" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
           Copy .SCAD Code
         </button>
-        <button id="btnDownloadScadTab" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
+        <button type="button" id="btnDownloadScadTab" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
           Download .SCAD
         </button>
       </div>
     </div>
 
+    <!-- Modular Architecture Quick Summary -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-xs font-bold text-cyan-400 mb-1">1. OpenSCAD Customizer Groups</div>
+        <p class="text-xs text-slate-400">Organized into <code class="text-slate-200">/* [Sleeve &amp; Rim] */</code>, <code class="text-slate-200">/* [Crown &amp; Array] */</code>, and <code class="text-slate-200">/* [Non-Planar Blade] */</code> so all sliders appear automatically in OpenSCAD's right-hand Customizer pane.</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-xs font-bold text-orange-400 mb-1">2. Single-Manifold Polyhedron</div>
+        <p class="text-xs text-slate-400">Bypasses slow CGAL boolean unions by stitching the inner bore, lead-in chamfers, outer sleeve valleys, root fillets, and crowned paddles into one exact closed surface.</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-xs font-bold text-emerald-400 mb-1">3. Pitch-Guard Clamping</div>
+        <p class="text-xs text-slate-400">Includes automatic circumferential root-flare clamping so tuning <code class="text-slate-200">paddle_count</code> from 6 to 22 never produces self-intersecting faces in slicers.</p>
+      </div>
+    </div>
+
     <div class="rounded-2xl border border-slate-800 bg-[#090d14] overflow-hidden shadow-2xl">
-      <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
-        <span>rc_paddle_snow_tire.scad • OpenSCAD Customizer Compatible • Zero Dependencies</span>
+      <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+        <span>rc_paddle_snow_tire.scad • OpenSCAD 2021.01+ / Manifold • CW-Outward Winding</span>
         <span class="text-emerald-400">F5 &amp; F6 Render &lt; 0.3s</span>
       </div>
-      <pre class="p-4 sm:p-5 text-xs leading-relaxed text-slate-200 overflow-x-auto max-h-[68vh]"><code id="scadCodeBlock"></code></pre>
+      <pre class="p-4 sm:p-5 text-xs leading-relaxed text-slate-200 overflow-x-auto max-h-[65vh]"><code id="scadCodeBlock"></code></pre>
     </div>
   </section>
 
   <!-- ===================================================================== -->
   <!-- TAB 3: FUSION 360 STEP-BY-STEP NON-PLANAR MODELING GUIDE              -->
   <!-- ===================================================================== -->
-  <
+  <section id="tab-fusion360" class="tab-panel hidden flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
+    <!-- Hero / Overview -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-lg font-bold text-white">Modeling This Non-Planar, Non-Prismatic Paddle Tire in Fusion 360</h2>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
+            Parametric 3-Profile Solid Loft Workflow
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
+          Why can't a simple <strong class="text-slate-200">Extrude</strong> or <strong class="text-slate-200">Revolve</strong> build this tire? Because each paddle simultaneously curves in the radial plane (claw hook), tapers in thickness from root to tip, drops parabolically in height toward the sidewalls (toroidal crown), and sweeps angularly across the tire width (U-cup scoop). In Fusion 360, the cleanest 100% parametric method is a <strong class="text-orange-300">3-Plane Rotated Solid Loft with G2 Smooth Center Continuity</strong>.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnCopyFusionParams" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+          Copy Table
+        </button>
+        <button type="button" id="btnDownloadFusionCsv" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-slate-950 transition">
+          Export Fusion .CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Visual Blueprint Diagrams (Inline SVG CAD Schematics) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Diagram A: Midplane Claw Cross-Section -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">Blueprint A • XY Midplane Claw Sketch (Z = 0)</h3>
+          <span class="text-[11px] font-mono text-slate-400">0.5mm Root Embed Trick</span>
+        </div>
+        <div class="bg-[#090d14] border border-slate-800/80 rounded-xl p-3">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="XY Midplane Claw Sketch Diagram">
+            <defs>
+              <pattern id="gridA" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            <rect width="420" height="250" fill="url(#gridA)" rx="8" />
+            <!-- Inner Rim Bore Arc -->
+            <path d="M 45 230 A 175 175 0 0 1 350 230" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" />
+            <!-- Outer Carcass Sleeve Arc -->
+            <path d="M 20 230 A 205 205 0 0 1 380 230" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+            <!-- Embedded Root Chord (0.5mm inside carcass) -->
+            <path d="M 162 152 Q 198 147 232 154" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3,3" />
+            <!-- Non-Prismatic Hooked Claw Profile -->
+            <path d="M 162 152 C 166 105, 192 64, 244 36 L 254 44 C 220 78, 216 116, 232 154 Z" fill="rgba(249, 115, 22, 0.22)" stroke="#f97316" stroke-width="2.6" stroke-linejoin="round" />
+            <!-- Radial Centerline Reference -->
+            <line x1="198" y1="238" x2="198" y2="20" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4" />
+            <!-- Rake Angle Arc -->
+            <path d="M 198 86 A 62 62 0 0 1 226 93" fill="none" stroke="#34d399" stroke-width="1.8" />
+            <line x1="198" y1="148" x2="249" y2="40" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3" />
+            <!-- Labels -->
+            <text x="206" y="77" fill="#34d399" font-size="11" font-family="monospace">PaddleAngle + Hook</text>
+            <text x="262" y="42" fill="#fdba74" font-size="11" font-family="monospace">TipThick (2.2mm)</text>
+            <text x="245" y="112" fill="#cbd5e1" font-size="10.5" font-family="sans-serif">Concave Scoop Face</text>
+            <text x="64" y="96" fill="#cbd5e1" font-size="10.5" font-family="sans-serif">Convex Trailing Buttress</text>
+            <text x="52" y="168" fill="#fbbf24" font-size="10.5" font-family="monospace">Embed 0.5mm into Sleeve</text>
+            <text x="255" y="185" fill="#94a3b8" font-size="10.5" font-family="monospace">CarcassOD / 2</text>
+            <text x="248" y="218" fill="#38bdf8" font-size="10.5" font-family="monospace">RimBoreID / 2</text>
+          </svg>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          <strong class="text-slate-200">Pro CAD Tip:</strong> Start the paddle root chord <code class="text-amber-300">0.5 mm</code> <em>inside</em> <code class="text-slate-200">CarcassOD/2</code> rather than tangent to it. When the loft sweeps axially across a curved cylinder, this guarantees a clean solid boolean intersection with zero sliver gaps.
+        </p>
+      </div>
+
+      <!-- Diagram B: 3-Plane Non-Planar Crown & Axial U-Cup Loft -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400">Blueprint B • 3-Plane Crowned &amp; Cupped Loft</h3>
+          <span class="text-[11px] font-mono text-slate-400">G2 Smooth vs V-Chevron</span>
+        </div>
+        <div class="bg-[#090d14] border border-slate-800/80 rounded-xl p-3">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="3-Plane Loft Crown and Axial Cup Diagram">
+            <rect width="420" height="250" fill="url(#gridA)" rx="8" />
+            <!-- Carcass Cylinder Outline -->
+            <rect x="75" y="155" width="270" height="58" rx="3" fill="rgba(51, 65, 85, 0.35)" stroke="#64748b" stroke-width="1.8" />
+            <!-- 3 Construction Planes -->
+            <line x1="75" y1="24" x2="75" y2="225" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3" />
+            <line x1="210" y1="20" x2="210" y2="225" stroke="#f97316" stroke-width="1.8" stroke-dasharray="5,3" />
+            <line x1="345" y1="24" x2="345" y2="225" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3" />
+            <!-- Toroidal Crown Envelope Curve -->
+            <path d="M 75 84 Q 210 24 345 84 L 345 155 L 75 155 Z" fill="rgba(249, 115, 22, 0.18)" stroke="#f97316" stroke-width="2.6" />
+            <!-- Parabolic U-Cup Guide Curve (Top View representation) -->
+            <path d="M 75 128 Q 210 148 345 128" fill="none" stroke="#34d399" stroke-width="2.4" />
+            <!-- Crown Drop Dimension -->
+            <line x1="352" y1="54" x2="392" y2="54" stroke="#94a3b8"
