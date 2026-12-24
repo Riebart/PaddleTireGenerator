@@ -10,10 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* Custom CAD Workstation Scrollbars, Typography & Touch-Friendly Range Inputs */
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     body {
       background-color: #0b0f17;
       color: #e2e8f0;
@@ -23,20 +20,10 @@
     code, pre, .font-mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -97,7 +84,6 @@
       <!-- Brand / Title -->
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
-          <!-- Paddle Wheel Icon -->
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5" />
             <path d="M12 2c2 2 2 4 0 5M19.07 4.93c0 2.8-1.4 4.2-3.54 3.54M22 12c-2 2-4 2-5 0M19.07 19.07c-2.8 0-4.2-1.4-3.54-3.54M12 22c-2-2-2-4 0-5M4.93 19.07c0-2.8 1.4-4.2 3.54-3.54M2 12c2-2 4-2 5 0M4.93 4.93c2.8 0 4.2 1.4 3.54 3.54" stroke-linecap="round"/>
@@ -149,7 +135,7 @@
         3. Fusion 360 Script &amp; Guide
       </button>
       <button type="button" data-tab="architecture" class="tab-btn px-3 sm:px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
-        4. Math &amp; 1/10 Basher TPU Guide
+        4. Math &amp; 1/10 Basher Guide
       </button>
     </nav>
   </header>
@@ -188,12 +174,10 @@
             </div>
           </div>
 
-          <!-- Compact Mobile Summary Line -->
           <div id="hudCompactMobile" class="sm:hidden mt-1 text-[11px] font-mono text-slate-300 flex items-center gap-2">
             <span id="hudMobileSummary" class="text-orange-300">118.0 OD • 12mm Hex</span>
           </div>
 
-          <!-- Full Telemetry Grid -->
           <div id="hudFullGrid" class="hidden sm:grid grid-cols-2 gap-x-4 gap-y-1 text-xs font-mono mt-1.5">
             <div class="text-slate-400">Tip OD (Mid):</div>
             <div id="hudTipOdMid" class="text-orange-300 font-semibold text-right">118.0 mm</div>
@@ -224,7 +208,7 @@
             <div class="flex items-center gap-1">
               <span class="text-[10px] uppercase tracking-wider text-slate-400 px-0.5 hidden sm:inline">TPU:</span>
               <button type="button" data-color="#ea5e24" title="Printables Render Orange" class="swatch-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#ea5e24] ring-2 ring-white scale-110 transition"></button>
-              <button type="button" data-color="#f1f5f9" title="Arctic White TPU (Photo Match)" class="swatch-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#f1f5f9] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
+              <button type="button" data-color="#f1f5f9" title="Arctic White TPU" class="swatch-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#f1f5f9] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
               <button type="button" data-color="#27272a" title="Carbon Black 95A TPU" class="swatch-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#27272a] ring-1 ring-slate-500 opacity-80 hover:opacity-100 transition"></button>
               <button type="button" data-color="#06b6d4" title="Basher Cyan TPU" class="swatch-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#06b6d4] ring-1 ring-slate-600 opacity-80 hover:opacity-100 transition"></button>
             </div>
@@ -246,7 +230,7 @@
             <button type="button" data-view="exploded" class="viewmode-btn px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-300 hover:bg-slate-800 border border-transparent transition">Exploded</button>
           </div>
 
-          <!-- Toggles & Optional Reference STL Loader -->
+          <!-- Toggles & Reference STL Loader -->
           <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-1 sm:p-1.5 flex flex-wrap items-center justify-end gap-1 shadow-xl">
             <button type="button" id="btnToggleWire" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
               Wire
@@ -254,7 +238,7 @@
             <button type="button" id="btnToggleSpin" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
               Spin
             </button>
-            <label for="inputRefStl" title="Overlay an external .STL (e.g. reference tire or custom rim) to verify fitment" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-cyan-300 border border-slate-700 hover:bg-slate-700 transition">
+            <label for="inputRefStl" title="Overlay an external .STL to verify fitment" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-cyan-300 border border-slate-700 hover:bg-slate-700 transition">
               Ref .STL
             </label>
             <input id="inputRefStl" type="file" accept=".stl" class="hidden" />
@@ -295,7 +279,7 @@
 
       <!-- ==================== TIRE SIDEBAR PANEL ==================== -->
       <div id="sidebar-tire" class="space-y-4">
-        <!-- Presets Selector -->
+        <!-- Tire Presets -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">1/10 Basher Tire Presets</span>
@@ -320,6 +304,156 @@
             </button>
           </div>
         </div>
+
+        <!-- Group 1: Sleeve & Rim Fitment -->
+        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/90 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center justify-between">
+            <span>Sleeve &amp; Rim Fitment</span>
+            <span class="text-[10px] font-mono text-slate-400">Carcass</span>
+          </h2>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_rim_bore_id" class="text-slate-300">Rim Bore Inner Dia (<code class="text-cyan-300">rim_bore_id</code>)</label>
+              <span id="v_rim_bore_id" class="font-mono text-orange-300">76.2 mm</span>
+            </div>
+            <input id="p_rim_bore_id" type="range" min="48" max="105" step="0.2" value="76.2" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_sleeve_wall" class="text-slate-300">Sleeve Wall Thickness (<code class="text-cyan-300">sleeve_wall</code>)</label>
+              <span id="v_sleeve_wall" class="font-mono text-orange-300">5.1 mm</span>
+            </div>
+            <input id="p_sleeve_wall" type="range" min="2.5" max="10" step="0.1" value="5.1" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_tire_width" class="text-slate-300">Tire Width (<code class="text-cyan-300">tire_width</code>)</label>
+              <span id="v_tire_width" class="font-mono text-orange-300">48.9 mm</span>
+            </div>
+            <input id="p_tire_width" type="range" min="26" max="85" step="0.1" value="48.9" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_inner_chamfer" class="text-slate-300">Inner Rim Lead-in Chamfer</label>
+              <span id="v_inner_chamfer" class="font-mono text-orange-300">0.8 mm</span>
+            </div>
+            <input id="p_inner_chamfer" type="range" min="0" max="2.5" step="0.1" value="0.8" />
+          </div>
+        </div>
+
+        <!-- Group 2: Paddle Count & Toroidal Crown -->
+        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/90 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-orange-400 flex items-center justify-between">
+            <span>Paddle Array &amp; Crown Profile</span>
+            <span class="text-[10px] font-mono text-slate-400">Envelope</span>
+          </h2>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_paddle_count" class="text-slate-300">Paddle Count (<code class="text-orange-300">paddle_count</code>)</label>
+              <span id="v_paddle_count" class="font-mono text-orange-300">12</span>
+            </div>
+            <input id="p_paddle_count" type="range" min="6" max="22" step="1" value="12" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_paddle_height" class="text-slate-300">Center Paddle Height (<code class="text-orange-300">paddle_height</code>)</label>
+              <span id="v_paddle_height" class="font-mono text-orange-300">15.8 mm</span>
+            </div>
+            <input id="p_paddle_height" type="range" min="6" max="28" step="0.2" value="15.8" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_crown_drop" class="text-slate-300">Radial Crown Sidewall Drop (<code class="text-orange-300">crown_drop</code>)</label>
+              <span id="v_crown_drop" class="font-mono text-orange-300">6.2 mm</span>
+            </div>
+            <input id="p_crown_drop" type="range" min="0" max="14" step="0.2" value="6.2" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_crown_exp" class="text-slate-300">Crown Arch Exponent (2=Parabolic)</label>
+              <span id="v_crown_exp" class="font-mono text-orange-300">2.2</span>
+            </div>
+            <input id="p_crown_exp" type="range" min="1.2" max="4.0" step="0.1" value="2.2" />
+          </div>
+        </div>
+
+        <!-- Group 3: Non-Planar Scoop & Taper -->
+        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/90 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-between">
+            <span>Non-Planar Scoop &amp; Taper</span>
+            <span class="text-[10px] font-mono text-slate-400">3D Surface</span>
+          </h2>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_paddle_angle" class="text-slate-300">Radial Rake Angle (<code class="text-emerald-300">paddle_angle</code>)</label>
+              <span id="v_paddle_angle" class="font-mono text-orange-300">25°</span>
+            </div>
+            <input id="p_paddle_angle" type="range" min="0" max="46" step="1" value="25" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_scoop_curve" class="text-slate-300">Claw Hook Curvature (<code class="text-emerald-300">scoop_curve</code>)</label>
+              <span id="v_scoop_curve" class="font-mono text-orange-300">0.34</span>
+            </div>
+            <input id="p_scoop_curve" type="range" min="0" max="0.80" step="0.02" value="0.34" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-slate-300">Axial Sweep Profile Across Width</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-cupmode="parabolic" class="cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">
+                Parabolic U-Cup
+              </button>
+              <button type="button" data-cupmode="chevron" class="cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200 transition">
+                V-Chevron Ridge
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="p_axial_cup_deg" class="text-slate-300">Axial Cup / Chevron Angle (+Cup / -Plow)</label>
+              <span id="v_axial_cup_deg" class="font-mono text-orange-300">+9.0°</span>
+            </div>
+            <input id="p_axial_cup_deg" type="range" min="-24" max="24" step="0.5" value="9.0" />
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="p_base_thick" class="text-slate-300">Base Thick</label>
+                <span id="v_base_thick" class="font-mono text-orange-300">8.2mm</span>
+              </div>
+              <input id="p_base_thick" type="range" min="4.0" max="14.0" step="0.2" value="8.2" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="p_tip_thick" class="text-slate-300">Tip Thick</label>
+                <span id="v_tip_thick" class="font-mono text-orange-300">2.2mm</span>
+              </div>
+              <input id="p_tip_thick" type="range" min="1.2" max="5.0" step="0.1" value="2.2" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="p_root_fillet" class="text-slate-300">Root Fillet</label>
+                <span id="v_root_fillet" class="font-mono text-orange-300">3.0mm</span>
+              </div>
+              <input id="p_root_fillet" type="range" min="0.0" max="6.0" step="0.2" value="3.0" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="p_sidewall_bevel" class="text-slate-300">Side Draft</label>
+                <span id="v_sidewall_bevel" class="font-mono text-orange-300">0.0mm</span>
+              </div>
+              <input id="p_sidewall_bevel" type="range" min="0.0" max="6.0" step="0.2" value="0.0" />
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Tip: Keep <code class="text-slate-300">Side Draft = 0.0mm</code> for a 100% flat bottom sidewall so the TPU sleeve prints support-free.
+          </p>
+        </div>
+
         <!-- Group 4: Mesh Resolution -->
         <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/90 space-y-3">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Mesh Subdivision Density</h2>
@@ -432,7 +566,7 @@
           </p>
         </div>
 
-        <!-- Group R2: Sparse Skeleton Spokes (Torque Architecture) -->
+        <!-- Group R2: Sparse Skeleton Spokes -->
         <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/90 space-y-3">
           <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-between">
             <span>Skeleton Spoke Torque Truss</span>
@@ -547,7 +681,6 @@
           </button>
         </div>
       </div>
-
     </aside>
   </main>
 
@@ -564,48 +697,7 @@
           </span>
         </div>
         <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
-          Generates both the watertight 2-manifold non-planar <code class="text-orange-300">rc_paddle_tire_sleeve()</code> AND the high-torque <code class="text-red-300">rc_skeleton_rim()</code> (complete with tunable 5mm axle bore, 12mm drive hex socket, bead retention lips, and tangential truss / turbine / radial spokes). Switch <code class="text-cyan-300">render_part</code> in OpenSCAD Customizer between <code class="text-slate-200">"tire"</code>, <code class="text-slate-200">"rim"</code>, <code class="text-slate-200">"assembly"</code>, or <code class="text-slate-200">"exploded"</code>.
-        </p>
-      </div>
-
-      <!-- Group 4: Mesh Resolution -->
-      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/90 space-y-3">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Mesh Subdivision Density</h2>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <label for="p_res_axial" class="text-slate-300">Width Slices</label>
-              <span id="v_res_axial" class="font-mono text-slate-300">20</span>
-            </div>
-            <input id="p_res_axial" type="range" min="8" max="36" step="2" value="20" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <label for="p_res_radial" class="text-slate-300">Blade Curve</label>
-              <span id="v_res_radial" class="font-mono text-slate-300">10</span>
-            </div>
-            <input id="p_res_radial" type="range" min="6" max="18" step="1" value="10" />
-          </div>
-        </div>
-      </div>
-
-    </aside>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 2: LIVE-SYNCED MODULAR OPENSCAD (.SCAD) GENERATOR                 -->
-  <!-- ===================================================================== -->
-  <section id="tab-openscad" class="tab-panel hidden flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-5">
-    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-lg font-bold text-white">Modular Parametric OpenSCAD Script (Live-Synced)</h2>
-          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-            Zero External Libraries Required
-          </span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
-          Standard OpenSCAD <code class="text-orange-300">linear_extrude()</code> only produces prismatic or uniformly twisted shapes and cannot create a doubly-curved toroidal crown + hooked U-cup paddle. This modular script constructs a unified, watertight 2-manifold <code class="text-cyan-300">polyhedron()</code> in cylindrical coordinates. Every slider adjustment in Tab 1 automatically updates the Customizer defaults below.
+          Generates both the watertight 2-manifold non-planar <code class="text-orange-300">rc_paddle_tire_sleeve()</code> and the high-torque <code class="text-red-300">rc_skeleton_rim()</code> (tunable 5mm axle bore, 12mm drive hex socket, bead retention lips, and tangential truss / turbine / radial spokes). Switch <code class="text-cyan-300">render_part</code> in OpenSCAD Customizer between <code class="text-slate-200">"tire"</code>, <code class="text-slate-200">"rim"</code>, <code class="text-slate-200">"assembly"</code>, or <code class="text-slate-200">"exploded"</code>.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -618,7 +710,6 @@
       </div>
     </div>
 
-    <!-- Modular Architecture Quick Summary -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
       <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
         <div class="text-xs font-bold text-cyan-400 mb-1">1. OpenSCAD Customizer Groups</div>
@@ -636,7 +727,7 @@
 
     <div class="rounded-2xl border border-slate-800 bg-[#090d14] overflow-hidden shadow-2xl">
       <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
-        <span>rc_paddle_snow_tire.scad • OpenSCAD 2021.01+ / Manifold • CW-Outward Winding</span>
+        <span>rc_paddle_wheel_studio.scad • OpenSCAD 2021.01+ / Manifold</span>
         <span class="text-emerald-400">F5 &amp; F6 Render &lt; 0.3s</span>
       </div>
       <pre class="p-4 sm:p-5 text-xs leading-relaxed text-slate-200 overflow-x-auto max-h-[65vh]"><code id="scadCodeBlock"></code></pre>
@@ -647,7 +738,6 @@
   <!-- TAB 3: FUSION 360 SCRIPT GENERATOR & NON-PLANAR MODELING WALKTHROUGH  -->
   <!-- ===================================================================== -->
   <section id="tab-fusion360" class="tab-panel hidden flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
-    <!-- Hero / Overview -->
     <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 flex-wrap">
@@ -673,6 +763,67 @@
       </div>
     </div>
 
+    <!-- Blueprints A & B -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">Blueprint A • XY Midplane Claw Sketch (Z = 0)</h3>
+          <span class="text-[11px] font-mono text-slate-400">0.5mm Root Embed Trick</span>
+        </div>
+        <div class="bg-[#090d14] border border-slate-800/80 rounded-xl p-3">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="XY Midplane Claw Sketch Diagram">
+            <defs>
+              <pattern id="gridA" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            <rect width="420" height="250" fill="url(#gridA)" rx="8" />
+            <path d="M 45 230 A 175 175 0 0 1 350 230" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" />
+            <path d="M 20 230 A 205 205 0 0 1 380 230" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+            <path d="M 162 152 Q 198 147 232 154" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3,3" />
+            <path d="M 162 152 C 166 105, 192 64, 244 36 L 254 44 C 220 78, 216 116, 232 154 Z" fill="rgba(249, 115, 22, 0.22)" stroke="#f97316" stroke-width="2.6" stroke-linejoin="round" />
+            <line x1="198" y1="238" x2="198" y2="20" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4" />
+            <path d="M 198 86 A 62 62 0 0 1 226 93" fill="none" stroke="#34d399" stroke-width="1.8" />
+            <line x1="198" y1="148" x2="249" y2="40" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3" />
+            <text x="206" y="77" fill="#34d399" font-size="11" font-family="monospace">PaddleAngle + Hook</text>
+            <text x="262" y="42" fill="#fdba74" font-size="11" font-family="monospace">TipThick</text>
+            <text x="245" y="112" fill="#cbd5e1" font-size="10.5" font-family="sans-serif">Concave Scoop Face</text>
+            <text x="58" y="96" fill="#cbd5e1" font-size="10.5" font-family="sans-serif">Convex Trailing Buttress</text>
+            <text x="48" y="168" fill="#fbbf24" font-size="10.5" font-family="monospace">Embed 0.5mm into Sleeve</text>
+            <text x="255" y="185" fill="#94a3b8" font-size="10.5" font-family="monospace">CarcassOD / 2</text>
+            <text x="248" y="218" fill="#38bdf8" font-size="10.5" font-family="monospace">RimBoreID / 2</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400">Blueprint B • 3-Plane Crowned &amp; Cupped Loft</h3>
+          <span class="text-[11px] font-mono text-slate-400">G2 Smooth vs V-Chevron</span>
+        </div>
+        <div class="bg-[#090d14] border border-slate-800/80 rounded-xl p-3">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="3-Plane Loft Crown and Axial Cup Diagram">
+            <rect width="420" height="250" fill="url(#gridA)" rx="8" />
+            <rect x="75" y="155" width="270" height="58" rx="3" fill="rgba(51, 65, 85, 0.35)" stroke="#64748b" stroke-width="1.8" />
+            <line x1="75" y1="24" x2="75" y2="225" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3" />
+            <line x1="210" y1="20" x2="210" y2="225" stroke="#f97316" stroke-width="1.8" stroke-dasharray="5,3" />
+            <line x1="345" y1="24" x2="345" y2="225" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3" />
+            <path d="M 75 84 Q 210 24 345 84 L 345 155 L 75 155 Z" fill="rgba(249, 115, 22, 0.18)" stroke="#f97316" stroke-width="2.6" />
+            <path d="M 75 128 Q 210 148 345 128" fill="none" stroke="#34d399" stroke-width="2.4" />
+            <line x1="352" y1="54" x2="392" y2="54" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+            <line x1="352" y1="84" x2="392" y2="84" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+            <line x1="378" y1="54" x2="378" y2="84" stroke="#fbbf24" stroke-width="1.8" />
+            <text x="352" y="45" fill="#fbbf24" font-size="10" font-family="monospace">CrownDrop</text>
+            <text x="155" y="18" fill="#fdba74" font-size="10.5" font-family="monospace">Midplane (Z = 0)</text>
+            <text x="16" y="42" fill="#38bdf8" font-size="10" font-family="monospace">-W/2</text>
+            <text x="350" y="106" fill="#38bdf8" font-size="10" font-family="monospace">+W/2</text>
+            <text x="148" y="118" fill="#34d399" font-size="10.5" font-family="monospace">Parabolic U-Cup Sweep</text>
+            <text x="158" y="188" fill="#cbd5e1" font-size="11" font-family="monospace">Carcass Sleeve (W)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
     <!-- Blueprint C: Skeleton Rim Torque Truss & 12mm Drive Hex Cross-Section -->
     <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
@@ -683,10 +834,8 @@
         <div class="bg-[#090d14] border border-slate-800/80 rounded-xl p-3">
           <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Tangential Truss Rim Front Schematic">
             <rect width="420" height="220" fill="url(#gridA)" rx="8" />
-            <!-- Rim Outer & Inner Barrel -->
             <circle cx="150" cy="110" r="88" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
             <circle cx="150" cy="110" r="78" fill="none" stroke="#ef4444" stroke-width="6" />
-            <!-- Tangential Truss Strut Pairs (6 pairs) -->
             <g stroke="#f87171" stroke-width="3.2" stroke-linecap="round" opacity="0.9">
               <line x1="158" y1="86" x2="211" y2="62" /><line x1="142" y1="86" x2="89" y2="62" />
               <line x1="171" y1="101" x2="211" y2="158" /><line x1="171" y1="119" x2="150" y2="33" />
@@ -695,13 +844,9 @@
               <line x1="168" y1="94" x2="226" y2="110" /><line x1="132" y1="126" x2="74" y2="110" />
               <line x1="168" y1="126" x2="226" y2="110" /><line x1="132" y1="94" x2="74" y2="110" />
             </g>
-            <!-- Central Hub Boss -->
             <circle cx="150" cy="110" r="28" fill="#1e293b" stroke="#ef4444" stroke-width="3" />
-            <!-- 12mm Drive Hex -->
             <polygon points="167,110 158.5,124.7 141.5,124.7 133,110 141.5,95.3 158.5,95.3" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2" />
-            <!-- 5mm Central Axle Bore -->
             <circle cx="150" cy="110" r="7" fill="#090d14" stroke="#fbbf24" stroke-width="2" />
-            <!-- Callouts -->
             <text x="255" y="42" fill="#f87171" font-size="11" font-family="monospace">Tangential Truss Pairs</text>
             <text x="255" y="57" fill="#94a3b8" font-size="10" font-family="sans-serif">Torque -> Tension/Compression</text>
             <text x="255" y="92" fill="#38bdf8" font-size="11" font-family="monospace">12.0mm Hex (+0.25 tol)</text>
@@ -714,18 +859,13 @@
         <div class="bg-[#090d14] border border-slate-800/80 rounded-xl p-3">
           <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Rim Axial Section Dish and Hex Counterbore Diagram">
             <rect width="420" height="220" fill="url(#gridA)" rx="8" />
-            <!-- Upper & Lower Barrel Cross-Sections with 45 deg Bead Lips -->
             <path d="M 80 30 L 96 30 L 106 40 L 314 40 L 324 30 L 340 30 L 340 58 L 315 58 L 305 52 L 115 52 L 105 58 L 80 58 Z" fill="rgba(239,68,68,0.28)" stroke="#ef4444" stroke-width="2" />
             <path d="M 80 190 L 96 190 L 106 180 L 314 180 L 324 190 L 340 190 L 340 162 L 315 162 L 305 168 L 115 168 L 105 162 L 80 162 Z" fill="rgba(239,68,68,0.28)" stroke="#ef4444" stroke-width="2" />
-            <!-- Dish Angled Spokes -->
             <polygon points="150,82 215,52 240,52 175,82" fill="rgba(248,113,113,0.35)" stroke="#f87171" stroke-width="1.8" />
             <polygon points="150,138 215,168 240,168 175,138" fill="rgba(248,113,113,0.35)" stroke="#f87171" stroke-width="1.8" />
-            <!-- Central Hub with 12mm Hex Counterbore (Left/Rear) and 5mm Axle Bore (Right/Front) -->
             <path d="M 118 76 L 198 76 L 198 100 L 154 100 L 154 90 L 118 90 Z" fill="rgba(239,68,68,0.35)" stroke="#ef4444" stroke-width="2" />
             <path d="M 118 144 L 198 144 L 198 120 L 154 120 L 154 130 L 118 130 Z" fill="rgba(239,68,68,0.35)" stroke="#ef4444" stroke-width="2" />
-            <!-- Center Axis -->
             <line x1="60" y1="110" x2="365" y2="110" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,3" />
-            <!-- Labels -->
             <text x="165" y="24" fill="#cbd5e1" font-size="10.5" font-family="monospace">45° Support-Free Bead Lips</text>
             <text x="20" y="96" fill="#38bdf8" font-size="10" font-family="monospace">12mm Hex</text>
             <text x="20" y="108" fill="#38bdf8" font-size="10" font-family="monospace">Socket</text>
@@ -768,35 +908,35 @@
       <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300 leading-relaxed">
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-cyan-300">2.1 Extrude Base Carcass Sleeve</div>
-          <p>On the <code class="text-slate-100">XY</code> plane, sketch two concentric circles: <code class="text-orange-300">RimBoreID</code> and <code class="text-orange-300">CarcassOD</code>. Use <strong>Extrude → Symmetric (Whole Length)</strong> = <code class="text-orange-300">TireWidth</code>. Add a <code class="text-orange-300">InnerChamfer</code> chamfer to both inner bore edges.</p>
+          <p>On the <code class="text-slate-100">XY</code> plane, sketch concentric circles <code class="text-orange-300">RimBoreID</code> and <code class="text-orange-300">CarcassOD</code>. Extrude Symmetric = <code class="text-orange-300">TireWidth</code>. Add <code class="text-orange-300">InnerChamfer</code> to both bore edges.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-cyan-300">2.2 Create 3 Offset Construction Planes</div>
-          <p>Use <strong>Construct → Offset Plane</strong> from <code class="text-slate-100">XY</code> at <code class="text-orange-300">-TireWidth/2</code> (Left Sidewall) and <code class="text-orange-300">+TireWidth/2</code> (Right Sidewall). Keep the origin <code class="text-slate-100">XY</code> plane as the Crown Midplane.</p>
+          <p>Construct Offset Planes from <code class="text-slate-100">XY</code> at <code class="text-orange-300">-TireWidth/2</code> and <code class="text-orange-300">+TireWidth/2</code>. Keep <code class="text-slate-100">XY</code> as the Crown Midplane.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-cyan-300">2.3 Sketch Midplane Claw Profile (Z = 0)</div>
-          <p>Draw a radial construction centerline, then a 3-point Fit Spline for the leading concave scoop and trailing convex buttress from <code class="text-orange-300">CarcassOD/2 - 0.5mm</code> up to <code class="text-orange-300">CarcassOD/2 + PaddleHeight</code>, raked by <code class="text-orange-300">PaddleAngle</code> with root width <code class="text-orange-300">BaseThick</code> and tip width <code class="text-orange-300">TipThick</code>.</p>
+          <p>Draw 3-point Fit Splines for leading concave scoop &amp; trailing convex buttress from <code class="text-orange-300">CarcassOD/2 - 0.5mm</code> to <code class="text-orange-300">CarcassOD/2 + PaddleHeight</code>, raked by <code class="text-orange-300">PaddleAngle</code>.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-cyan-300">2.4 Sketch Crowned &amp; Cupped Sidewall Profiles</div>
-          <p>On the Left &amp; Right planes, sketch the same claw profile but reduce radial height to <code class="text-orange-300">PaddleHeight - CrownDrop</code> and rotate the construction centerline around the origin by <code class="text-orange-300">AxialCupDeg</code>. This encodes both toroidal crowning and axial cupping simultaneously.</p>
+          <p>On Left &amp; Right planes, reduce height to <code class="text-orange-300">PaddleHeight - CrownDrop</code> and rotate the radial centerline by <code class="text-orange-300">AxialCupDeg</code>.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-cyan-300">2.5 Solid Loft &amp; Root Stress-Relief Fillet</div>
-          <p>Run <strong>Create → Loft (Operation: Join)</strong> selecting <code class="text-slate-100">Left → Mid → Right</code> (or two half-lofts for V-Chevron). Apply a <code class="text-orange-300">RootFillet</code> rolling-ball fillet to the leading and trailing root edges where the blade joins the carcass.</p>
+          <p>Run <strong>Create → Loft (Join)</strong> through <code class="text-slate-100">Left → Mid → Right</code>, then apply a <code class="text-orange-300">RootFillet</code> rolling-ball fillet to the root edges.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-          <div class="font-semibold text-cyan-300">2.6 Circular Pattern &amp; Optional Side Draft</div>
-          <p>Run <strong>Create → Pattern → Circular Pattern (Type: Features)</strong>, pick the Loft + Root Fillet features, select the <code class="text-slate-100">Z</code> axis, Quantity = <code class="text-orange-300">PaddleCount</code>, Compute Option = <strong>Identical</strong>. Export mesh as Binary STL (Refinement: High).</p>
+          <div class="font-semibold text-cyan-300">2.6 Circular Pattern Tire Paddles</div>
+          <p>Run <strong>Circular Pattern (Features)</strong> on Loft + Root Fillet around <code class="text-slate-100">Z</code>, Quantity = <code class="text-orange-300">PaddleCount</code>, Compute Option = Identical.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-red-300">2.7 Skeleton Rim: Revolve Barrel &amp; Hub Boss</div>
-          <p>In a new Component, revolve the barrel profile (<code class="text-orange-300">RimOD</code>, <code class="text-orange-300">RimBarrelWall</code>, 45° <code class="text-orange-300">RimBeadLip</code>) around Z. Extrude the central <code class="text-orange-300">HubOD</code> boss shifted by <code class="text-orange-300">RimOffset</code>, cut a <code class="text-orange-300">HubAxleDia</code> through-hole, and cut a circumscribed 6-sided <code class="text-orange-300">HubHexFlat + HubHexTol</code> pocket to <code class="text-orange-300">HubHexDepth</code>.</p>
+          <p>In a new Component, revolve barrel (<code class="text-orange-300">RimOD</code>, <code class="text-orange-300">RimBarrelWall</code>, 45° <code class="text-orange-300">RimBeadLip</code>). Extrude <code class="text-orange-300">HubOD</code> shifted by <code class="text-orange-300">RimOffset</code>, cut <code class="text-orange-300">HubAxleDia</code> bore and 6-sided <code class="text-orange-300">HubHexFlat + HubHexTol</code> pocket to <code class="text-orange-300">HubHexDepth</code>.</p>
         </li>
         <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
           <div class="font-semibold text-red-300">2.8 Tangential Torque Spokes &amp; Pattern</div>
-          <p>Sketch a tangential strut pair angled <code class="text-orange-300">±RimSpokeSweep</code> from the hub tangent circle to the barrel inner wall, extrude/loft along the dish cone with width <code class="text-orange-300">RimSpokeWidth</code> and depth <code class="text-orange-300">RimSpokeDepth</code>, then Circular Pattern <code class="text-orange-300">RimSpokeCount</code> times around Z.</p>
+          <p>Sketch tangential strut pairs angled <code class="text-orange-300">±RimSpokeSweep</code> from hub to barrel, extrude/loft with <code class="text-orange-300">RimSpokeWidth</code> × <code class="text-orange-300">RimSpokeDepth</code>, and Circular Pattern <code class="text-orange-300">RimSpokeCount</code> times around Z.</p>
         </li>
       </ol>
     </div>
@@ -805,7 +945,7 @@
     <div class="rounded-2xl border border-slate-800 bg-[#090d14] overflow-hidden shadow-2xl">
       <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div class="text-xs font-mono text-slate-300">
-          <span class="text-cyan-400 font-semibold">fusion360_paddle_tire.py</span> • Automated Fusion 360 Python API Script (Utilities → Scripts &amp; Add-Ins)
+          <span class="text-cyan-400 font-semibold">fusion360_paddle_wheel.py</span> • Automated Fusion 360 Python API Script (Utilities → Scripts &amp; Add-Ins)
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="btnCopyFusionPy" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
@@ -821,7 +961,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 4: MATHEMATICAL ARCHITECTURE & 1/10 BASHER TPU PRINT GUIDE        -->
+  <!-- TAB 4: MATHEMATICAL ARCHITECTURE & 1/10 BASHER GUIDE                  -->
   <!-- ===================================================================== -->
   <section id="tab-architecture" class="tab-panel hidden flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
     <!-- Math Section -->
@@ -832,37 +972,58 @@
           Euler Characteristic χ = V − E + F = 0 (Watertight Torus)
         </span>
       </div>
-      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-        Every point on the tire's outer blade surface is defined analytically by two normalized coordinates: axial position <code class="text-cyan-300">u ∈ [-1, +1]</code> across the tire width and radial blade fraction <code class="text-orange-300">s ∈ [0, 1]</code> from the carcass root to the claw tip.
-      </p>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
         <div class="p-4 rounded-xl bg-[#090d14] border border-slate-800 space-y-1.5">
           <div class="text-orange-400 font-sans font-bold uppercase tracking-wider text-[11px]">1. Toroidal Crown Height Envelope</div>
-          <div class="text-slate-200">H(u) = max(1.0, H_mid − ΔH_crown · |u|^p)</div>
+          <div class="text-slate-200">H(u) = max(1.2, H_mid − ΔH_crown · |u|^p)</div>
           <div class="text-slate-200">R(u, s) = R_base + s · H(u)</div>
-          <p class="font-sans text-slate-400 pt-1">For <code class="text-slate-300">p = 2.2</code>, the center bites deep into loose snow while the lower sidewalls prevent traction-rolling during high-speed cornering.</p>
+          <p class="font-sans text-slate-400 pt-1">Center crown bites deep into snow while lower sidewalls prevent traction-rolling during high-speed cornering.</p>
         </div>
-
         <div class="p-4 rounded-xl bg-[#090d14] border border-slate-800 space-y-1.5">
           <div class="text-emerald-400 font-sans font-bold uppercase tracking-wider text-[11px]">2. Non-Planar Claw Hook &amp; Axial Scoop</div>
           <div class="text-slate-200">θ_hook(u, s) = (H(u)/R_base) · [tan(0.72α)·s + 1.45·κ·s^2.15]</div>
           <div class="text-slate-200">θ_cup(u) = β_cup · (u² for U-Cup, |u| for V-Chevron)</div>
-          <p class="font-sans text-slate-400 pt-1">Positive <code class="text-slate-300">β_cup</code> cups snow inward toward the crown center for straight-line roost; negative <code class="text-slate-300">β_cup</code> sheds heavy wet slush outward.</p>
+          <p class="font-sans text-slate-400 pt-1">Positive <code class="text-slate-300">β_cup</code> cups powder inward for maximum roost; negative <code class="text-slate-300">β_cup</code> sheds wet slush outward.</p>
         </div>
-
         <div class="p-4 rounded-xl bg-[#090d14] border border-slate-800 space-y-1.5">
           <div class="text-cyan-400 font-sans font-bold uppercase tracking-wider text-[11px]">3. Root-Filleted Taper &amp; Pitch-Guard Clamp</div>
           <div class="text-slate-200">t_half(s) = 0.5·[t_tip + (t_base − t_tip)·(1 − s)^1.35]</div>
-          <div class="text-slate-200">Δt_fillet(s) = r_fillet · (1 − s)^5.0</div>
-          <p class="font-sans text-slate-400 pt-1">Total root arc is clamped to <code class="text-slate-300">≤ 88%</code> of sector pitch <code class="text-slate-300">(2π·R_base / N)</code> so adjacent roots never collide or invert normals.</p>
+          <div class="text-slate-200">Δt_fillet(s) = r_fillet · (1 − s)^4.8</div>
+          <p class="font-sans text-slate-400 pt-1">Total root arc is clamped to ≤ 88% of sector pitch so adjacent roots never collide or invert normals.</p>
         </div>
-
         <div class="p-4 rounded-xl bg-[#090d14] border border-slate-800 space-y-1.5">
           <div class="text-amber-400 font-sans font-bold uppercase tracking-wider text-[11px]">4. Fold-Free End-Cap Topology</div>
           <div class="text-slate-200">Sidewall Cap = Carcass Annulus ∪ N × Paddle Strip Caps</div>
           <div class="text-slate-200">Z(u, s) = W/2 + u · (W/2 − d_draft · s)</div>
-          <p class="font-sans text-slate-400 pt-1">Separating the carcass annulus from each paddle's rung-triangulated end cap eliminates star-domain foldovers even at 46° rake + 0.80 hook.</p>
+          <p class="font-sans text-slate-400 pt-1">Separating the carcass annulus from rung-triangulated paddle caps eliminates foldovers even at extreme hook angles.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 95A TPU Print & Bonding Guide -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <h2 class="text-lg font-bold text-white">1/10 Basher 95A TPU Printing &amp; Rim Bonding Guide</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300 leading-relaxed">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div class="font-bold text-orange-400">95A TPU Slicer Profile</div>
+          <ul class="space-y-1 list-disc list-inside text-slate-400">
+            <li><strong class="text-slate-200">Orientation:</strong> Flat on sidewall (Z = 0), zero supports.</li>
+            <li><strong class="text-slate-200">Walls:</strong> 3–4 perimeters (0.4mm nozzle) so paddle tips fuse solid.</li>
+            <li><strong class="text-slate-200">Infill:</strong> 15–20% Gyroid for flexible snow compliance.</li>
+            <li><strong class="text-slate-200">Speed:</strong> 30–45 mm/s, retraction 0.6–1.2mm (direct drive).</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div class="font-bold text-cyan-400">Press-Fit &amp; CA Tire Bonding</div>
+          <p>Match <code class="text-slate-100">rim_fit_offset = +0.4 mm</code> for a snug elastic stretch of the 95A TPU sleeve over the rigid rim barrel. Scuff both mating surfaces with 180-grit sandpaper, wipe with IPA, and wick thin RC tire CA glue around the 45° bead retention lips.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div class="font-bold text-emerald-400">Terrain Tuning Quick Matrix</div>
+          <ul class="space-y-1 list-disc list-inside text-slate-400">
+            <li><strong class="text-slate-200">Deep Powder:</strong> 10–12P, 16–20mm tall, +12° U-Cup.</li>
+            <li><strong class="text-slate-200">Wet Slush:</strong> 14P, 13–14mm tall, -12° V-Chevron.</li>
+            <li><strong class="text-slate-200">Dry Sand:</strong> 12P, 14–16mm tall, 25° rake, +8° U-Cup.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -875,26 +1036,25 @@
           Rotational Inertia &amp; Drive Hex Torque
         </span>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300 leading-relaxed">
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
           <div class="font-bold text-red-400">Why Tangential Truss Spokes?</div>
-          <p>At high brushless wheel RPMs in snow or sand, static vertical load is low, while <strong>rotational acceleration torque</strong> and <strong>gyroscopic inertia</strong> ($I = \sum m r^2$) dominate. Straight radial spokes resist torque purely in cantilever bending. Angled <strong>Tangential Truss</strong> pairs convert hub torque into pure axial tension and compression—delivering 3–4× torsional rigidity at a fraction of the mass.</p>
+          <p>At high brushless wheel RPMs in snow or sand, static load is low while <strong>rotational acceleration torque</strong> and <strong>gyroscopic inertia</strong> dominate. Straight radial spokes resist torque in cantilever bending; angled <strong>Tangential Truss</strong> pairs convert hub torque into pure axial tension and compression for 3–4× torsional rigidity per gram.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
           <div class="font-bold text-cyan-400">Traxxas Stampede 12mm Hex &amp; 5mm Bore</div>
-          <p>Standard Traxxas 1/10 hubs (Stampede, Rustler, Slash, Bandit) use a <strong>12.0 mm flat-to-flat hex</strong> over an M4/5mm stub axle. Keep <code class="text-slate-100">HubHexTol = +0.20–0.30 mm</code> so aluminum or nylon hexes seat snugly without slop. Maintain <code class="text-slate-100">HubOD ≥ 21 mm</code> (≥ 4mm radial wall outside hex corners) to prevent hex rounding under 3S punch.</p>
+          <p>Standard Traxxas 1/10 hubs (Stampede, Rustler, Slash, Bandit) use a <strong>12.0 mm flat-to-flat hex</strong> over an M4/5mm stub axle. Keep <code class="text-slate-100">HubHexTol = +0.20–0.30 mm</code> for a snug zero-slop fit and <code class="text-slate-100">HubOD ≥ 21 mm</code> to prevent hex rounding under 3S punch.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-          <div class="font-bold text-emerald-400">Rim Filament &amp; Print Orientation</div>
-          <p>Print the rim in <strong>PETG, ASA, or PA-CF (Carbon Nylon)</strong> rather than brittle standard PLA—cold winter snow makes PLA shatter on curbs. Use <strong>4–5 perimeters</strong> so the central hub boss and thin skeleton struts print 100% solid plastic, with 25% Gyroid infill in the barrel. The 45° bead lips and internal weight-relief waist are designed to print cleanly with minimal support.</p>
+          <div class="font-bold text-emerald-400">Rim Filament &amp; Print Settings</div>
+          <p>Print the rim in <strong>PETG, ASA, or PA-CF (Carbon Nylon)</strong> rather than brittle standard PLA—freezing winter temperatures cause PLA to shatter on impacts. Use <strong>4–5 perimeters</strong> so the central hub boss and skeleton struts print 100% solid plastic, with 25% Gyroid infill in the barrel.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC: GEOMETRY KERNEL, THREE.JS VIEWPORT & EXPORTERS     -->
+  <!-- APPLICATION LOGIC: GEOMETRY KERNELS, THREE.JS VIEWPORT & EXPORTERS    -->
   <!-- ===================================================================== -->
   <script>
     (function () {
@@ -905,159 +1065,59 @@
       /* ------------------------------------------------------------------- */
       const PRESETS = {
         stl003: {
-          rim_bore_id: 76.2,
-          sleeve_wall: 5.1,
-          tire_width: 48.9,
-          inner_chamfer: 0.8,
-          paddle_count: 12,
-          paddle_height: 15.8,
-          crown_drop: 6.2,
-          crown_exp: 2.2,
-          paddle_angle: 25,
-          scoop_curve: 0.34,
-          cup_mode: "parabolic",
-          axial_cup_deg: 9.0,
-          base_thick: 8.2,
-          tip_thick: 2.2,
-          root_fillet: 3.0,
-          sidewall_bevel: 0.0,
-          res_axial: 20,
-          res_radial: 10
+          rim_bore_id: 76.2, sleeve_wall: 5.1, tire_width: 48.9, inner_chamfer: 0.8,
+          paddle_count: 12, paddle_height: 15.8, crown_drop: 6.2, crown_exp: 2.2,
+          paddle_angle: 25, scoop_curve: 0.34, cup_mode: "parabolic", axial_cup_deg: 9.0,
+          base_thick: 8.2, tip_thick: 2.2, root_fillet: 3.0, sidewall_bevel: 0.0,
+          res_axial: 20, res_radial: 10
         },
         powder10: {
-          rim_bore_id: 76.2,
-          sleeve_wall: 5.0,
-          tire_width: 52.0,
-          inner_chamfer: 1.0,
-          paddle_count: 10,
-          paddle_height: 19.5,
-          crown_drop: 7.4,
-          crown_exp: 2.0,
-          paddle_angle: 30,
-          scoop_curve: 0.46,
-          cup_mode: "parabolic",
-          axial_cup_deg: 13.5,
-          base_thick: 9.0,
-          tip_thick: 2.2,
-          root_fillet: 3.6,
-          sidewall_bevel: 0.0,
-          res_axial: 22,
-          res_radial: 12
+          rim_bore_id: 76.2, sleeve_wall: 5.0, tire_width: 52.0, inner_chamfer: 1.0,
+          paddle_count: 10, paddle_height: 19.5, crown_drop: 7.4, crown_exp: 2.0,
+          paddle_angle: 30, scoop_curve: 0.46, cup_mode: "parabolic", axial_cup_deg: 13.5,
+          base_thick: 9.0, tip_thick: 2.2, root_fillet: 3.6, sidewall_bevel: 0.0,
+          res_axial: 22, res_radial: 12
         },
         chevron14: {
-          rim_bore_id: 76.2,
-          sleeve_wall: 4.8,
-          tire_width: 48.0,
-          inner_chamfer: 0.8,
-          paddle_count: 14,
-          paddle_height: 14.0,
-          crown_drop: 5.0,
-          crown_exp: 2.0,
-          paddle_angle: 22,
-          scoop_curve: 0.26,
-          cup_mode: "chevron",
-          axial_cup_deg: -13.0,
-          base_thick: 7.4,
-          tip_thick: 2.0,
-          root_fillet: 2.4,
-          sidewall_bevel: 0.0,
-          res_axial: 20,
-          res_radial: 10
+          rim_bore_id: 76.2, sleeve_wall: 4.8, tire_width: 48.0, inner_chamfer: 0.8,
+          paddle_count: 14, paddle_height: 14.0, crown_drop: 5.0, crown_exp: 2.0,
+          paddle_angle: 22, scoop_curve: 0.26, cup_mode: "chevron", axial_cup_deg: -13.0,
+          base_thick: 7.4, tip_thick: 2.0, root_fillet: 2.4, sidewall_bevel: 0.0,
+          res_axial: 20, res_radial: 10
         },
         monster12: {
-          rim_bore_id: 71.0,
-          sleeve_wall: 5.8,
-          tire_width: 60.0,
-          inner_chamfer: 1.2,
-          paddle_count: 12,
-          paddle_height: 18.0,
-          crown_drop: 6.8,
-          crown_exp: 2.4,
-          paddle_angle: 27,
-          scoop_curve: 0.38,
-          cup_mode: "parabolic",
-          axial_cup_deg: 10.5,
-          base_thick: 9.2,
-          tip_thick: 2.6,
-          root_fillet: 3.4,
-          sidewall_bevel: 2.4,
-          res_axial: 22,
-          res_radial: 10
+          rim_bore_id: 71.0, sleeve_wall: 5.8, tire_width: 60.0, inner_chamfer: 1.2,
+          paddle_count: 12, paddle_height: 18.0, crown_drop: 6.8, crown_exp: 2.4,
+          paddle_angle: 27, scoop_curve: 0.38, cup_mode: "parabolic", axial_cup_deg: 10.5,
+          base_thick: 9.2, tip_thick: 2.6, root_fillet: 3.4, sidewall_bevel: 2.4,
+          res_axial: 22, res_radial: 10
         }
       };
 
       const RIM_PRESETS = {
         stampede12: {
-          hub_axle_dia: 5.0,
-          hub_hex_flat: 12.0,
-          hub_hex_depth: 5.5,
-          hub_hex_tol: 0.25,
-          hub_od: 22.0,
-          hub_thickness: 12.5,
-          rim_spoke_mode: "tangent",
-          rim_spoke_count: 6,
-          rim_spoke_sweep: 24,
-          rim_spoke_width: 3.0,
-          rim_spoke_depth: 5.6,
-          rim_offset: -4.5,
-          rim_fit_offset: 0.4,
-          rim_barrel_wall: 3.0,
-          rim_bead_lip: 1.2,
-          rim_barrel_relief: 0.7
+          hub_axle_dia: 5.0, hub_hex_flat: 12.0, hub_hex_depth: 5.5, hub_hex_tol: 0.25,
+          hub_od: 22.0, hub_thickness: 12.5, rim_spoke_mode: "tangent", rim_spoke_count: 6,
+          rim_spoke_sweep: 24, rim_spoke_width: 3.0, rim_spoke_depth: 5.6, rim_offset: -4.5,
+          rim_fit_offset: 0.4, rim_barrel_wall: 3.0, rim_bead_lip: 1.2, rim_barrel_relief: 0.7
         },
         ultralight12: {
-          hub_axle_dia: 5.0,
-          hub_hex_flat: 12.0,
-          hub_hex_depth: 5.2,
-          hub_hex_tol: 0.25,
-          hub_od: 20.5,
-          hub_thickness: 11.0,
-          rim_spoke_mode: "tangent",
-          rim_spoke_count: 5,
-          rim_spoke_sweep: 28,
-          rim_spoke_width: 2.4,
-          rim_spoke_depth: 4.8,
-          rim_offset: -3.0,
-          rim_fit_offset: 0.4,
-          rim_barrel_wall: 2.4,
-          rim_bead_lip: 1.0,
-          rim_barrel_relief: 0.9
+          hub_axle_dia: 5.0, hub_hex_flat: 12.0, hub_hex_depth: 5.2, hub_hex_tol: 0.25,
+          hub_od: 20.5, hub_thickness: 11.0, rim_spoke_mode: "tangent", rim_spoke_count: 5,
+          rim_spoke_sweep: 28, rim_spoke_width: 2.4, rim_spoke_depth: 4.8, rim_offset: -3.0,
+          rim_fit_offset: 0.4, rim_barrel_wall: 2.4, rim_bead_lip: 1.0, rim_barrel_relief: 0.9
         },
         arrma14: {
-          hub_axle_dia: 5.2,
-          hub_hex_flat: 14.0,
-          hub_hex_depth: 6.2,
-          hub_hex_tol: 0.25,
-          hub_od: 25.0,
-          hub_thickness: 13.5,
-          rim_spoke_mode: "turbine",
-          rim_spoke_count: 8,
-          rim_spoke_sweep: 26,
-          rim_spoke_width: 3.4,
-          rim_spoke_depth: 6.4,
-          rim_offset: -3.5,
-          rim_fit_offset: 0.4,
-          rim_barrel_wall: 3.2,
-          rim_bead_lip: 1.4,
-          rim_barrel_relief: 0.6
+          hub_axle_dia: 5.2, hub_hex_flat: 14.0, hub_hex_depth: 6.2, hub_hex_tol: 0.25,
+          hub_od: 25.0, hub_thickness: 13.5, rim_spoke_mode: "turbine", rim_spoke_count: 8,
+          rim_spoke_sweep: 26, rim_spoke_width: 3.4, rim_spoke_depth: 6.4, rim_offset: -3.5,
+          rim_fit_offset: 0.4, rim_barrel_wall: 3.2, rim_bead_lip: 1.4, rim_barrel_relief: 0.6
         },
         heavy17: {
-          hub_axle_dia: 6.2,
-          hub_hex_flat: 17.0,
-          hub_hex_depth: 7.5,
-          hub_hex_tol: 0.3,
-          hub_od: 30.0,
-          hub_thickness: 16.0,
-          rim_spoke_mode: "tangent",
-          rim_spoke_count: 8,
-          rim_spoke_sweep: 22,
-          rim_spoke_width: 3.6,
-          rim_spoke_depth: 7.4,
-          rim_offset: -5.0,
-          rim_fit_offset: 0.5,
-          rim_barrel_wall: 3.8,
-          rim_bead_lip: 1.8,
-          rim_barrel_relief: 0.8
+          hub_axle_dia: 6.2, hub_hex_flat: 17.0, hub_hex_depth: 7.5, hub_hex_tol: 0.30,
+          hub_od: 30.0, hub_thickness: 16.0, rim_spoke_mode: "tangent", rim_spoke_count: 8,
+          rim_spoke_sweep: 22, rim_spoke_width: 3.6, rim_spoke_depth: 7.4, rim_offset: -5.0,
+          rim_fit_offset: 0.5, rim_barrel_wall: 3.8, rim_bead_lip: 1.8, rim_barrel_relief: 0.8
         }
       };
 
@@ -1066,19 +1126,77 @@
       let activeRimPreset = "stampede12";
       let currentTireColor = "#ea5e24";
       let currentRimColor = "#dc2626";
-      let viewMode = "both"; // "both" | "tire" | "rim" | "exploded"
+      let viewMode = "both";
       let wireframeMode = false;
       let autoSpin = false;
       let latestMeshData = null;
       let latestRimMeshData = null;
-        // Clamp inner chamfer to safe geometric bounds
+
+      /* ------------------------------------------------------------------- */
+      /* 2. UTILITIES (TOAST, CLIPBOARD, DOWNLOAD)                           */
+      /* ------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message, isWarn) {
+        const banner = document.getElementById("toastBanner");
+        const dot = document.getElementById("toastDot");
+        const text = document.getElementById("toastText");
+        text.textContent = message;
+        dot.className = "w-2 h-2 rounded-full shrink-0 " + (isWarn ? "bg-amber-400" : "bg-emerald-400");
+        banner.classList.remove("opacity-0", "translate-y-2");
+        banner.classList.add("opacity-100", "translate-y-0");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add("opacity-0", "translate-y-2");
+          banner.classList.remove("opacity-100", "translate-y-0");
+        }, 2800);
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copyTextReliable(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg || "Copied to clipboard");
+        } catch (err) {
+          showToast("Copy failed: " + err.message, true);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 3A. PROCEDURAL 2-MANIFOLD PADDLE TIRE GEOMETRY KERNEL               */
+      /* ------------------------------------------------------------------- */
+      function buildPaddleTireMesh(p) {
+        const R_in = p.rim_bore_id * 0.5;
+        const R_base = R_in + p.sleeve_wall;
+        const W = p.tire_width;
+        const N = Math.round(p.paddle_count);
+        const dPhi = (2 * Math.PI) / N;
+        const resA = Math.round(p.res_axial);
+        const resR = Math.round(p.res_radial);
+        const M = resA + 1;
+
         const chamfer = Math.min(p.inner_chamfer, p.sleeve_wall * 0.45, W * 0.2);
         const useChamfer = chamfer > 0.02;
-
-        // Clamp sidewall draft so paddle never collapses axially
         const maxDraft = Math.min(p.sidewall_bevel, W * 0.34);
 
-        // Compute root angular footprint & auto-clamp if overlapping adjacent paddles
         const sectorArc = R_base * dPhi;
         const rawLeadFillet = p.root_fillet * 0.85;
         const rawTrailFillet = p.root_fillet * 1.15;
@@ -1099,52 +1217,27 @@
         const rakeRad = (p.paddle_angle * Math.PI) / 180;
         const cupRad = (p.axial_cup_deg * Math.PI) / 180;
 
-        // Helper: axial crown height at u in [-1, 1]
         function crownHeight(u) {
-          const drop = p.crown_drop * Math.pow(Math.abs(u), p.crown_exp);
-          return Math.max(1.2, p.paddle_height - drop);
+          return Math.max(1.2, p.paddle_height - p.crown_drop * Math.pow(Math.abs(u), p.crown_exp));
         }
-
-        // Helper: axial sweep offset angle at u in [-1, 1]
         function axialSweep(u) {
           return p.cup_mode === "chevron" ? cupRad * Math.abs(u) : cupRad * (u * u);
         }
-
-        // Helper: claw centerline angular hook at (H, s)
         function hookAngle(H, s) {
           return (H / R_base) * (Math.tan(rakeRad * 0.72) * s + p.scoop_curve * 1.45 * Math.pow(s, 2.15));
         }
-
-        // Helper: paddle half-thickness + root fillet on trailing & leading sides
         function halfWidthTrail(s) {
-          const core = 0.5 * (effTipThick + (effBaseThick - effTipThick) * Math.pow(1 - s, 1.35));
-          const fillet = effTrailFillet * Math.pow(1 - s, 4.8);
-          return core + fillet;
+          return 0.5 * (effTipThick + (effBaseThick - effTipThick) * Math.pow(1 - s, 1.35)) + effTrailFillet * Math.pow(1 - s, 4.8);
         }
         function halfWidthLead(s) {
-          const core = 0.5 * (effTipThick + (effBaseThick - effTipThick) * Math.pow(1 - s, 1.35));
-          const fillet = effLeadFillet * Math.pow(1 - s, 4.8);
-          return core + fillet;
+          return 0.5 * (effTipThick + (effBaseThick - effTipThick) * Math.pow(1 - s, 1.35)) + effLeadFillet * Math.pow(1 - s, 4.8);
         }
 
-        // Angular half-extents at root (s = 0)
         const trailRootAng = halfWidthTrail(0) / R_base;
         const leadRootAng = halfWidthLead(0) / R_base;
 
-        // Perimeter layout per sector on outer surface:
-        //   0: valley start (-0.5 * dPhi)
-        //   1: valley mid-left (halfway from -0.5*dPhi to -trailRootAng)
-        //   2: trail[0] (-trailRootAng, s=0)
-        //   3 .. 2+resR: trail[1 .. resR]
-        //   3+resR: tip_apex (s=1, slightly proud for smooth rounded crest)
-        //   4+resR .. 3+2*resR: lead[resR .. 1]
-        //   4+2*resR: lead[0] (+leadRootAng, s=0)
-        //   5+2*resR: valley mid-right (halfway from +leadRootAng to +0.5*dPhi)
         const P_SEC = 2 * resR + 6;
         const P_TOT = N * P_SEC;
-
-        // Inner bore rings have 5 vertices per sector matching the 5 carcass-circle vertices:
-        //   q0: -0.5*dPhi, q1: valley mid-left, q2: -trailRootAng, q3: +leadRootAng, q4: valley mid-right
         const B_SEC = 5;
         const B_TOT = N * B_SEC;
         const boreAnglesBase = [
@@ -1157,14 +1250,13 @@
 
         const positions = [];
         const indices = [];
-
         function pushVert(x, y, z) {
           const idx = positions.length / 3;
           positions.push(x, y, z);
           return idx;
         }
 
-        // 1) Generate M outer surface rings (indices: 0 .. M*P_TOT - 1)
+        // 1) Outer surface rings
         for (let i = 0; i < M; i++) {
           const u = -1 + (2 * i) / resA;
           const H = crownHeight(u);
@@ -1174,13 +1266,11 @@
             const phi0 = k * dPhi + cup;
             const zBase = W * 0.5 + u * (W * 0.5);
 
-            // Valley start & mid-left
             const a0 = phi0 + boreAnglesBase[0];
             const a1 = phi0 + boreAnglesBase[1];
             pushVert(R_base * Math.cos(a0), R_base * Math.sin(a0), zBase);
             pushVert(R_base * Math.cos(a1), R_base * Math.sin(a1), zBase);
 
-            // Trailing face ascending: j = 0 .. resR
             for (let j = 0; j <= resR; j++) {
               const s = j / resR;
               const r = R_base + s * H;
@@ -1189,7 +1279,6 @@
               pushVert(r * Math.cos(th), r * Math.sin(th), z);
             }
 
-            // Rounded tip apex
             {
               const rApex = R_base + H + effTipThick * 0.22;
               const thApex = phi0 + hookAngle(H, 1.0);
@@ -1197,7 +1286,6 @@
               pushVert(rApex * Math.cos(thApex), rApex * Math.sin(thApex), zApex);
             }
 
-            // Leading face descending: j = resR .. 0
             for (let j = resR; j >= 0; j--) {
               const s = j / resR;
               const r = R_base + s * H;
@@ -1206,28 +1294,16 @@
               pushVert(r * Math.cos(th), r * Math.sin(th), z);
             }
 
-            // Valley mid-right
             const a4 = phi0 + boreAnglesBase[4];
             pushVert(R_base * Math.cos(a4), R_base * Math.sin(a4), zBase);
           }
         }
 
-        // 2) Generate inner bore rings (2 rings if no chamfer, 4 rings if chamfered)
-        //    Note: At z = 0 (u = -1) and z = W (u = +1), bore angles include cup(-1) and cup(+1)
-        //    so radial segments align cleanly with the carcass vertices at each end cap!
-        //    Because cup(-1) === cup(+1) (symmetric U-cup or V-chevron), all inner bore rings share cupEnd!
+        // 2) Inner bore & chamfer rings
         const cupEnd = axialSweep(1.0);
         const boreRingSpecs = useChamfer
-          ? [
-              { r: R_in + chamfer, z: 0 },
-              { r: R_in, z: chamfer },
-              { r: R_in, z: W - chamfer },
-              { r: R_in + chamfer, z: W }
-            ]
-          : [
-              { r: R_in, z: 0 },
-              { r: R_in, z: W }
-            ];
+          ? [{ r: R_in + chamfer, z: 0 }, { r: R_in, z: chamfer }, { r: R_in, z: W - chamfer }, { r: R_in + chamfer, z: W }]
+          : [{ r: R_in, z: 0 }, { r: R_in, z: W }];
 
         const boreStartIdx = positions.length / 3;
         for (let b = 0; b < boreRingSpecs.length; b++) {
@@ -1241,118 +1317,68 @@
           }
         }
 
-        // Helper index lookups
-        function outerIdx(ring, pIdx) {
-          return ring * P_TOT + (pIdx % P_TOT);
-        }
-        function boreIdx(bRing, qIdx) {
-          return boreStartIdx + bRing * B_TOT + (qIdx % B_TOT);
-        }
-        // Maps carcass-circle local index q in [0..4] of sector k to outer ring pIdx
+        function outerIdx(ring, pIdx) { return ring * P_TOT + (pIdx % P_TOT); }
+        function boreIdx(bRing, qIdx) { return boreStartIdx + bRing * B_TOT + (qIdx % B_TOT); }
         const carcassLocalToOuter = [0, 1, 2, 4 + 2 * resR, 5 + 2 * resR];
-        function carcassOuterIdx(ring, k, q) {
-          return outerIdx(ring, k * P_SEC + carcassLocalToOuter[q]);
-        }
+        function carcassOuterIdx(ring, k, q) { return outerIdx(ring, k * P_SEC + carcassLocalToOuter[q]); }
 
-        // 3) Stitch Outer Surface Quads (CCW outward)
+        // 3) Outer surface quads
         for (let i = 0; i < M - 1; i++) {
           for (let pIdx = 0; pIdx < P_TOT; pIdx++) {
             const pNext = (pIdx + 1) % P_TOT;
-            const a = outerIdx(i, pIdx);
-            const b = outerIdx(i, pNext);
-            const c = outerIdx(i + 1, pNext);
-            const d = outerIdx(i + 1, pIdx);
+            const a = outerIdx(i, pIdx), b = outerIdx(i, pNext), c = outerIdx(i + 1, pNext), d = outerIdx(i + 1, pIdx);
             indices.push(a, b, c, a, c, d);
           }
         }
 
-        // 4) Stitch Inner Bore & Chamfer Quads (CCW facing inward)
+        // 4) Inner bore quads
         for (let b = 0; b < boreRingSpecs.length - 1; b++) {
           for (let qIdx = 0; qIdx < B_TOT; qIdx++) {
             const qNext = (qIdx + 1) % B_TOT;
-            const a = boreIdx(b, qIdx);
-            const b1 = boreIdx(b, qNext);
-            const c = boreIdx(b + 1, qNext);
-            const d = boreIdx(b + 1, qIdx);
+            const a = boreIdx(b, qIdx), b1 = boreIdx(b, qNext), c = boreIdx(b + 1, qNext), d = boreIdx(b + 1, qIdx);
             indices.push(a, c, b1, a, d, c);
           }
         }
 
-        // 5) Stitch Bottom End Cap (z = 0, normal = -Z)
-        const bBot = 0;
-        const rBot = 0;
+        // 5) Bottom cap (z = 0)
         for (let k = 0; k < N; k++) {
-          // 5a) Carcass annulus quads (5 per sector, bridging across each paddle root chord)
           for (let q = 0; q < B_SEC; q++) {
-            const qCur = k * B_SEC + q;
-            const qNxt = (qCur + 1) % B_TOT;
-            const kNxt = Math.floor(qNxt / B_SEC);
-            const qLocalNxt = qNxt % B_SEC;
-
-            const in0 = boreIdx(bBot, qCur);
-            const in1 = boreIdx(bBot, qNxt);
-            const out0 = carcassOuterIdx(rBot, k, q);
-            const out1 = carcassOuterIdx(rBot, kNxt, qLocalNxt);
+            const qCur = k * B_SEC + q, qNxt = (qCur + 1) % B_TOT;
+            const in0 = boreIdx(0, qCur), in1 = boreIdx(0, qNxt);
+            const out0 = carcassOuterIdx(0, k, q), out1 = carcassOuterIdx(0, Math.floor(qNxt / B_SEC), qNxt % B_SEC);
             indices.push(in0, in1, out1, in0, out1, out0);
           }
-
-          // 5b) Paddle end-cap rungs (fold-free for arbitrary claw hook)
-          const secBase = k * P_SEC;
+          const sb = k * P_SEC;
           for (let j = 0; j < resR; j++) {
-            const t0 = outerIdx(rBot, secBase + 2 + j);
-            const t1 = outerIdx(rBot, secBase + 2 + j + 1);
-            const l0 = outerIdx(rBot, secBase + (4 + 2 * resR) - j);
-            const l1 = outerIdx(rBot, secBase + (4 + 2 * resR) - (j + 1));
+            const t0 = outerIdx(0, sb + 2 + j), t1 = outerIdx(0, sb + 3 + j);
+            const l0 = outerIdx(0, sb + (4 + 2 * resR) - j), l1 = outerIdx(0, sb + (3 + 2 * resR) - j);
             indices.push(t0, l0, l1, t0, l1, t1);
           }
-          // Tip cap triangle
-          {
-            const tR = outerIdx(rBot, secBase + 2 + resR);
-            const apex = outerIdx(rBot, secBase + 3 + resR);
-            const lR = outerIdx(rBot, secBase + 4 + resR);
-            indices.push(tR, lR, apex);
-          }
+          indices.push(outerIdx(0, sb + 2 + resR), outerIdx(0, sb + 4 + resR), outerIdx(0, sb + 3 + resR));
         }
 
-        // 6) Stitch Top End Cap (z = W, normal = +Z)
+        // 6) Top cap (z = W)
         const bTop = boreRingSpecs.length - 1;
         const rTop = M - 1;
         for (let k = 0; k < N; k++) {
-          // 6a) Carcass annulus quads
           for (let q = 0; q < B_SEC; q++) {
-            const qCur = k * B_SEC + q;
-            const qNxt = (qCur + 1) % B_TOT;
-            const kNxt = Math.floor(qNxt / B_SEC);
-            const qLocalNxt = qNxt % B_SEC;
-
-            const in0 = boreIdx(bTop, qCur);
-            const in1 = boreIdx(bTop, qNxt);
-            const out0 = carcassOuterIdx(rTop, k, q);
-            const out1 = carcassOuterIdx(rTop, kNxt, qLocalNxt);
+            const qCur = k * B_SEC + q, qNxt = (qCur + 1) % B_TOT;
+            const in0 = boreIdx(bTop, qCur), in1 = boreIdx(bTop, qNxt);
+            const out0 = carcassOuterIdx(rTop, k, q), out1 = carcassOuterIdx(rTop, Math.floor(qNxt / B_SEC), qNxt % B_SEC);
             indices.push(in0, out1, in1, in0, out0, out1);
           }
-
-          // 6b) Paddle end-cap rungs
-          const secBase = k * P_SEC;
+          const sb = k * P_SEC;
           for (let j = 0; j < resR; j++) {
-            const t0 = outerIdx(rTop, secBase + 2 + j);
-            const t1 = outerIdx(rTop, secBase + 2 + j + 1);
-            const l0 = outerIdx(rTop, secBase + (4 + 2 * resR) - j);
-            const l1 = outerIdx(rTop, secBase + (4 + 2 * resR) - (j + 1));
+            const t0 = outerIdx(rTop, sb + 2 + j), t1 = outerIdx(rTop, sb + 3 + j);
+            const l0 = outerIdx(rTop, sb + (4 + 2 * resR) - j), l1 = outerIdx(rTop, sb + (3 + 2 * resR) - j);
             indices.push(t0, l1, l0, t0, t1, l1);
           }
-          // Tip cap triangle
-          {
-            const tR = outerIdx(rTop, secBase + 2 + resR);
-            const apex = outerIdx(rTop, secBase + 3 + resR);
-            const lR = outerIdx(rTop, secBase + 4 + resR);
-            indices.push(tR, apex, lR);
-          }
+          indices.push(outerIdx(rTop, sb + 2 + resR), outerIdx(rTop, sb + 3 + resR), outerIdx(rTop, sb + 4 + resR));
         }
 
         const posArray = new Float32Array(positions);
         const idxArray = new Uint32Array(indices);
-        const topo = verifyManifoldAndVolume(posArray, idxArray);
+        const topo = verifyManifoldAndVolume(posArray, idxArray, 0);
 
         return {
           positions: posArray,
@@ -1372,11 +1398,9 @@
         };
       }
 
-      /**
-       * Real-time topological half-edge & signed-volume verifier.
-       * Confirms every directed edge has exactly one opposite-direction twin
-       * and computes exact enclosed volume via the divergence theorem.
-       */
+      /* ------------------------------------------------------------------- */
+      /* 3B. TOPOLOGICAL HALF-EDGE & VOLUME VERIFIER                         */
+      /* ------------------------------------------------------------------- */
       function verifyManifoldAndVolume(pos, idx, expectedEuler) {
         const edgeMap = new Map();
         let vol6 = 0;
@@ -1396,8 +1420,7 @@
             const maxV = u < v ? v : u;
             const key = minV * 1000000 + maxV;
             const dir = u < v ? 1 : -1;
-            const cur = edgeMap.get(key) || 0;
-            edgeMap.set(key, cur + dir);
+            edgeMap.set(key, (edgeMap.get(key) || 0) + dir);
           }
         }
 
@@ -1419,17 +1442,8 @@
       }
 
       /* ------------------------------------------------------------------- */
-      /* 3B. PROCEDURAL SKELETON TORQUE RIM GEOMETRY KERNEL                  */
+      /* 3C. PROCEDURAL SKELETON TORQUE RIM GEOMETRY KERNEL                  */
       /* ------------------------------------------------------------------- */
-      /**
-       * Generates a strictly watertight, high-torque, lightweight skeleton RC rim:
-       *  1. Outer barrel with 45° support-free bead retention lips & inner weight relief
-       *  2. Central hub boss with exact tunable circular axle bore (default 5mm)
-       *     and circumscribed drive hex counterbore pocket (default 12mm + tol)
-       *  3. Sparse torsion-optimized skeleton spokes (Tangential Truss, Swept Turbine, or Radial)
-       * Every sub-shell is a closed 2-manifold solid (badEdges === 0, outward normals).
-       * Coordinates: X, Y radial plane, Z in [0, tire_width] (flat on print bed).
-       */
       function buildSkeletonRimMesh(p) {
         const W = p.tire_width;
         const R_od = Math.max(20, (p.rim_bore_id + p.rim_fit_offset) * 0.5);
@@ -1438,10 +1452,9 @@
         const lipH = Math.max(0, p.rim_bead_lip);
         const relief = Math.min(p.rim_barrel_relief, wall * 0.45);
 
-        // Hub & Hex safety bounds (auto-protects hex corners from stripping)
         const hexFlatEff = p.hub_hex_flat + p.hub_hex_tol;
         const R_hex_in = hexFlatEff * 0.5;
-        const R_hex_corner = R_hex_in / Math.cos(Math.PI / 6); // F / sqrt(3)
+        const R_hex_corner = R_hex_in / Math.cos(Math.PI / 6);
         const R_axle = Math.min(p.hub_axle_dia * 0.5, R_hex_in - 0.7);
         const minSafeHubR = R_hex_corner + 2.4;
         const maxHubR = R_in - 4.0;
@@ -1455,19 +1468,17 @@
         const H_hub = Math.min(W, Math.max(p.hub_hex_depth + 3.2, p.hub_thickness));
         const hexDepth = Math.min(p.hub_hex_depth, H_hub - 2.6);
         const zHubCenter = Math.max(H_hub * 0.5, Math.min(W - H_hub * 0.5, W * 0.5 + p.rim_offset));
-        const z0 = zHubCenter - H_hub * 0.5; // Rear (hex socket mouth side)
-        const z1 = zHubCenter + H_hub * 0.5; // Front (wheel nut side)
+        const z0 = zHubCenter - H_hub * 0.5;
+        const z1 = zHubCenter + H_hub * 0.5;
 
         const positions = [];
         const indices = [];
-
         function pushVert(x, y, z) {
           const idx = positions.length / 3;
           positions.push(x, y, z);
           return idx;
         }
 
-        // Helper: Stitch a closed surface of revolution from a loop of (rFn(theta), z) rings
         function addRevolvedShell(ringLoop, segs) {
           const base = positions.length / 3;
           const R_cnt = ringLoop.length;
@@ -1492,7 +1503,7 @@
           }
         }
 
-        // 1) OUTER BARREL SHELL (with 45° support-free bead retention lips & inner weight relief)
+        // 1) Outer Barrel Shell
         const barrelLoop = [];
         const lipW = Math.min(1.6, W * 0.1);
         const lipRamp = Math.min(lipH, W * 0.14);
@@ -1509,8 +1520,6 @@
           barrelLoop.push({ r: R_od, z: W });
         }
 
-        // Inner barrel wall going from z = W back down to z = 0
-        // Optional lightweight relief pockets flanking the central spoke attachment ring
         const spokeZBarrel = Math.max(4.5, Math.min(W - 4.5, W * 0.5 + p.rim_offset * 0.25));
         const bandHalf = Math.min(p.rim_spoke_depth * 0.6 + 1.2, W * 0.26);
         const edgeBand = Math.min(3.0, W * 0.12);
@@ -1532,8 +1541,7 @@
         }
         addRevolvedShell(barrelLoop, 72);
 
-        // 2) CENTRAL HUB BOSS SHELL (5mm Axle Through-Hole + 12mm Drive Hex Pocket)
-        // Using segs = 48 (multiple of 12) so every hex corner lands on an EXACT vertex!
+        // 2) Central Hub Boss (5mm Axle Bore + 12mm Drive Hex Pocket)
         function hexRadiusAt(th) {
           const sector = Math.PI / 3;
           const phi = (((th % sector) + sector) % sector) - Math.PI / 6;
@@ -1554,7 +1562,7 @@
         ];
         addRevolvedShell(hubLoop, 48);
 
-        // 3) SPARSE SKELETON SPOKE STRUTS (Closed 2-Manifold Lofted Octagonal Beams)
+        // 3) Sparse Skeleton Spoke Struts
         const N_st = Math.round(p.rim_spoke_count);
         const sweepRad = (p.rim_spoke_sweep * Math.PI) / 180;
         const spokeW = p.rim_spoke_width;
@@ -1564,21 +1572,13 @@
 
         const strutSteps = 10;
         let strutCount = 0;
-
-        // Octagonal chamfered beam profile unit offsets (8 pts, CCW in (lat, ax))
         const ch = 0.72;
-        const profPts = [
-          [1, ch], [ch, 1], [-ch, 1], [-1, ch],
-          [-1, -ch], [-ch, -1], [ch, -1], [1, -ch]
-        ];
+        const profPts = [[1, ch], [ch, 1], [-ch, 1], [-1, ch], [-1, -ch], [-ch, -1], [ch, -1], [1, -ch]];
 
         function addLoftedStrut(evalCenterline) {
           strutCount++;
           const pts = [];
-          for (let i = 0; i <= strutSteps; i++) {
-            pts.push(evalCenterline(i / strutSteps));
-          }
-
+          for (let i = 0; i <= strutSteps; i++) pts.push(evalCenterline(i / strutSteps));
           const ringStart = positions.length / 3;
           const P_CNT = profPts.length;
 
@@ -1588,22 +1588,18 @@
             const prev = pts[Math.max(0, i - 1)];
             const next = pts[Math.min(strutSteps, i + 1)];
 
-            // Beam tangent T
             let tx = next[0] - prev[0], ty = next[1] - prev[1], tz = next[2] - prev[2];
             const tLen = Math.hypot(tx, ty, tz) || 1;
             tx /= tLen; ty /= tLen; tz /= tLen;
 
-            // Axial-aligned normal B = normalize((0,0,1) - proj_T)
             let bx = -tz * tx, by = -tz * ty, bz = 1 - tz * tz;
             const bLen = Math.hypot(bx, by, bz) || 1;
             bx /= bLen; by /= bLen; bz /= bLen;
 
-            // Lateral normal L = B x T (right-handed: L x B = T)
             const lx = by * tz - bz * ty;
             const ly = bz * tx - bx * tz;
             const lz = bx * ty - by * tx;
 
-            // Weight-conscious taper + stress-relief end gussets
             const rootFlare = 1.0 + 0.28 * Math.pow(1 - s, 4) + 0.20 * Math.pow(s, 4);
             const hw = 0.5 * spokeW * (1.08 - 0.22 * s) * rootFlare;
             const hd = 0.5 * spokeD * (1.04 - 0.14 * s);
@@ -1618,7 +1614,6 @@
             }
           }
 
-          // Stitch strut sides (outward normals: L x B = T => ring k -> k+1 -> nextRing)
           for (let i = 0; i < strutSteps; i++) {
             for (let k = 0; k < P_CNT; k++) {
               const kN = (k + 1) % P_CNT;
@@ -1630,26 +1625,19 @@
             }
           }
 
-          // Cap start (s = 0, facing -T)
           const c0 = pushVert(pts[0][0], pts[0][1], pts[0][2]);
           for (let k = 0; k < P_CNT; k++) {
-            const kN = (k + 1) % P_CNT;
-            indices.push(c0, ringStart + k, ringStart + kN);
+            indices.push(c0, ringStart + k, ringStart + ((k + 1) % P_CNT));
           }
-
-          // Cap end (s = 1, facing +T)
           const lastRing = ringStart + strutSteps * P_CNT;
           const c1 = pushVert(pts[strutSteps][0], pts[strutSteps][1], pts[strutSteps][2]);
           for (let k = 0; k < P_CNT; k++) {
-            const kN = (k + 1) % P_CNT;
-            indices.push(c1, lastRing + kN, lastRing + k);
+            indices.push(c1, lastRing + ((k + 1) % P_CNT), lastRing + k);
           }
         }
 
-        // Generate struts according to chosen skeleton spoke topology
         const dPhi = (2 * Math.PI) / N_st;
         if (p.rim_spoke_mode === "tangent") {
-          // Tangential Truss: N opposing pairs forming triangulated high-torque load paths
           const hubPairSpread = Math.min(0.22, dPhi * 0.28);
           for (let k = 0; k < N_st; k++) {
             const phiBase = k * dPhi;
@@ -1666,7 +1654,6 @@
             }
           }
         } else if (p.rim_spoke_mode === "turbine") {
-          // Swept Curved Turbine Spokes
           for (let k = 0; k < N_st; k++) {
             const phiBase = k * dPhi;
             addLoftedStrut((s) => {
@@ -1677,7 +1664,6 @@
             });
           }
         } else {
-          // Straight Tapered Deep-Dish Radial Ribs
           for (let k = 0; k < N_st; k++) {
             const phiBase = k * dPhi;
             addLoftedStrut((s) => {
@@ -1690,7 +1676,6 @@
 
         const posArray = new Float32Array(positions);
         const idxArray = new Uint32Array(indices);
-        // Expected Euler: 2 tori (barrel=0, hub=0) + strutCount closed beams (2 each)
         const topo = verifyManifoldAndVolume(posArray, idxArray, 2 * strutCount);
 
         return {
@@ -1707,13 +1692,13 @@
             hubOd: R_hub * 2,
             axleDia: R_axle * 2,
             hexFlat: p.hub_hex_flat,
-            weightGrams: (topo.volumeMm3 / 1000) * 1.27 * 0.78 // PETG/ASA ~78% effective solid
+            weightGrams: (topo.volumeMm3 / 1000) * 1.27 * 0.78
           }
         };
       }
 
       /* ------------------------------------------------------------------- */
-      /* 4. BINARY STL EXPORTER & EXTERNAL STL LOADER                        */
+      /* 4. BINARY STL EXPORTER & EXTERNAL STL PARSER (BINARY + ASCII)       */
       /* ------------------------------------------------------------------- */
       function exportBinarySTL(meshData, headerLabel, filename) {
         const { positions, indices } = meshData;
@@ -1745,41 +1730,59 @@
           view.setFloat32(offset, nx, true); offset += 4;
           view.setFloat32(offset, ny, true); offset += 4;
           view.setFloat32(offset, nz, true); offset += 4;
-
           view.setFloat32(offset, x0, true); offset += 4;
           view.setFloat32(offset, y0, true); offset += 4;
           view.setFloat32(offset, z0, true); offset += 4;
-
           view.setFloat32(offset, x1, true); offset += 4;
           view.setFloat32(offset, y1, true); offset += 4;
           view.setFloat32(offset, z1, true); offset += 4;
-
           view.setFloat32(offset, x2, true); offset += 4;
           view.setFloat32(offset, y2, true); offset += 4;
           view.setFloat32(offset, z2, true); offset += 4;
-
           view.setUint16(offset, 0, true); offset += 2;
         }
 
         downloadBlob(new Blob([buffer], { type: "application/octet-stream" }), filename);
         showToast(`Exported ${filename} (${triCount.toLocaleString()} tris)`);
       }
+
+      function parseSTLBuffer(buffer) {
+        const view = new DataView(buffer);
+        const triCount = buffer.byteLength >= 84 ? view.getUint32(80, true) : 0;
+        const isBinary = buffer.byteLength >= 84 && (84 + triCount * 50 === buffer.byteLength);
+        let verts;
+
+        if (isBinary) {
+          verts = new Float32Array(triCount * 9);
+          let off = 84, vi = 0;
+          for (let t = 0; t < triCount; t++) {
+            off += 12; // skip normal
+            for (let k = 0; k < 9; k++) {
+              verts[vi++] = view.getFloat32(off, true);
+              off += 4;
+            }
+            off += 2;
+          }
+        } else {
+          const text = new TextDecoder().decode(buffer);
+          const arr = [];
+          const regex = /vertex\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)/g;
+          let m;
+          while ((m = regex.exec(text)) !== null) {
+            arr.push(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3]));
+          }
+          if (arr.length < 9) throw new Error("No valid STL vertices found.");
+          verts = new Float32Array(arr);
         }
 
-        for (const val of edgeMap.values()) {
-          if (val !== 0) badEdges++;
-        }
-
-        const V = pos.length / 3;
-        const E = edgeMap.size;
-        const F = idx.length / 3;
-        const euler = V - E + F;
-        return {
-          isManifold: badEdges === 0 && euler === 0 && vol6 > 0,
-          volumeMm3: Math.abs(vol6 / 6),
-          euler,
-          badEdges
-        };
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.BufferAttribute(verts, 3));
+        geom.computeBoundingBox();
+        const center = new THREE.Vector3();
+        geom.boundingBox.getCenter(center);
+        geom.translate(-center.x, -center.y, -center.z);
+        geom.computeVertexNormals();
+        return geom;
       }
 
       /* ------------------------------------------------------------------- */
@@ -1789,7 +1792,6 @@
         const cupBool = p.cup_mode === "chevron" ? "true" : "false";
         return `// ============================================================================
 // 1/10 RC Paddle Tire & High-Torque Skeleton Rim - Modular OpenSCAD
-// Generated by 1/10 RC Paddle Tire Procedural CAD Studio
 // Watertight 2-Manifold Tire + 5mm Axle / 12mm Hex Skeleton Rim
 // Zero External Libraries Required | OpenSCAD 2021.01+ / Manifold
 // ============================================================================
@@ -1804,16 +1806,16 @@ tire_width    = ${p.tire_width.toFixed(1)};   // [26:0.1:85] Total axial tire wi
 inner_chamfer = ${p.inner_chamfer.toFixed(1)};    // [0:0.1:2.5] Inner rim lead-in chamfer (mm)
 
 /* [Paddle Array & Crown Profile] */
-paddle_count  = ${Math.round(p.paddle_count)};     // [6:1:22] Number of paddles around circumference
-paddle_height = ${p.paddle_height.toFixed(1)};   // [6:0.2:28] Radial paddle height at center crown (mm)
-crown_drop    = ${p.crown_drop.toFixed(1)};    // [0:0.2:14] Sidewall height drop for toroidal crown (mm)
-crown_exp     = ${p.crown_exp.toFixed(1)};    // [1.2:0.1:4.0] Crown arch exponent (2.0 = parabolic)
+paddle_count  = ${Math.round(p.paddle_count)};     // [6:1:22] Number of paddles
+paddle_height = ${p.paddle_height.toFixed(1)};   // [6:0.2:28] Radial paddle height at crown (mm)
+crown_drop    = ${p.crown_drop.toFixed(1)};    // [0:0.2:14] Sidewall height drop (mm)
+crown_exp     = ${p.crown_exp.toFixed(1)};    // [1.2:0.1:4.0] Crown arch exponent
 
 /* [Non-Planar Scoop & Taper] */
 paddle_angle   = ${Math.round(p.paddle_angle)};    // [0:1:46] Forward radial rake angle (deg)
-scoop_curve    = ${p.scoop_curve.toFixed(2)};  // [0:0.02:0.8] Claw hook curvature intensity
-is_chevron     = ${cupBool}; // false = Parabolic U-Cup, true = V-Chevron Ridge
-axial_cup_deg  = ${p.axial_cup_deg.toFixed(1)};   // [-24:0.5:24] Axial scoop (+Cup) or plow (-Plow) deg
+scoop_curve    = ${p.scoop_curve.toFixed(2)};  // [0:0.02:0.8] Claw hook curvature
+is_chevron     = ${cupBool}; // false = Parabolic U-Cup, true = V-Chevron
+axial_cup_deg  = ${p.axial_cup_deg.toFixed(1)};   // [-24:0.5:24] Axial scoop (+Cup) or plow (-Plow)
 base_thick     = ${p.base_thick.toFixed(1)};    // [4:0.2:14] Root blade thickness (mm)
 tip_thick      = ${p.tip_thick.toFixed(1)};    // [1.2:0.1:5] Tip blade thickness (mm)
 root_fillet    = ${p.root_fillet.toFixed(1)};    // [0:0.2:6] Root stress-relief flare (mm)
@@ -1845,18 +1847,12 @@ res_radial = ${Math.round(p.res_radial)};      // [6:1:18] Blade radial curve se
 PI_VAL = 3.141592653589793;
 DEG2RAD = PI_VAL / 180;
 
-// --- Tire Parametric Surface Functions --------------------------------------
 function crown_h(u) = max(1.2, paddle_height - crown_drop * pow(abs(u), crown_exp));
 function axial_sweep(u) = (axial_cup_deg * DEG2RAD) * (is_chevron ? abs(u) : u * u);
-function hook_ang(H, s, R_base) =
-    (H / R_base) * (tan(paddle_angle * 0.72) * s + scoop_curve * 1.45 * pow(s, 2.15));
+function hook_ang(H, s, R_base) = (H / R_base) * (tan(paddle_angle * 0.72) * s + scoop_curve * 1.45 * pow(s, 2.15));
+function half_w_trail(s, bt, tt, rf) = 0.5 * (tt + (bt - tt) * pow(1 - s, 1.35)) + (rf * 1.15) * pow(1 - s, 4.8);
+function half_w_lead(s, bt, tt, rf)  = 0.5 * (tt + (bt - tt) * pow(1 - s, 1.35)) + (rf * 0.85) * pow(1 - s, 4.8);
 
-function half_w_trail(s, bt, tt, rf) =
-    0.5 * (tt + (bt - tt) * pow(1 - s, 1.35)) + (rf * 1.15) * pow(1 - s, 4.8);
-function half_w_lead(s, bt, tt, rf) =
-    0.5 * (tt + (bt - tt) * pow(1 - s, 1.35)) + (rf * 0.85) * pow(1 - s, 4.8);
-
-// --- Module 1: Watertight 2-Manifold Paddle Tire Sleeve ---------------------
 module rc_paddle_tire_sleeve() {
     R_in   = rim_bore_id * 0.5;
     R_base = R_in + sleeve_wall;
@@ -1884,14 +1880,7 @@ module rc_paddle_tire_sleeve() {
     P_TOT = N * P_SEC;
     B_SEC = 5;
     B_TOT = N * B_SEC;
-
-    bore_ang_base = [
-        -0.5 * dPhi,
-        0.5 * (-0.5 * dPhi - tr_ang),
-        -tr_ang,
-        ld_ang,
-        0.5 * (ld_ang + 0.5 * dPhi)
-    ];
+    bore_ang_base = [-0.5 * dPhi, 0.5 * (-0.5 * dPhi - tr_ang), -tr_ang, ld_ang, 0.5 * (ld_ang + 0.5 * dPhi)];
 
     outer_pts = [
         for (i = [0 : M - 1])
@@ -1899,30 +1888,21 @@ module rc_paddle_tire_sleeve() {
             for (k = [0 : N - 1])
                 let(phi0 = k * dPhi + cup)
                 each concat(
-                    [
-                        [R_base * cos((phi0 + bore_ang_base[0]) / DEG2RAD), R_base * sin((phi0 + bore_ang_base[0]) / DEG2RAD), zB],
-                        [R_base * cos((phi0 + bore_ang_base[1]) / DEG2RAD), R_base * sin((phi0 + bore_ang_base[1]) / DEG2RAD), zB]
-                    ],
+                    [[R_base * cos((phi0 + bore_ang_base[0]) / DEG2RAD), R_base * sin((phi0 + bore_ang_base[0]) / DEG2RAD), zB],
+                     [R_base * cos((phi0 + bore_ang_base[1]) / DEG2RAD), R_base * sin((phi0 + bore_ang_base[1]) / DEG2RAD), zB]],
                     [ for (j = [0 : res_radial])
                         let(s = j / res_radial, r = R_base + s * H,
                             th = (phi0 + hook_ang(H, s, R_base) - half_w_trail(s, bt, tt, rf) / r) / DEG2RAD,
                             z = W * 0.5 + u * (W * 0.5 - draft * s))
-                        [r * cos(th), r * sin(th), z]
-                    ],
-                    [ let(rA = R_base + H + tt * 0.22,
-                          thA = (phi0 + hook_ang(H, 1.0, R_base)) / DEG2RAD,
-                          zA = W * 0.5 + u * (W * 0.5 - draft))
-                      [rA * cos(thA), rA * sin(thA), zA]
-                    ],
+                        [r * cos(th), r * sin(th), z] ],
+                    [ let(rA = R_base + H + tt * 0.22, thA = (phi0 + hook_ang(H, 1.0, R_base)) / DEG2RAD, zA = W * 0.5 + u * (W * 0.5 - draft))
+                      [rA * cos(thA), rA * sin(thA), zA] ],
                     [ for (j = [res_radial : -1 : 0])
                         let(s = j / res_radial, r = R_base + s * H,
                             th = (phi0 + hook_ang(H, s, R_base) + half_w_lead(s, bt, tt, rf) / r) / DEG2RAD,
                             z = W * 0.5 + u * (W * 0.5 - draft * s))
-                        [r * cos(th), r * sin(th), z]
-                    ],
-                    [
-                        [R_base * cos((phi0 + bore_ang_base[4]) / DEG2RAD), R_base * sin((phi0 + bore_ang_base[4]) / DEG2RAD), zB]
-                    ]
+                        [r * cos(th), r * sin(th), z] ],
+                    [[R_base * cos((phi0 + bore_ang_base[4]) / DEG2RAD), R_base * sin((phi0 + bore_ang_base[4]) / DEG2RAD), zB]]
                 )
     ];
 
@@ -1949,74 +1929,38 @@ module rc_paddle_tire_sleeve() {
     function b_idx(br, q)   = b_start + br * B_TOT + (q % B_TOT);
     function c_idx(ring, k, q) = o_idx(ring, k * P_SEC + carc_map[q]);
 
-    outer_faces = [
-        for (i = [0 : M - 2], p = [0 : P_TOT - 1])
-            let(p2 = (p + 1) % P_TOT,
-                a = o_idx(i, p), b = o_idx(i, p2), c = o_idx(i + 1, p2), d = o_idx(i + 1, p))
-            each [[a, c, b], [a, d, c]]
-    ];
+    outer_faces = [ for (i = [0 : M - 2], p = [0 : P_TOT - 1])
+        let(p2 = (p + 1) % P_TOT, a = o_idx(i, p), b = o_idx(i, p2), c = o_idx(i + 1, p2), d = o_idx(i + 1, p))
+        each [[a, c, b], [a, d, c]] ];
+    bore_faces = [ for (br = [0 : len(bore_specs) - 2], q = [0 : B_TOT - 1])
+        let(q2 = (q + 1) % B_TOT, a = b_idx(br, q), b = b_idx(br, q2), c = b_idx(br + 1, q2), d = b_idx(br + 1, q))
+        each [[a, b, c], [a, c, d]] ];
+    bot_annulus = [ for (k = [0 : N - 1], q = [0 : B_SEC - 1])
+        let(qC = k * B_SEC + q, qN = (qC + 1) % B_TOT, in0 = b_idx(0, qC), in1 = b_idx(0, qN),
+            out0 = c_idx(0, k, q), out1 = c_idx(0, floor(qN / B_SEC), qN % B_SEC))
+        each [[in0, out1, in1], [in0, out0, out1]] ];
+    bot_paddles = [ for (k = [0 : N - 1]) let(sb = k * P_SEC) each concat(
+        [ for (j = [0 : res_radial - 1])
+            let(t0 = o_idx(0, sb + 2 + j), t1 = o_idx(0, sb + 3 + j),
+                l0 = o_idx(0, sb + 4 + 2 * res_radial - j), l1 = o_idx(0, sb + 3 + 2 * res_radial - j))
+            each [[t0, l1, l0], [t0, t1, l1]] ],
+        [[o_idx(0, sb + 2 + res_radial), o_idx(0, sb + 3 + res_radial), o_idx(0, sb + 4 + res_radial)]] ) ];
 
-    bore_faces = [
-        for (br = [0 : len(bore_specs) - 2], q = [0 : B_TOT - 1])
-            let(q2 = (q + 1) % B_TOT,
-                a = b_idx(br, q), b = b_idx(br, q2), c = b_idx(br + 1, q2), d = b_idx(br + 1, q))
-            each [[a, b, c], [a, c, d]]
-    ];
+    rT = M - 1; bT = len(bore_specs) - 1;
+    top_annulus = [ for (k = [0 : N - 1], q = [0 : B_SEC - 1])
+        let(qC = k * B_SEC + q, qN = (qC + 1) % B_TOT, in0 = b_idx(bT, qC), in1 = b_idx(bT, qN),
+            out0 = c_idx(rT, k, q), out1 = c_idx(rT, floor(qN / B_SEC), qN % B_SEC))
+        each [[in0, in1, out1], [in0, out1, out0]] ];
+    top_paddles = [ for (k = [0 : N - 1]) let(sb = k * P_SEC) each concat(
+        [ for (j = [0 : res_radial - 1])
+            let(t0 = o_idx(rT, sb + 2 + j), t1 = o_idx(rT, sb + 3 + j),
+                l0 = o_idx(rT, sb + 4 + 2 * res_radial - j), l1 = o_idx(rT, sb + 3 + 2 * res_radial - j))
+            each [[t0, l0, l1], [t0, l1, t1]] ],
+        [[o_idx(rT, sb + 2 + res_radial), o_idx(rT, sb + 4 + res_radial), o_idx(rT, sb + 3 + res_radial)]] ) ];
 
-    bot_annulus = [
-        for (k = [0 : N - 1], q = [0 : B_SEC - 1])
-            let(qC = k * B_SEC + q, qN = (qC + 1) % B_TOT,
-                in0 = b_idx(0, qC), in1 = b_idx(0, qN),
-                out0 = c_idx(0, k, q), out1 = c_idx(0, floor(qN / B_SEC), qN % B_SEC))
-            each [[in0, out1, in1], [in0, out0, out1]]
-    ];
-
-    bot_paddles = [
-        for (k = [0 : N - 1])
-            let(sb = k * P_SEC)
-            each concat(
-                [ for (j = [0 : res_radial - 1])
-                    let(t0 = o_idx(0, sb + 2 + j), t1 = o_idx(0, sb + 3 + j),
-                        l0 = o_idx(0, sb + 4 + 2 * res_radial - j),
-                        l1 = o_idx(0, sb + 3 + 2 * res_radial - j))
-                    each [[t0, l1, l0], [t0, t1, l1]]
-                ],
-                [[o_idx(0, sb + 2 + res_radial), o_idx(0, sb + 3 + res_radial), o_idx(0, sb + 4 + res_radial)]]
-            )
-    ];
-
-    rT = M - 1;
-    bT = len(bore_specs) - 1;
-    top_annulus = [
-        for (k = [0 : N - 1], q = [0 : B_SEC - 1])
-            let(qC = k * B_SEC + q, qN = (qC + 1) % B_TOT,
-                in0 = b_idx(bT, qC), in1 = b_idx(bT, qN),
-                out0 = c_idx(rT, k, q), out1 = c_idx(rT, floor(qN / B_SEC), qN % B_SEC))
-            each [[in0, in1, out1], [in0, out1, out0]]
-    ];
-
-    top_paddles = [
-        for (k = [0 : N - 1])
-            let(sb = k * P_SEC)
-            each concat(
-                [ for (j = [0 : res_radial - 1])
-                    let(t0 = o_idx(rT, sb + 2 + j), t1 = o_idx(rT, sb + 3 + j),
-                        l0 = o_idx(rT, sb + 4 + 2 * res_radial - j),
-                        l1 = o_idx(rT, sb + 3 + 2 * res_radial - j))
-                    each [[t0, l0, l1], [t0, l1, t1]]
-                ],
-                [[o_idx(rT, sb + 2 + res_radial), o_idx(rT, sb + 4 + res_radial), o_idx(rT, sb + 3 + res_radial)]]
-            )
-    ];
-
-    polyhedron(
-        points = all_pts,
-        faces  = concat(outer_faces, bore_faces, bot_annulus, bot_paddles, top_annulus, top_paddles),
-        convexity = 10
-    );
+    polyhedron(points = all_pts, faces = concat(outer_faces, bore_faces, bot_annulus, bot_paddles, top_annulus, top_paddles), convexity = 10);
 }
 
-// --- Module 2: High-Torque Lightweight Skeleton Rim -------------------------
 module rc_skeleton_rim() {
     W = tire_width;
     R_od = (rim_bore_id + rim_fit_offset) * 0.5;
@@ -2039,7 +1983,6 @@ module rc_skeleton_rim() {
     r_s1 = R_in + 1.0;
     s_d  = min(rim_spoke_depth, W - 2.0, H_hub + 2.0);
 
-    // Helper strut between two 3D points using hull of chamfered end pads
     module strut_beam(p0, p1, w, d) {
         hull() {
             translate(p0) scale([1, 1, d / w]) sphere(d = w, $fn = 12);
@@ -2049,7 +1992,6 @@ module rc_skeleton_rim() {
 
     difference() {
         union() {
-            // 1. Revolved Outer Barrel with 45-deg Bead Lips & Weight Relief
             rotate_extrude($fn = 72) {
                 outer_prof = lipH > 0.05
                     ? [[R_od + lipH, 0], [R_od + lipH, lipW], [R_od, lipW + lipR],
@@ -2065,38 +2007,25 @@ module rc_skeleton_rim() {
                     : [[R_in, W], [R_in, 0]];
                 polygon(concat(outer_prof, inner_prof));
             }
+            translate([0, 0, z0]) cylinder(r = R_hub, h = H_hub, $fn = 48);
 
-            // 2. Central Drive Hub Boss
-            translate([0, 0, z0])
-                cylinder(r = R_hub, h = H_hub, $fn = 48);
-
-            // 3. Sparse Skeleton Torque Spokes
             dA = 360 / rim_spoke_count;
             for (k = [0 : rim_spoke_count - 1]) {
                 rotate([0, 0, k * dA]) {
                     if (rim_spoke_mode == "tangent") {
                         spread = min(12.5, dA * 0.28);
                         for (dir = [-1, 1]) {
-                            a0 = dir * spread;
-                            a1 = dir * (spread + rim_spoke_sweep);
-                            strut_beam(
-                                [r_s0 * cos(a0), r_s0 * sin(a0), z_hc],
-                                [r_s1 * cos(a1), r_s1 * sin(a1), z_sb],
-                                rim_spoke_width, s_d
-                            );
+                            a0 = dir * spread; a1 = dir * (spread + rim_spoke_sweep);
+                            strut_beam([r_s0 * cos(a0), r_s0 * sin(a0), z_hc], [r_s1 * cos(a1), r_s1 * sin(a1), z_sb], rim_spoke_width, s_d);
                         }
                     } else if (rim_spoke_mode == "turbine") {
                         for (j = [0 : 5]) {
                             sA = j / 6; sB = (j + 1) / 6;
-                            rA = r_s0 + (r_s1 - r_s0) * sA;
-                            rB = r_s0 + (r_s1 - r_s0) * sB;
+                            rA = r_s0 + (r_s1 - r_s0) * sA; rB = r_s0 + (r_s1 - r_s0) * sB;
                             aA = rim_spoke_sweep * (0.35 * sA + 0.65 * sA * sA);
                             aB = rim_spoke_sweep * (0.35 * sB + 0.65 * sB * sB);
-                            zA = z_hc + (z_sb - z_hc) * sA;
-                            zB = z_hc + (z_sb - z_hc) * sB;
-                            strut_beam([rA * cos(aA), rA * sin(aA), zA],
-                                       [rB * cos(aB), rB * sin(aB), zB],
-                                       rim_spoke_width, s_d);
+                            zA = z_hc + (z_sb - z_hc) * sA; zB = z_hc + (z_sb - z_hc) * sB;
+                            strut_beam([rA * cos(aA), rA * sin(aA), zA], [rB * cos(aB), rB * sin(aB), zB], rim_spoke_width, s_d);
                         }
                     } else {
                         strut_beam([r_s0, 0, z_hc], [r_s1, 0, z_sb], rim_spoke_width, s_d);
@@ -2104,22 +2033,12 @@ module rc_skeleton_rim() {
                 }
             }
         }
-
-        // 4. Subtract Central 5mm Axle Bore Through-Hole
-        translate([0, 0, -1])
-            cylinder(d = hub_axle_dia, h = W + 2, $fn = 40);
-
-        // 5. Subtract Tunable 12mm Drive Hex Counterbore Pocket (Rear Face)
-        translate([0, 0, z0 - 0.1])
-            cylinder(r = R_hex_corner, h = hub_hex_depth + 0.1, $fn = 6);
-
-        // 6. 45-deg Hex Lead-in Chamfer
-        translate([0, 0, z0 - 0.05])
-            cylinder(r1 = R_hex_corner + 0.45, r2 = R_hex_corner, h = 0.5, $fn = 6);
+        translate([0, 0, -1]) cylinder(d = hub_axle_dia, h = W + 2, $fn = 40);
+        translate([0, 0, z0 - 0.1]) cylinder(r = R_hex_corner, h = hub_hex_depth + 0.1, $fn = 6);
+        translate([0, 0, z0 - 0.05]) cylinder(r1 = R_hex_corner + 0.45, r2 = R_hex_corner, h = 0.5, $fn = 6);
     }
 }
 
-// --- Render Selection -------------------------------------------------------
 if (render_part == "tire") {
     color("#ea5e24") rc_paddle_tire_sleeve();
 } else if (render_part == "rim") {
@@ -2175,14 +2094,10 @@ if (render_part == "tire") {
         const isChev = p.cup_mode === "chevron" ? "True" : "False";
         return `# ============================================================================
 # Fusion 360 Python API Script: 1/10 RC Paddle Tire + Skeleton Rim Generator
-# Generated by 1/10 RC Paddle Tire Procedural CAD Studio
-#
 # HOW TO RUN IN FUSION 360:
-#   1. Open Fusion 360 -> Utilities tab -> Scripts and Add-Ins (Shift+S)
-#   2. Click "+" (Create) -> Python -> name it "RCPaddleWheelStudio" -> Create
-#   3. Replace the generated .py file contents with this script -> Save -> Run
+#   1. Utilities tab -> Scripts and Add-Ins (Shift+S) -> "+" Create Python
+#   2. Paste this script -> Save -> Run
 # ============================================================================
-
 import adsk.core, adsk.fusion, traceback, math
 
 def run(context):
@@ -2196,14 +2111,12 @@ def run(context):
             return
 
         root = design.rootComponent
-        # Fusion 360 API internal length unit is CENTIMETERS (1 cm = 10 mm)
-        MM = 0.1
+        MM = 0.1  # Fusion 360 API internal length unit is centimeters
 
-        # --- Tire Parameters (Synced from Studio) ---------------------------
+        # Tire Parameters
         rim_bore_id   = ${p.rim_bore_id.toFixed(2)} * MM
         sleeve_wall   = ${p.sleeve_wall.toFixed(2)} * MM
         tire_width    = ${p.tire_width.toFixed(2)} * MM
-        inner_chamfer = ${p.inner_chamfer.toFixed(2)} * MM
         paddle_count  = ${Math.round(p.paddle_count)}
         paddle_height = ${p.paddle_height.toFixed(2)} * MM
         crown_drop    = ${p.crown_drop.toFixed(2)} * MM
@@ -2214,9 +2127,8 @@ def run(context):
         axial_cup_rad = math.radians(${p.axial_cup_deg.toFixed(1)})
         base_thick    = ${p.base_thick.toFixed(2)} * MM
         tip_thick     = ${p.tip_thick.toFixed(2)} * MM
-        root_fillet   = ${p.root_fillet.toFixed(2)} * MM
 
-        # --- Skeleton Rim & Hub Parameters (Synced from Studio) -------------
+        # Skeleton Rim & Hub Parameters
         rim_fit_offset  = ${p.rim_fit_offset.toFixed(2)} * MM
         rim_barrel_wall = ${p.rim_barrel_wall.toFixed(2)} * MM
         rim_bead_lip    = ${p.rim_bead_lip.toFixed(2)} * MM
@@ -2232,104 +2144,62 @@ def run(context):
         rim_spoke_width = ${p.rim_spoke_width.toFixed(2)} * MM
         rim_spoke_depth = ${p.rim_spoke_depth.toFixed(2)} * MM
 
-        # ====================================================================
-        # COMPONENT 1: NON-PLANAR TPU PADDLE TIRE SLEEVE
-        # ====================================================================
-        tire_occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-        tire_comp = tire_occ.component
-        tire_comp.name = 'RC_Paddle_Tire_Sleeve'
+        origin = adsk.core.Point3D.create(0, 0, 0)
 
-        r_in   = rim_bore_id * 0.5
-        r_base = r_in + sleeve_wall
-        embed  = 0.5 * MM
+        # COMPONENT 1: TPU PADDLE TIRE SLEEVE
+        tire_comp = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()).component
+        tire_comp.name = 'RC_Paddle_Tire_Sleeve'
+        r_in, r_base, embed = rim_bore_id * 0.5, rim_bore_id * 0.5 + sleeve_wall, 0.5 * MM
 
         sk_base = tire_comp.sketches.add(tire_comp.xYConstructionPlane)
-        sk_base.name = 'Carcass_Sleeve_Sketch'
-        origin = adsk.core.Point3D.create(0, 0, 0)
         sk_base.sketchCurves.sketchCircles.addByCenterRadius(origin, r_in)
         sk_base.sketchCurves.sketchCircles.addByCenterRadius(origin, r_base)
-
-        ring_prof = None
-        for prof in sk_base.profiles:
-            if prof.profileLoops.count == 2:
-                ring_prof = prof
-                break
+        ring_prof = next(pr for pr in sk_base.profiles if pr.profileLoops.count == 2)
 
         extrudes = tire_comp.features.extrudeFeatures
         ext_in = extrudes.createInput(ring_prof, adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
         ext_in.setSymmetricExtent(adsk.core.ValueInput.createByReal(tire_width * 0.5), False)
-        sleeve_feat = extrudes.add(ext_in)
-        sleeve_body = sleeve_feat.bodies.item(0)
-        sleeve_body.name = 'TPU_Paddle_Sleeve'
+        extrudes.add(ext_in)
 
-        u_vals = [-1.0, -0.5, 0.0, 0.5, 1.0]
         planes = tire_comp.constructionPlanes
         loft_profiles = []
-
-        def make_claw_profile(u):
-            z_off = u * (tire_width * 0.5)
+        for u in [-1.0, -0.5, 0.0, 0.5, 1.0]:
             p_in = planes.createInput()
-            p_in.setByOffset(tire_comp.xYConstructionPlane, adsk.core.ValueInput.createByReal(z_off))
-            c_plane = planes.add(p_in)
-
-            sk = tire_comp.sketches.add(c_plane)
-            sk.name = f'Paddle_Section_u_{u:+.2f}'
+            p_in.setByOffset(tire_comp.xYConstructionPlane, adsk.core.ValueInput.createByReal(u * tire_width * 0.5))
+            sk = tire_comp.sketches.add(planes.add(p_in))
             H = max(0.12, paddle_height - crown_drop * (abs(u) ** crown_exp))
             cup = axial_cup_rad * (abs(u) if is_chevron else u * u)
-
-            trail_pts = adsk.core.ObjectCollection.create()
-            lead_pts  = adsk.core.ObjectCollection.create()
-            steps = 8
-
-            for j in range(steps + 1):
-                s = j / float(steps)
+            trail_pts, lead_pts = adsk.core.ObjectCollection.create(), adsk.core.ObjectCollection.create()
+            for j in range(9):
+                s = j / 8.0
                 r = (r_base - embed * (1.0 - s)) + s * H
                 hook = (H / r_base) * (math.tan(paddle_angle * 0.72) * s + scoop_curve * 1.45 * (s ** 2.15))
                 ht = 0.5 * (tip_thick + (base_thick - tip_thick) * ((1.0 - s) ** 1.35))
-                th_t = cup + hook - ht / r
-                th_l = cup + hook + ht / r
-                trail_pts.add(adsk.core.Point3D.create(r * math.cos(th_t), r * math.sin(th_t), 0))
-                lead_pts.add(adsk.core.Point3D.create(r * math.cos(th_l), r * math.sin(th_l), 0))
-
+                trail_pts.add(adsk.core.Point3D.create(r * math.cos(cup + hook - ht / r), r * math.sin(cup + hook - ht / r), 0))
+                lead_pts.add(adsk.core.Point3D.create(r * math.cos(cup + hook + ht / r), r * math.sin(cup + hook + ht / r), 0))
             sk.sketchCurves.sketchFittedSplines.add(trail_pts)
             sk.sketchCurves.sketchFittedSplines.add(lead_pts)
-            lines = sk.sketchCurves.sketchLines
-            lines.addByTwoPoints(trail_pts.item(0), lead_pts.item(0))
-            lines.addByTwoPoints(trail_pts.item(steps), lead_pts.item(steps))
-            return sk.profiles.item(0)
-
-        for u in u_vals:
-            loft_profiles.append(make_claw_profile(u))
+            sk.sketchCurves.sketchLines.addByTwoPoints(trail_pts.item(0), lead_pts.item(0))
+            sk.sketchCurves.sketchLines.addByTwoPoints(trail_pts.item(8), lead_pts.item(8))
+            loft_profiles.append(sk.profiles.item(0))
 
         lofts = tire_comp.features.loftFeatures
-        pattern_feats = adsk.core.ObjectCollection.create()
-        if is_chevron:
-            for half in [(0, 1, 2), (2, 3, 4)]:
-                li = lofts.createInput(adsk.fusion.FeatureOperations.JoinFeatureOperation)
-                for idx in half:
-                    li.loftSections.add(loft_profiles[idx])
-                li.isSolid = True
-                pattern_feats.add(lofts.add(li))
-        else:
+        pat_feats = adsk.core.ObjectCollection.create()
+        groups = [(0, 1, 2), (2, 3, 4)] if is_chevron else [(0, 1, 2, 3, 4)]
+        for grp in groups:
             li = lofts.createInput(adsk.fusion.FeatureOperations.JoinFeatureOperation)
-            for prof in loft_profiles:
-                li.loftSections.add(prof)
+            for idx in grp: li.loftSections.add(loft_profiles[idx])
             li.isSolid = True
-            pattern_feats.add(lofts.add(li))
+            pat_feats.add(lofts.add(li))
 
-        circ_pats = tire_comp.features.circularPatternFeatures
-        pat_in = circ_pats.createInput(pattern_feats, tire_comp.zConstructionAxis)
+        pat_in = tire_comp.features.circularPatternFeatures.createInput(pat_feats, tire_comp.zConstructionAxis)
         pat_in.quantity = adsk.core.ValueInput.createByReal(paddle_count)
         pat_in.totalAngle = adsk.core.ValueInput.createByString('360 deg')
-        circ_pats.add(pat_in)
+        tire_comp.features.circularPatternFeatures.add(pat_in)
 
-        # ====================================================================
         # COMPONENT 2: HIGH-TORQUE SKELETON RIM (5mm AXLE & 12mm DRIVE HEX)
-        # ====================================================================
-        rim_occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-        rim_comp = rim_occ.component
+        rim_comp = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()).component
         rim_comp.name = 'RC_Skeleton_Torque_Rim'
-
         r_rim_od = (rim_bore_id + rim_fit_offset) * 0.5
         r_rim_in = r_rim_od - rim_barrel_wall
         r_hex_corner = (hub_hex_flat * 0.5) / math.cos(math.pi / 6.0)
@@ -2338,159 +2208,185 @@ def run(context):
         z_hc = max(-tire_width * 0.5 + h_hub * 0.5, min(tire_width * 0.5 - h_hub * 0.5, rim_offset))
         z_h0 = z_hc - h_hub * 0.5
 
-        # 2.1 Revolve Outer Barrel with 45-deg Bead Lips on XZ Plane
         sk_bar = rim_comp.sketches.add(rim_comp.xZConstructionPlane)
-        sk_bar.name = 'Rim_Barrel_Profile'
         bl = sk_bar.sketchCurves.sketchLines
-        hw = tire_width * 0.5
-        lw = min(1.6 * MM, tire_width * 0.1)
-        lr = min(rim_bead_lip, tire_width * 0.14)
-        b_pts = [
-            (r_rim_in, -hw), (r_rim_od + rim_bead_lip, -hw), (r_rim_od + rim_bead_lip, -hw + lw),
-            (r_rim_od, -hw + lw + lr), (r_rim_od, hw - lw - lr),
-            (r_rim_od + rim_bead_lip, hw - lw), (r_rim_od + rim_bead_lip, hw), (r_rim_in, hw)
-        ]
-        for idx in range(len(b_pts)):
-            pA = b_pts[idx]
-            pB = b_pts[(idx + 1) % len(b_pts)]
+        hw, lw, lr = tire_width * 0.5, min(1.6 * MM, tire_width * 0.1), min(rim_bead_lip, tire_width * 0.14)
+        b_pts = [(r_rim_in, -hw), (r_rim_od + rim_bead_lip, -hw), (r_rim_od + rim_bead_lip, -hw + lw),
+                 (r_rim_od, -hw + lw + lr), (r_rim_od, hw - lw - lr),
+                 (r_rim_od + rim_bead_lip, hw - lw), (r_rim_od + rim_bead_lip, hw), (r_rim_in, hw)]
+        for i in range(len(b_pts)):
+            pA, pB = b_pts[i], b_pts[(i + 1) % len(b_pts)]
             bl.addByTwoPoints(adsk.core.Point3D.create(pA[0], -pA[1], 0), adsk.core.Point3D.create(pB[0], -pB[1], 0))
-
-        revs = rim_comp.features.revolveFeatures
-        rev_in = revs.createInput(sk_bar.profiles.item(0), rim_comp.zConstructionAxis, adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+        rev_in = rim_comp.features.revolveFeatures.createInput(sk_bar.profiles.item(0), rim_comp.zConstructionAxis, adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
         rev_in.setAngleExtent(False, adsk.core.ValueInput.createByString('360 deg'))
-        revs.add(rev_in)
+        rim_comp.features.revolveFeatures.add(rev_in)
 
-        # 2.2 Central Hub Boss + 5mm Axle Bore + 12mm Drive Hex Pocket
         r_planes = rim_comp.constructionPlanes
         hp_in = r_planes.createInput()
         hp_in.setByOffset(rim_comp.xYConstructionPlane, adsk.core.ValueInput.createByReal(z_h0))
         hub_plane = r_planes.add(hp_in)
 
         sk_hub = rim_comp.sketches.add(hub_plane)
-        sk_hub.name = 'Hub_Boss_And_Axle'
         sk_hub.sketchCurves.sketchCircles.addByCenterRadius(origin, r_hub)
         sk_hub.sketchCurves.sketchCircles.addByCenterRadius(origin, hub_axle_dia * 0.5)
-        hub_ring = None
-        for prof in sk_hub.profiles:
-            if prof.profileLoops.count == 2:
-                hub_ring = prof
-                break
-
+        hub_ring = next(pr for pr in sk_hub.profiles if pr.profileLoops.count == 2)
         r_ext = rim_comp.features.extrudeFeatures
         he_in = r_ext.createInput(hub_ring, adsk.fusion.FeatureOperations.JoinFeatureOperation)
         he_in.setDistanceExtent(False, adsk.core.ValueInput.createByReal(h_hub))
         r_ext.add(he_in)
 
-        # Cut 12mm Drive Hex Counterbore Pocket from Rear Hub Face
         sk_hex = rim_comp.sketches.add(hub_plane)
-        sk_hex.name = 'Drive_Hex_Socket'
         hl = sk_hex.sketchCurves.sketchLines
-        hex_verts = [adsk.core.Point3D.create(r_hex_corner * math.cos(i * math.pi / 3.0),
-                                              r_hex_corner * math.sin(i * math.pi / 3.0), 0) for i in range(6)]
-        for i in range(6):
-            hl.addByTwoPoints(hex_verts[i], hex_verts[(i + 1) % 6])
+        hv = [adsk.core.Point3D.create(r_hex_corner * math.cos(i * math.pi / 3.0), r_hex_corner * math.sin(i * math.pi / 3.0), 0) for i in range(6)]
+        for i in range(6): hl.addByTwoPoints(hv[i], hv[(i + 1) % 6])
         hx_in = r_ext.createInput(sk_hex.profiles.item(0), adsk.fusion.FeatureOperations.CutFeatureOperation)
         hx_in.setDistanceExtent(False, adsk.core.ValueInput.createByReal(hub_hex_depth))
         r_ext.add(hx_in)
 
-        # 2.3 Tangential / Swept / Radial Skeleton Spokes + Circular Pattern
         sp_in = r_planes.createInput()
         sp_in.setByOffset(rim_comp.xYConstructionPlane, adsk.core.ValueInput.createByReal(z_hc))
-        sp_plane = r_planes.add(sp_in)
-        sk_sp = rim_comp.sketches.add(sp_plane)
-        sk_sp.name = 'Skeleton_Spoke_Sketch'
+        sk_sp = rim_comp.sketches.add(r_planes.add(sp_in))
         sl = sk_sp.sketchCurves.sketchLines
-        r_s0 = max(r_hex_corner + 1.2 * MM, r_hub - 1.2 * MM)
-        r_s1 = r_rim_in + 1.0 * MM
+        r_s0, r_s1 = max(r_hex_corner + 1.2 * MM, r_hub - 1.2 * MM), r_rim_in + 1.0 * MM
         dirs = [-1, 1] if rim_spoke_mode == 'tangent' else [1]
         spread = min(math.radians(12.5), (2 * math.pi / rim_spoke_count) * 0.28) if rim_spoke_mode == 'tangent' else 0.0
-
         for d in dirs:
-            a0 = d * spread
-            a1 = d * (spread + (rim_spoke_sweep if rim_spoke_mode != 'radial' else 0.0))
-            x0, y0 = r_s0 * math.cos(a0), r_s0 * math.sin(a0)
-            x1, y1 = r_s1 * math.cos(a1), r_s1 * math.sin(a1)
+            a0, a1 = d * spread, d * (spread + (rim_spoke_sweep if rim_spoke_mode != 'radial' else 0.0))
+            x0, y0, x1, y1 = r_s0 * math.cos(a0), r_s0 * math.sin(a0), r_s1 * math.cos(a1), r_s1 * math.sin(a1)
             dx, dy = x1 - x0, y1 - y0
             ln = math.hypot(dx, dy) or 1.0
             nx, ny = -dy / ln * (rim_spoke_width * 0.5), dx / ln * (rim_spoke_width * 0.5)
-            q = [
-                adsk.core.Point3D.create(x0 + nx, y0 + ny, 0),
-                adsk.core.Point3D.create(x1 + nx, y1 + ny, 0),
-                adsk.core.Point3D.create(x1 - nx, y1 - ny, 0),
-                adsk.core.Point3D.create(x0 - nx, y0 - ny, 0)
-            ]
-            for i in range(4):
-                sl.addByTwoPoints(q[i], q[(i + 1) % 4])
+            q = [adsk.core.Point3D.create(x0 + nx, y0 + ny, 0), adsk.core.Point3D.create(x1 + nx, y1 + ny, 0),
+                 adsk.core.Point3D.create(x1 - nx, y1 - ny, 0), adsk.core.Point3D.create(x0 - nx, y0 - ny, 0)]
+            for i in range(4): sl.addByTwoPoints(q[i], q[(i + 1) % 4])
 
         sp_profs = adsk.core.ObjectCollection.create()
-        for prof in sk_sp.profiles:
-            sp_profs.add(prof)
+        for pr in sk_sp.profiles: sp_profs.add(pr)
         spe_in = r_ext.createInput(sp_profs, adsk.fusion.FeatureOperations.JoinFeatureOperation)
         spe_in.setSymmetricExtent(adsk.core.ValueInput.createByReal(rim_spoke_depth * 0.5), False)
-        sp_feat = r_ext.add(spe_in)
-
         sp_col = adsk.core.ObjectCollection.create()
-        sp_col.add(sp_feat)
+        sp_col.add(r_ext.add(spe_in))
         rp_in = rim_comp.features.circularPatternFeatures.createInput(sp_col, rim_comp.zConstructionAxis)
         rp_in.quantity = adsk.core.ValueInput.createByReal(rim_spoke_count)
         rp_in.totalAngle = adsk.core.ValueInput.createByString('360 deg')
         rim_comp.features.circularPatternFeatures.add(rp_in)
 
-        ui.messageBox(
-            f'Created Paddle Tire ({paddle_count}P) + Skeleton Rim ({rim_spoke_mode})!\\n'
-            f'Rim OD: {(r_rim_od * 20):.1f} mm | Axle: {(hub_axle_dia * 10):.1f} mm | Hex: {(hub_hex_flat * 10):.2f} mm'
-        )
-
+        ui.messageBox(f'Created Paddle Tire ({paddle_count}P) + Skeleton Rim ({rim_spoke_mode})!')
     except Exception:
-        if ui:
-            ui.messageBox('Script failed:\\n{}'.format(traceback.format_exc()))
+        if ui: ui.messageBox('Script failed:\\n{}'.format(traceback.format_exc()))
 `;
       }
 
       /* ------------------------------------------------------------------- */
-      /* 7. THREE.JS 3D VIEWPORT, PROCEDURAL RIM & SMOOTH ORBIT CONTROLS     */
+      /* 7. THREE.JS 3D VIEWPORT & SMOOTH MOUSE/TOUCH ORBIT CONTROLS         */
       /* ------------------------------------------------------------------- */
       let scene, camera, renderer, rootGroup, tireMesh, rimMesh, refStlMesh;
       let tireMaterial, rimMaterial, wireMaterial, rimWireMaterial;
-        const hubShape = new THREE.Shape();
-        hubShape.absarc(0, 0, hubR, 0, Math.PI * 2, false);
-        const axleHole = new THREE.Path();
-        axleHole.absarc(0, 0, axleR, 0, Math.PI * 2, true);
-        hubShape.holes.push(axleHole);
 
-        const hubGeo = new THREE.ExtrudeGeometry(hubShape, {
-          depth: 8.5,
-          bevelEnabled: true,
-          bevelThickness: 0.6,
-          bevelSize: 0.5,
-          bevelSegments: 1,
-          curveSegments: 28
+      const camCtrl = {
+        spherical: new THREE.Spherical(195, Math.PI * 0.42, Math.PI * 0.24),
+        desiredSpherical: new THREE.Spherical(195, Math.PI * 0.42, Math.PI * 0.24),
+        target: new THREE.Vector3(0, 0, 0),
+        desiredTarget: new THREE.Vector3(0, 0, 0),
+        isDragging: false,
+        dragMode: "orbit",
+        prevX: 0,
+        prevY: 0,
+        pinchDist: 0
+      };
+
+      function initViewport() {
+        const container = document.getElementById("viewportContainer");
+        scene = new THREE.Scene();
+
+        const cw = Math.max(container.clientWidth, 300);
+        const ch = Math.max(container.clientHeight, 300);
+        camera = new THREE.PerspectiveCamera(36, cw / ch, 1, 2000);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(cw, ch, false);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        container.appendChild(renderer.domElement);
+
+        // Studio 3-Point Lighting
+        const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.72);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
+        keyLight.position.set(140, 170, 140);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+        rimLight.position.set(-150, 90, -140);
+        scene.add(rimLight);
+
+        const fillLight = new THREE.DirectionalLight(0xfdba74, 0.45);
+        fillLight.position.set(80, -110, -120);
+        scene.add(fillLight);
+
+        // Subtle Reference Floor Grid
+        const floorGrid = new THREE.GridHelper(260, 26, 0x334155, 0x1e293b);
+        floorGrid.position.y = -72;
+        floorGrid.material.transparent = true;
+        floorGrid.material.opacity = 0.4;
+        scene.add(floorGrid);
+
+        rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        // Materials
+        tireMaterial = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(currentTireColor),
+          roughness: 0.46,
+          metalness: 0.06
         });
-        hubGeo.translate(0, 0, -w * 0.18);
-        const hubMesh = new THREE.Mesh(hubGeo, darkHubMat);
-        rimGroup.add(hubMesh);
+        rimMaterial = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(currentRimColor),
+          roughness: 0.34,
+          metalness: 0.14
+        });
+        wireMaterial = new THREE.MeshBasicMaterial({
+          color: 0xfdba74,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.48
+        });
+        rimWireMaterial = new THREE.MeshBasicMaterial({
+          color: 0xf87171,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.58
+        });
 
-        // 10 Deep-Dish Tapered Radial Spokes (matching Prusa photo)
-        const spokeCount = 10;
-        const spokeLen = rIn - hubR * 0.65;
-        const spokeGeo = new THREE.BoxGeometry(spokeLen, 3.6, 5.2);
-        for (let i = 0; i < spokeCount; i++) {
-          const ang = (i * Math.PI * 2) / spokeCount;
-          const spoke = new THREE.Mesh(spokeGeo, redMat);
-          const midR = hubR * 0.75 + spokeLen * 0.48;
-          spoke.position.set(Math.cos(ang) * midR, Math.sin(ang) * midR, -w * 0.04);
-          spoke.rotation.z = ang;
-          // Slight dish tilt into hub
-          const holder = new THREE.Group();
-          holder.rotation.z = ang;
-          spoke.position.set(midR, 0, 0);
-          spoke.rotation.set(0, -0.22, 0);
-          holder.add(spoke);
-          rimGroup.add(holder);
+        bindViewportInputs(renderer.domElement);
+
+        const handleResize = () => {
+          const w = container.clientWidth;
+          const h = container.clientHeight;
+          if (w > 0 && h > 0) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          }
+        };
+        window.addEventListener("resize", handleResize);
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(handleResize).observe(container);
         }
+      }
 
-        rimGroup.visible = showRim;
-        rootGroup.add(rimGroup);
+      function panCamera(dx, dy) {
+        const panSpeed = camCtrl.desiredSpherical.radius * 0.0014;
+        const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+        const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+        camCtrl.desiredTarget.addScaledVector(right, -dx * panSpeed);
+        camCtrl.desiredTarget.addScaledVector(up, dy * panSpeed);
       }
 
       function updateCameraFromSpherical(snap) {
@@ -2516,6 +2412,8 @@ def run(context):
           camCtrl.desiredSpherical.set(r, Math.PI * 0.42, Math.PI * 0.24);
         } else if (preset === "side") {
           camCtrl.desiredSpherical.set(r * 0.96, Math.PI * 0.5, 0.001);
+        } else if (preset === "hex") {
+          camCtrl.desiredSpherical.set(r * 0.88, Math.PI * 0.5, Math.PI - 0.001);
         } else if (preset === "tread") {
           camCtrl.desiredSpherical.set(r * 0.98, Math.PI * 0.5, Math.PI * 0.5);
         }
@@ -2554,9 +2452,7 @@ def run(context):
           }
         });
 
-        window.addEventListener("mouseup", () => {
-          camCtrl.isDragging = false;
-        });
+        window.addEventListener("mouseup", () => { camCtrl.isDragging = false; });
 
         dom.addEventListener("wheel", (e) => {
           e.preventDefault();
@@ -2564,7 +2460,6 @@ def run(context):
           camCtrl.desiredSpherical.radius = Math.max(65, Math.min(520, camCtrl.desiredSpherical.radius * factor));
         }, { passive: false });
 
-        // Touch Events (1-finger orbit, 2-finger pinch zoom & pan)
         dom.addEventListener("touchstart", (e) => {
           if (e.touches.length === 1) {
             camCtrl.isDragging = true;
@@ -2573,50 +2468,45 @@ def run(context):
             camCtrl.prevY = e.touches[0].clientY;
           } else if (e.touches.length === 2) {
             camCtrl.isDragging = true;
-        // Materials
-        tireMaterial = new THREE.MeshStandardMaterial({
-          color: new THREE.Color(currentTireColor),
-          roughness: 0.46,
-          metalness: 0.06
-        });
-
-        rimMaterial = new THREE.MeshStandardMaterial({
-          color: new THREE.Color(currentRimColor),
-          roughness: 0.34,
-          metalness: 0.14
-        });
-
-        wireMaterial = new THREE.MeshBasicMaterial({
-          color: 0xfdba74,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.45
-        });
-
-        rimWireMaterial = new THREE.MeshBasicMaterial({
-          color: 0xf87171,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.55
-        });
-
-        // Orbit / Zoom / Pan Input Listeners
-        bindViewportInputs(renderer.domElement);
-
-        // Responsive Resize Handling
-        const handleResize = () => {
-          const cw = container.clientWidth;
-          const ch = container.clientHeight;
-          if (cw > 0 && ch > 0) {
-            camera.aspect = cw / ch;
-            camera.updateProjectionMatrix();
-            renderer.setSize(cw, ch, false);
+            camCtrl.dragMode = "pinch";
+            camCtrl.pinchDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            camCtrl.prevX = 0.5 * (e.touches[0].clientX + e.touches[1].clientX);
+            camCtrl.prevY = 0.5 * (e.touches[0].clientY + e.touches[1].clientY);
           }
-        };
-        window.addEventListener("resize", handleResize);
-        if (typeof ResizeObserver !== "undefined") {
-          new ResizeObserver(handleResize).observe(container);
-        }
+        }, { passive: true });
+
+        dom.addEventListener("touchmove", (e) => {
+          if (!camCtrl.isDragging) return;
+          e.preventDefault();
+          if (e.touches.length === 1 && camCtrl.dragMode === "orbit") {
+            const dx = e.touches[0].clientX - camCtrl.prevX;
+            const dy = e.touches[0].clientY - camCtrl.prevY;
+            camCtrl.prevX = e.touches[0].clientX;
+            camCtrl.prevY = e.touches[0].clientY;
+            camCtrl.desiredSpherical.theta -= dx * 0.0085;
+            camCtrl.desiredSpherical.phi = Math.max(0.08, Math.min(Math.PI - 0.08, camCtrl.desiredSpherical.phi - dy * 0.0085));
+          } else if (e.touches.length === 2) {
+            const dist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            if (camCtrl.pinchDist > 0) {
+              const scale = camCtrl.pinchDist / dist;
+              camCtrl.desiredSpherical.radius = Math.max(65, Math.min(520, camCtrl.desiredSpherical.radius * scale));
+            }
+            camCtrl.pinchDist = dist;
+            const mx = 0.5 * (e.touches[0].clientX + e.touches[1].clientX);
+            const my = 0.5 * (e.touches[0].clientY + e.touches[1].clientY);
+            panCamera(mx - camCtrl.prevX, my - camCtrl.prevY);
+            camCtrl.prevX = mx;
+            camCtrl.prevY = my;
+          }
+        }, { passive: false });
+
+        dom.addEventListener("touchend", () => { camCtrl.isDragging = false; });
       }
 
       function applyViewModeTransforms() {
@@ -2625,7 +2515,6 @@ def run(context):
         const showR = viewMode === "both" || viewMode === "rim" || viewMode === "exploded";
         tireMesh.visible = showT;
         rimMesh.visible = showR;
-
         if (viewMode === "exploded") {
           const sep = state.tire_width * 0.68;
           tireMesh.position.z = -sep;
@@ -2636,346 +2525,15 @@ def run(context):
         }
       }
 
-      /* ------------------------------------------------------------------- */
-      /* 8. MASTER REBUILD & UI SYNC                                         */
-      /* ------------------------------------------------------------------- */
-      function rebuildAll() {
-        try {
-          latestMeshData = buildPaddleTireMesh(state);
-
-          // Update Three.js Tire Mesh (centered on Z = 0 for orbit convenience)
-          if (tireMesh) {
-            rootGroup.remove(tireMesh);
-            tireMesh.geometry.dispose();
-          }
-          const geom = new THREE.BufferGeometry();
-          geom.setAttribute("position", new THREE.BufferAttribute(latestMeshData.positions, 3));
-          geom.setIndex(new THREE.BufferAttribute(latestMeshData.indices, 1));
-          geom.translate(0, 0, -state.tire_width * 0.5);
-          geom.computeVertexNormals();
-
-          tireMesh = new THREE.Mesh(geom, wireframeMode ? wireMaterial : tireMaterial);
-          tireMesh.castShadow = true;
-          tireMesh.receiveShadow = true;
-          rootGroup.add(tireMesh);
-
-          // Update Red Rim
-          buildRedSpokedRim(state.rim_bore_id, state.tire_width);
-
-          // Update Telemetry HUD
-          const m = latestMeshData.metrics;
-          document.getElementById("hudTipOdMid").textContent = `${m.tipOdMid.toFixed(1)} mm`;
-          document.getElementById("hudTipOdSide").textContent = `${m.tipOdSide.toFixed(1)} mm`;
-          document.getElementById("hudBaseOd").textContent = `${m.baseOd.toFixed(1)} mm`;
-          document.getElementById("hudBoreId").textContent = `${m.boreId.toFixed(1)} mm`;
-          document.getElementById("hudWeight").textContent = `~${Math.round(m.weightGrams)} g`;
-          document.getElementById("hudTris").textContent = latestMeshData.triangleCount.toLocaleString();
-          document.getElementById("hudMobileSummary").textContent = `${m.tipOdMid.toFixed(1)} OD • ${m.boreId.toFixed(1)} ID`;
-
-          const badge = document.getElementById("hudManifoldBadge");
-          if (latestMeshData.isManifold) {
-            badge.textContent = "2-Manifold OK";
-            badge.className = "text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-          } else {
-            badge.textContent = "Check Mesh";
-            badge.className = "text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30";
-          }
-
-          const clampEl = document.getElementById("hudClampNotice");
-          clampEl.classList.toggle("hidden", !latestMeshData.wasClamped);
-
-          // Update OpenSCAD Code Block
-          document.getElementById("scadCodeBlock").textContent = generateOpenSCAD(state);
-
-          // Update Fusion 360 Parameter Table & Python Script
-          const fParams = getFusionParamsList(state);
-          const tbody = document.getElementById("fusionParamTbody");
-          tbody.innerHTML = fParams.map((row) => `
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-4 py-2 text-cyan-300 font-semibold">${row.name}</td>
-              <td class="px-4 py-2 text-slate-400">${row.unit || "—"}</td>
-              <td class="px-4 py-2 text-orange-300">${row.expr}</td>
-              <td class="px-4 py-2 font-sans text-slate-300">${row.role}</td>
-            </tr>
-          `).join("");
-
-          document.getElementById("fusionPyCodeBlock").textContent = generateFusionPythonScript(state);
-        } catch (err) {
-          console.error("Rebuild failed:", err);
-          showToast("Geometry rebuild warning: " + err.message, true);
+      function animate() {
+        requestAnimationFrame(animate);
+        if (autoSpin && rootGroup) {
+          rootGroup.rotation.z -= 0.012;
         }
-      }
-
-      /* ------------------------------------------------------------------- */
-      /* 9. DOM BINDINGS & CONTROLS                                          */
-      /* ------------------------------------------------------------------- */
-      const sliderFormatters = {
-        rim_bore_id: (v) => `${Number(v).toFixed(1)} mm`,
-        sleeve_wall: (v) => `${Number(v).toFixed(1)} mm`,
-        tire_width: (v) => `${Number(v).toFixed(1)} mm`,
-        inner_chamfer: (v) => `${Number(v).toFixed(1)} mm`,
-        paddle_count: (v) => `${Math.round(v)}`,
-        paddle_height: (v) => `${Number(v).toFixed(1)} mm`,
-        crown_drop: (v) => `${Number(v).toFixed(1)} mm`,
-        crown_exp: (v) => `${Number(v).toFixed(1)}`,
-        paddle_angle: (v) => `${Math.round(v)}°`,
-        scoop_curve: (v) => `${Number(v).toFixed(2)}`,
-        axial_cup_deg: (v) => `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(1)}°`,
-        base_thick: (v) => `${Number(v).toFixed(1)}mm`,
-        tip_thick: (v) => `${Number(v).toFixed(1)}mm`,
-        root_fillet: (v) => `${Number(v).toFixed(1)}mm`,
-        sidewall_bevel: (v) => `${Number(v).toFixed(1)}mm`,
-        res_axial: (v) => `${Math.round(v)}`,
-        res_radial: (v) => `${Math.round(v)}`
-      };
-
-      function syncControlsFromState() {
-        Object.keys(sliderFormatters).forEach((key) => {
-          const inp = document.getElementById("p_" + key);
-          const lbl = document.getElementById("v_" + key);
-          if (inp) inp.value = state[key];
-          if (lbl) lbl.textContent = sliderFormatters[key](state[key]);
-        });
-
-        // Cup mode buttons
-        document.querySelectorAll(".cupmode-btn").forEach((btn) => {
-          const active = btn.dataset.cupmode === state.cup_mode;
-      function setCameraPreset(preset) {
-        camCtrl.desiredTarget.set(0, 0, 0);
-        const r = Math.max(155, (latestMeshData ? latestMeshData.metrics.tipOdMid : 118) * 1.65);
-        if (preset === "iso") {
-          camCtrl.desiredSpherical.set(r, Math.PI * 0.42, Math.PI * 0.24);
-        } else if (preset === "side") {
-          camCtrl.desiredSpherical.set(r * 0.96, Math.PI * 0.5, 0.001);
-        } else if (preset === "hex") {
-          camCtrl.desiredSpherical.set(r * 0.88, Math.PI * 0.5, Math.PI - 0.001);
-        } else if (preset === "tread") {
-          camCtrl.desiredSpherical.set(r * 0.98, Math.PI * 0.5, Math.PI * 0.5);
+        updateCameraFromSpherical(false);
+        if (renderer && scene && camera) {
+          renderer.render(scene, camera);
         }
-        document.querySelectorAll(".cam-btn").forEach((btn) => {
-          const active = btn.dataset.cam === preset;
-          btn.className = "cam-btn px-2 py-0.5 rounded-lg text-[11px] font-medium transition border " + (
-            active
-              ? "bg-orange-500/20 text-orange-300 border-orange-500/40"
-              : "text-slate-300 hover:bg-slate-800 border-transparent"
-          );
-        });
-      }
-
-      function bindUIEvents() {
-        // Sliders
-        Object.keys(sliderFormatters).forEach((key) => {
-          const inp = document.getElementById("p_" + key);
-          if (!inp) return;
-          inp.addEventListener("input", () => {
-            state[key] = parseFloat(inp.value);
-            activePreset = null;
-            syncControlsFromState();
-            rebuildAll();
-          });
-        });
-
-        // Cup mode toggle
-        document.querySelectorAll(".cupmode-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.cup_mode = btn.dataset.cupmode;
-            activePreset = null;
-            syncControlsFromState();
-            rebuildAll();
-          });
-        });
-
-        // Presets
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const key = btn.dataset.preset;
-            if (!PRESETS[key]) return;
-            Object.assign(state, PRESETS[key]);
-            activePreset = key;
-            syncControlsFromState();
-            rebuildAll();
-            showToast(`Loaded preset: ${btn.querySelector(".preset-title").textContent}`);
-          });
-        });
-
-        document.getElementById("btnResetDefault").addEventListener("click", () => {
-          Object.assign(state, PRESETS.stl003);
-          activePreset = "stl003";
-          syncControlsFromState();
-          rebuildAll();
-          showToast("Reset to STL 003 exact match defaults");
-        });
-
-        // Tabs
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = btn.dataset.tab;
-            document.querySelectorAll(".tab-btn").forEach((b) => {
-              const active = b.dataset.tab === target;
-              b.className = "tab-btn px-3 sm:px-3.5 py-2.5 text-xs font-semibold border-b-2 whitespace-nowrap transition " + (
-                active ? "border-orange-500 text-orange-400" : "border-transparent text-slate-400 hover:text-slate-200"
-              );
-            });
-            document.querySelectorAll(".tab-panel").forEach((panel) => {
-              panel.classList.toggle("hidden", panel.id !== "tab-" + target);
-            });
-            if (target === "studio" && renderer) {
-              setTimeout(() => window.dispatchEvent(new Event("resize")), 40);
-            }
-          });
-        });
-
-        // Mobile Telemetry Collapse Toggle
-        document.getElementById("btnToggleMobileTelemetry").addEventListener("click", () => {
-          const grid = document.getElementById("hudFullGrid");
-          const btn = document.getElementById("btnToggleMobileTelemetry");
-          const open = !grid.classList.contains("hidden");
-          grid.classList.toggle("hidden", open);
-          grid.classList.toggle("grid", !open);
-          btn.textContent = open ? "▾" : "▴";
-        });
-
-        // TPU Color Swatches
-        document.querySelectorAll(".swatch-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            currentTireColor = btn.dataset.color;
-            if (tireMaterial) tireMaterial.color.set(currentTireColor);
-            document.querySelectorAll(".swatch-btn").forEach((b) => {
-              const active = b === btn;
-              b.classList.toggle("ring-2", active);
-              b.classList.toggle("ring-white", active);
-              b.classList.toggle("scale-110", active);
-              b.classList.toggle("ring-1", !active);
-              b.classList.toggle("opacity-80", !active);
-            });
-          });
-        });
-
-        // Viewport Toggles
-        const btnRim = document.getElementById("btnToggleRim");
-        btnRim.addEventListener("click", () => {
-          showRim = !showRim;
-          if (rimGroup) rimGroup.visible = showRim;
-          btnRim.textContent = showRim ? "Red Rim: ON" : "Red Rim: OFF";
-          btnRim.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
-            showRim
-              ? "bg-red-500/20 text-red-300 border-red-500/40"
-              : "bg-slate-800/80 text-slate-400 border-slate-700 hover:bg-slate-700"
-          );
-        });
-
-        const btnWire = document.getElementById("btnToggleWire");
-        btnWire.addEventListener("click", () => {
-          wireframeMode = !wireframeMode;
-          if (tireMesh) tireMesh.material = wireframeMode ? wireMaterial : tireMaterial;
-          btnWire.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
-            wireframeMode
-              ? "bg-orange-500/20 text-orange-300 border-orange-500/40"
-              : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
-          );
-        });
-
-        const btnSpin = document.getElementById("btnToggleSpin");
-        btnSpin.addEventListener("click", () => {
-          autoSpin = !autoSpin;
-          btnSpin.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
-            autoSpin
-              ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-              : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
-          );
-        });
-
-        // Camera Presets
-        document.querySelectorAll(".cam-btn").forEach((btn) => {
-          btn.addEventListener("click", () => setCameraPreset(btn.dataset.cam));
-        });
-
-        // External Ref .STL Loader
-        const inputRef = document.getElementById("inputRefStl");
-        const btnClearRef = document.getElementById("btnClearRefStl");
-        inputRef.addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const geom = parseSTLBuffer(reader.result);
-              if (refStlMesh) {
-                rootGroup.remove(refStlMesh);
-                refStlMesh.geometry.dispose();
-                refStlMesh.material.dispose();
-              }
-              const mat = new THREE.MeshStandardMaterial({
-                color: 0x38bdf8,
-                transparent: true,
-                opacity: 0.32,
-                roughness: 0.4,
-                depthWrite: false
-              });
-              refStlMesh = new THREE.Mesh(geom, mat);
-              rootGroup.add(refStlMesh);
-              btnClearRef.classList.remove("hidden");
-              showToast(`Loaded Ref STL overlay: ${file.name}`);
-            } catch (err) {
-              showToast("Could not parse STL file: " + err.message, true);
-            }
-          };
-          reader.readAsArrayBuffer(file);
-          inputRef.value = "";
-        });
-
-        btnClearRef.addEventListener("click", () => {
-          if (refStlMesh) {
-            rootGroup.remove(refStlMesh);
-            refStlMesh.geometry.dispose();
-            refStlMesh.material.dispose();
-            refStlMesh = null;
-          }
-          btnClearRef.classList.add("hidden");
-          showToast("Cleared Reference STL overlay");
-        });
-
-        // Export Actions (STL, OpenSCAD, Fusion CSV, Fusion Python API)
-        const triggerScadDownload = () => {
-          const code = generateOpenSCAD(state);
-          downloadBlob(new Blob([code], { type: "text/plain;charset=utf-8" }), `rc_paddle_tire_${state.paddle_count}P.scad`);
-          showToast("Downloaded modular OpenSCAD (.scad) script");
-        };
-        document.getElementById("btnDownloadScadTop").addEventListener("click", triggerScadDownload);
-        document.getElementById("btnDownloadScadTab").addEventListener("click", triggerScadDownload);
-
-        document.getElementById("btnCopyScad").addEventListener("click", () => {
-          copyTextReliable(generateOpenSCAD(state), "Copied OpenSCAD script to clipboard");
-        });
-
-        document.getElementById("btnDownloadStlTop").addEventListener("click", () => {
-          if (latestMeshData) exportBinarySTL(latestMeshData);
-        });
-
-        document.getElementById("btnCopyFusionParams").addEventListener("click", () => {
-          const rows = getFusionParamsList(state);
-          const text = "Name\tUnit\tExpression\tComments\n" + rows.map((r) => `${r.name}\t${r.unit}\t${r.expr}\t${r.role}`).join("\n");
-          copyTextReliable(text, "Copied Fusion 360 parameter table");
-        });
-
-        document.getElementById("btnDownloadFusionCsv").addEventListener("click", () => {
-          const rows = getFusionParamsList(state);
-          const csv = "Name,Unit,Expression,Comments\n" + rows.map((r) => `"${r.name}","${r.unit}","${r.expr}","${r.role}"`).join("\n");
-          downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `fusion360_paddle_tire_${state.paddle_count}P.csv`);
-          showToast("Exported Fusion 360 Parameters .CSV");
-        });
-
-        const triggerPyDownload = () => {
-          const py = generateFusionPythonScript(state);
-          downloadBlob(new Blob([py], { type: "text/x-python;charset=utf-8" }), `fusion360_paddle_tire_${state.paddle_count}P.py`);
-          showToast("Downloaded Fusion 360 Python API script (.py)");
-        };
-        document.getElementById("btnDownloadFusionPy").addEventListener("click", triggerPyDownload);
-        document.getElementById("btnDownloadFusionPy2").addEventListener("click", triggerPyDownload);
-
-        document.getElementById("btnCopyFusionPy").addEventListener("click", () => {
-          copyTextReliable(generateFusionPythonScript(state), "Copied Fusion 360 Python API script");
-        });
       }
 
       /* ------------------------------------------------------------------- */
@@ -2996,13 +2554,12 @@ def run(context):
           geom.setIndex(new THREE.BufferAttribute(latestMeshData.indices, 1));
           geom.translate(0, 0, -state.tire_width * 0.5);
           geom.computeVertexNormals();
-
           tireMesh = new THREE.Mesh(geom, wireframeMode ? wireMaterial : tireMaterial);
           tireMesh.castShadow = true;
           tireMesh.receiveShadow = true;
           rootGroup.add(tireMesh);
 
-          // Update Procedural Skeleton Rim Mesh
+          // Update Three.js Skeleton Rim Mesh
           if (rimMesh) {
             rootGroup.remove(rimMesh);
             rimMesh.geometry.dispose();
@@ -3012,7 +2569,6 @@ def run(context):
           rimGeom.setIndex(new THREE.BufferAttribute(latestRimMeshData.indices, 1));
           rimGeom.translate(0, 0, -state.tire_width * 0.5);
           rimGeom.computeVertexNormals();
-
           rimMesh = new THREE.Mesh(rimGeom, wireframeMode ? rimWireMaterial : rimMaterial);
           rimMesh.castShadow = true;
           rimMesh.receiveShadow = true;
@@ -3034,24 +2590,20 @@ def run(context):
 
           const bothManifold = latestMeshData.isManifold && latestRimMeshData.isManifold;
           const badge = document.getElementById("hudManifoldBadge");
-          if (bothManifold) {
-            badge.textContent = "2-Manifold OK";
-            badge.className = "text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-          } else {
-            badge.textContent = "Check Mesh";
-            badge.className = "text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30";
-          }
+          badge.textContent = bothManifold ? "2-Manifold OK" : "Check Mesh";
+          badge.className = "text-[10px] font-mono px-1.5 py-0.5 rounded border " + (
+            bothManifold
+              ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+              : "bg-amber-500/15 text-amber-300 border-amber-500/30"
+          );
 
           document.getElementById("hudClampNotice").classList.toggle("hidden", !latestMeshData.wasClamped);
           document.getElementById("hudRimSafetyNotice").classList.toggle("hidden", !latestRimMeshData.hubAutoExpanded);
 
-          // Update OpenSCAD Code Block
+          // Update OpenSCAD & Fusion 360 Outputs
           document.getElementById("scadCodeBlock").textContent = generateOpenSCAD(state);
-
-          // Update Fusion 360 Parameter Table & Python Script
           const fParams = getFusionParamsList(state);
-          const tbody = document.getElementById("fusionParamTbody");
-          tbody.innerHTML = fParams.map((row) => `
+          document.getElementById("fusionParamTbody").innerHTML = fParams.map((row) => `
             <tr class="hover:bg-slate-800/40">
               <td class="px-4 py-2 text-cyan-300 font-semibold">${row.name}</td>
               <td class="px-4 py-2 text-slate-400">${row.unit || "—"}</td>
@@ -3059,7 +2611,6 @@ def run(context):
               <td class="px-4 py-2 font-sans text-slate-300">${row.role}</td>
             </tr>
           `).join("");
-
           document.getElementById("fusionPyCodeBlock").textContent = generateFusionPythonScript(state);
         } catch (err) {
           console.error("Rebuild failed:", err);
@@ -3119,52 +2670,36 @@ def run(context):
           if (lbl) lbl.textContent = sliderFormatters[key](state[key]);
         });
 
-        // Cup mode buttons
         document.querySelectorAll(".cupmode-btn").forEach((btn) => {
           const active = btn.dataset.cupmode === state.cup_mode;
           btn.className = "cupmode-btn py-1.5 px-2 rounded-lg text-xs font-medium border transition " + (
-            active
-              ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
-              : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
+            active ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300" : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
           );
         });
 
-        // Rim spoke topology buttons
         document.querySelectorAll(".spokemode-btn").forEach((btn) => {
           const active = btn.dataset.spokemode === state.rim_spoke_mode;
           btn.className = "spokemode-btn py-1.5 px-1.5 rounded-lg text-[11px] font-medium border transition " + (
-            active
-              ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
-              : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
+            active ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300" : "border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200"
           );
         });
 
-        // Tire Preset buttons highlight
         document.querySelectorAll(".preset-btn").forEach((btn) => {
           const active = btn.dataset.preset === activePreset;
           btn.className = "preset-btn px-2.5 py-2 rounded-xl text-left border transition " + (
-            active
-              ? "border-orange-500/60 bg-orange-500/10"
-              : "border-slate-800 bg-slate-900/70 hover:border-slate-700"
+            active ? "border-orange-500/60 bg-orange-500/10" : "border-slate-800 bg-slate-900/70 hover:border-slate-700"
           );
           const title = btn.querySelector(".preset-title");
-          if (title) {
-            title.className = "preset-title text-xs font-semibold " + (active ? "text-orange-300" : "text-slate-200");
-          }
+          if (title) title.className = "preset-title text-xs font-semibold " + (active ? "text-orange-300" : "text-slate-200");
         });
 
-        // Rim Preset buttons highlight
         document.querySelectorAll(".rim-preset-btn").forEach((btn) => {
           const active = btn.dataset.rimpreset === activeRimPreset;
           btn.className = "rim-preset-btn px-2.5 py-2 rounded-xl text-left border transition " + (
-            active
-              ? "border-red-500/60 bg-red-500/10"
-              : "border-slate-800 bg-slate-900/70 hover:border-slate-700"
+            active ? "border-red-500/60 bg-red-500/10" : "border-slate-800 bg-slate-900/70 hover:border-slate-700"
           );
           const title = btn.querySelector(".rim-preset-title");
-          if (title) {
-            title.className = "rim-preset-title text-xs font-semibold " + (active ? "text-red-300" : "text-slate-200");
-          }
+          if (title) title.className = "rim-preset-title text-xs font-semibold " + (active ? "text-red-300" : "text-slate-200");
         });
       }
 
@@ -3174,9 +2709,7 @@ def run(context):
         document.querySelectorAll(".viewmode-btn").forEach((b) => {
           const active = b.dataset.view === mode;
           b.className = "viewmode-btn px-2 py-0.5 rounded-lg text-[11px] font-medium border transition " + (
-            active
-              ? "bg-orange-500/20 text-orange-300 border-orange-500/40"
-              : "text-slate-300 hover:bg-slate-800 border-transparent"
+            active ? "bg-orange-500/20 text-orange-300 border-orange-500/40" : "text-slate-300 hover:bg-slate-800 border-transparent"
           );
         });
       }
@@ -3212,7 +2745,7 @@ def run(context):
           });
         });
 
-        // Cup mode toggle
+        // Cup & Spoke mode toggles
         document.querySelectorAll(".cupmode-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.cup_mode = btn.dataset.cupmode;
@@ -3221,8 +2754,6 @@ def run(context):
             rebuildAll();
           });
         });
-
-        // Rim Spoke mode toggle
         document.querySelectorAll(".spokemode-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.rim_spoke_mode = btn.dataset.spokemode;
@@ -3232,7 +2763,7 @@ def run(context):
           });
         });
 
-        // Tire Presets
+        // Presets
         document.querySelectorAll(".preset-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.preset;
@@ -3244,8 +2775,6 @@ def run(context):
             showToast(`Loaded tire preset: ${btn.querySelector(".preset-title").textContent}`);
           });
         });
-
-        // Rim Presets
         document.querySelectorAll(".rim-preset-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.rimpreset;
@@ -3257,21 +2786,19 @@ def run(context):
             showToast(`Loaded rim preset: ${btn.querySelector(".rim-preset-title").textContent}`);
           });
         });
-
         document.getElementById("btnResetDefault").addEventListener("click", () => {
           Object.assign(state, PRESETS.stl003);
           activePreset = "stl003";
           syncControlsFromState();
           rebuildAll();
-          showToast("Reset tire to STL 003 exact match defaults");
+          showToast("Reset tire to STL 003 defaults");
         });
-
         document.getElementById("btnResetRimDefault").addEventListener("click", () => {
           Object.assign(state, RIM_PRESETS.stampede12);
           activeRimPreset = "stampede12";
           syncControlsFromState();
           rebuildAll();
-          showToast("Reset rim to Traxxas Stampede 12mm hex truss defaults");
+          showToast("Reset rim to Traxxas Stampede 12mm hex defaults");
         });
 
         // Tabs
@@ -3293,7 +2820,7 @@ def run(context):
           });
         });
 
-        // Mobile Telemetry Collapse Toggle
+        // Mobile Telemetry Toggle
         document.getElementById("btnToggleMobileTelemetry").addEventListener("click", () => {
           const grid = document.getElementById("hudFullGrid");
           const btn = document.getElementById("btnToggleMobileTelemetry");
@@ -3303,66 +2830,50 @@ def run(context):
           btn.textContent = open ? "▾" : "▴";
         });
 
-        // TPU Color Swatches
+        // Swatches
         document.querySelectorAll(".swatch-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             currentTireColor = btn.dataset.color;
             if (tireMaterial) tireMaterial.color.set(currentTireColor);
             document.querySelectorAll(".swatch-btn").forEach((b) => {
               const active = b === btn;
-              b.classList.toggle("ring-2", active);
-              b.classList.toggle("ring-white", active);
-              b.classList.toggle("scale-110", active);
-              b.classList.toggle("ring-1", !active);
-              b.classList.toggle("opacity-80", !active);
+              b.classList.toggle("ring-2", active); b.classList.toggle("ring-white", active); b.classList.toggle("scale-110", active);
+              b.classList.toggle("ring-1", !active); b.classList.toggle("opacity-80", !active);
             });
           });
         });
-
-        // Rim Color Swatches
         document.querySelectorAll(".rim-swatch-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             currentRimColor = btn.dataset.rimcolor;
             if (rimMaterial) rimMaterial.color.set(currentRimColor);
             document.querySelectorAll(".rim-swatch-btn").forEach((b) => {
               const active = b === btn;
-              b.classList.toggle("ring-2", active);
-              b.classList.toggle("ring-white", active);
-              b.classList.toggle("scale-110", active);
-              b.classList.toggle("ring-1", !active);
-              b.classList.toggle("opacity-80", !active);
+              b.classList.toggle("ring-2", active); b.classList.toggle("ring-white", active); b.classList.toggle("scale-110", active);
+              b.classList.toggle("ring-1", !active); b.classList.toggle("opacity-80", !active);
             });
           });
         });
 
-        // Assembly View Mode Buttons
+        // View mode, Wire, Spin, Camera Presets
         document.querySelectorAll(".viewmode-btn").forEach((btn) => {
           btn.addEventListener("click", () => setViewMode(btn.dataset.view));
         });
-
         const btnWire = document.getElementById("btnToggleWire");
         btnWire.addEventListener("click", () => {
           wireframeMode = !wireframeMode;
           if (tireMesh) tireMesh.material = wireframeMode ? wireMaterial : tireMaterial;
           if (rimMesh) rimMesh.material = wireframeMode ? rimWireMaterial : rimMaterial;
           btnWire.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
-            wireframeMode
-              ? "bg-orange-500/20 text-orange-300 border-orange-500/40"
-              : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
+            wireframeMode ? "bg-orange-500/20 text-orange-300 border-orange-500/40" : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
           );
         });
-
         const btnSpin = document.getElementById("btnToggleSpin");
         btnSpin.addEventListener("click", () => {
           autoSpin = !autoSpin;
           btnSpin.className = "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-medium border transition " + (
-            autoSpin
-              ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-              : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
+            autoSpin ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
           );
         });
-
-        // Camera Presets
         document.querySelectorAll(".cam-btn").forEach((btn) => {
           btn.addEventListener("click", () => setCameraPreset(btn.dataset.cam));
         });
@@ -3382,14 +2893,9 @@ def run(context):
                 refStlMesh.geometry.dispose();
                 refStlMesh.material.dispose();
               }
-              const mat = new THREE.MeshStandardMaterial({
-                color: 0x38bdf8,
-                transparent: true,
-                opacity: 0.32,
-                roughness: 0.4,
-                depthWrite: false
-              });
-              refStlMesh = new THREE.Mesh(geom, mat);
+              refStlMesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+                color: 0x38bdf8, transparent: true, opacity: 0.32, roughness: 0.4, depthWrite: false
+              }));
               rootGroup.add(refStlMesh);
               btnClearRef.classList.remove("hidden");
               showToast(`Loaded Ref STL overlay: ${file.name}`);
@@ -3400,7 +2906,6 @@ def run(context):
           reader.readAsArrayBuffer(file);
           inputRef.value = "";
         });
-
         btnClearRef.addEventListener("click", () => {
           if (refStlMesh) {
             rootGroup.remove(refStlMesh);
@@ -3412,25 +2917,20 @@ def run(context):
           showToast("Cleared Reference STL overlay");
         });
 
-        // Export Actions (Tire STL, Rim STL, OpenSCAD, Fusion CSV, Fusion Python API)
+        // Exports
         const triggerScadDownload = () => {
-          const code = generateOpenSCAD(state);
-          downloadBlob(new Blob([code], { type: "text/plain;charset=utf-8" }), `rc_paddle_wheel_${state.paddle_count}P_${state.hub_hex_flat.toFixed(0)}hex.scad`);
+          downloadBlob(new Blob([generateOpenSCAD(state)], { type: "text/plain;charset=utf-8" }), `rc_paddle_wheel_${state.paddle_count}P_${state.hub_hex_flat.toFixed(0)}hex.scad`);
           showToast("Downloaded modular OpenSCAD (.scad) script");
         };
         document.getElementById("btnDownloadScadTop").addEventListener("click", triggerScadDownload);
         document.getElementById("btnDownloadScadTab").addEventListener("click", triggerScadDownload);
-
-        document.getElementById("btnCopyScad").addEventListener("click", () => {
-          copyTextReliable(generateOpenSCAD(state), "Copied OpenSCAD script to clipboard");
-        });
+        document.getElementById("btnCopyScad").addEventListener("click", () => copyTextReliable(generateOpenSCAD(state), "Copied OpenSCAD script to clipboard"));
 
         document.getElementById("btnDownloadStlTop").addEventListener("click", () => {
           if (!latestMeshData) return;
           const fname = `rc_paddle_tire_${state.paddle_count}P_${state.rim_bore_id.toFixed(1)}ID_${Math.round(latestMeshData.metrics.tipOdMid)}OD.stl`;
           exportBinarySTL(latestMeshData, "1/10 RC Paddle Tire Studio - Watertight TPU Sleeve", fname);
         });
-
         const triggerRimStlDownload = () => {
           if (!latestRimMeshData) return;
           const rm = latestRimMeshData.metrics;
@@ -3445,23 +2945,34 @@ def run(context):
           const text = "Name\tUnit\tExpression\tComments\n" + rows.map((r) => `${r.name}\t${r.unit}\t${r.expr}\t${r.role}`).join("\n");
           copyTextReliable(text, "Copied Fusion 360 parameter table");
         });
-
         document.getElementById("btnDownloadFusionCsv").addEventListener("click", () => {
           const rows = getFusionParamsList(state);
           const csv = "Name,Unit,Expression,Comments\n" + rows.map((r) => `"${r.name}","${r.unit}","${r.expr}","${r.role}"`).join("\n");
           downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `fusion360_paddle_wheel_${state.paddle_count}P_${state.hub_hex_flat.toFixed(0)}hex.csv`);
           showToast("Exported Fusion 360 Parameters .CSV");
         });
-
         const triggerPyDownload = () => {
-          const py = generateFusionPythonScript(state);
-          downloadBlob(new Blob([py], { type: "text/x-python;charset=utf-8" }), `fusion360_paddle_wheel_${state.paddle_count}P_${state.hub_hex_flat.toFixed(0)}hex.py`);
+          downloadBlob(new Blob([generateFusionPythonScript(state)], { type: "text/x-python;charset=utf-8" }), `fusion360_paddle_wheel_${state.paddle_count}P_${state.hub_hex_flat.toFixed(0)}hex.py`);
           showToast("Downloaded Fusion 360 Python API script (.py)");
         };
         document.getElementById("btnDownloadFusionPy").addEventListener("click", triggerPyDownload);
         document.getElementById("btnDownloadFusionPy2").addEventListener("click", triggerPyDownload);
-
-        document.getElementById("btnCopyFusionPy").addEventListener("click", () => {
-          copyTextReliable(generateFusionPythonScript(state), "Copied Fusion 360 Python API script");
-        });
+        document.getElementById("btnCopyFusionPy").addEventListener("click", () => copyTextReliable(generateFusionPythonScript(state), "Copied Fusion 360 Python API script"));
       }
+
+      /* ------------------------------------------------------------------- */
+      /* 10. INITIALIZE ON WINDOW LOAD                                       */
+      /* ------------------------------------------------------------------- */
+      window.onload = function () {
+        initViewport();
+        syncControlsFromState();
+        bindUIEvents();
+        rebuildAll();
+        setCameraPreset("iso");
+        updateCameraFromSpherical(true);
+        animate();
+      };
+    })();
+  </script>
+</body>
+</html>
