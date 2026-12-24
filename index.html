@@ -1657,17 +1657,34 @@
             const prev = pts[Math.max(0, i - 1)];
             const next = pts[Math.min(strutSteps, i + 1)];
 
-            // Pure horizontal XY tangent & circumferential normal (zero axial shearing under rim_offset)
+            // Pure horizontal XY tangent & wall-conforming junction frame (zero axial shearing)
             let tx = next[0] - prev[0], ty = next[1] - prev[1];
             const tLen = Math.hypot(tx, ty) || 1;
             tx /= tLen; ty /= tLen;
-            const lx = -ty;
-            const ly = tx;
+            const lxRib = -ty;
+            const lyRib = tx;
 
             // 45-deg junction chamfer gusset at hub (s -> 0) and barrel (s -> 1)
-            const gHub = (cFrac > 0.005 && s < cFrac) ? jChamf * (1 - s / cFrac) : 0;
-            const gRim = (cFrac > 0.005 && s > 1 - cFrac) ? jChamf * ((s - (1 - cFrac)) / cFrac) : 0;
-            const g = Math.max(gHub, gRim);
+            const wHub = (cFrac > 0.005 && s < cFrac) ? (1 - s / cFrac) : 0;
+            const wRim = (cFrac > 0.005 && s > 1 - cFrac) ? ((s - (1 - cFrac)) / cFrac) : 0;
+            const wJ = Math.max(wHub, wRim);
+            const wSmooth = wJ * wJ * (3 - 2 * wJ);
+            const g = jChamf * wJ;
+
+            // Cylindrical wall tangent at current centerline point (aligns chamfer flush with hub & barrel walls)
+            const rC = Math.hypot(cur[0], cur[1]) || 1;
+            const thC = Math.atan2(cur[1], cur[0]);
+            let lxCyl = -Math.sin(thC);
+            let lyCyl = Math.cos(thC);
+            if (lxCyl * lxRib + lyCyl * lyRib < 0) {
+              lxCyl = -lxCyl;
+              lyCyl = -lyCyl;
+            }
+            let lx = lxRib * (1 - wSmooth) + lxCyl * wSmooth;
+            let ly = lyRib * (1 - wSmooth) + lyCyl * wSmooth;
+            const lLen = Math.hypot(lx, ly) || 1;
+            lx /= lLen; ly /= lLen;
+            const arcSign = (lx * (-Math.sin(thC)) + ly * Math.cos(thC)) >= 0 ? 1 : -1;
 
             const zLoBase = zHubLo + (zRimLo - zHubLo) * s;
             const zHiBase = zHubHi + (zRimHi - zHubHi) * s;
@@ -1686,8 +1703,14 @@
             for (let k = 0; k < P_CNT; k++) {
               const uL = profPts[k][0] * hw;
               const uZ = profPts[k][1] * hd;
-              const vx = cur[0] + lx * uL;
-              const vy = cur[1] + ly * uL;
+              const fx = cur[0] + lx * uL;
+              const fy = cur[1] + ly * uL;
+              // Wrap flared junction vertices along the hub/barrel cylinder arc so feet never protrude
+              const thV = thC + arcSign * (uL / rC);
+              const ax = rC * Math.cos(thV);
+              const ay = rC * Math.sin(thV);
+              const vx = fx * (1 - wSmooth) + ax * wSmooth;
+              const vy = fy * (1 - wSmooth) + ay * wSmooth;
               const vz = Math.max(0.15, Math.min(W - 0.15, zMid + uZ));
               pushVert(vx, vy, vz);
             }
